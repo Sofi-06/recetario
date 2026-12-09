@@ -17,8 +17,8 @@ suma exactamente lo mismo que el menú.
 
 ## Qué hace hoy
 
-- **Cuenta propia**: registro e inicio de sesión con correo y contraseña, guardado en el navegador. También
-  hay un botón **Entrar en modo demo** para probar sin crear cuenta.
+- **Cuenta propia**: registro e inicio de sesión con correo y contraseña, guardados en el back local (el
+  servidor de `backend/local`). También hay un botón **Entrar en modo demo** para probar sin crear cuenta.
 - **Menú semanal de 21 comidas** (desayuno, almuerzo y cena), con el costo de cada plato y el total del día.
 - **Tres formas de armar el menú**: económico (lo más barato primero), variado (de todo un poco) y rápido
   (platos de pocos minutos).
@@ -61,13 +61,18 @@ suma exactamente lo mismo que el menú.
 
 ```bash
 npm install
-npm run dev        # http://localhost:5173
-npm run build      # compila el front y los paquetes
-npm test           # pruebas del dominio
+npm run build                                  # compila el front
+npm --workspace recetario-backend run dev      # http://localhost:8787
+npm test                                       # pruebas del dominio
+npm --workspace recetario-backend run data:check   # revisa recetas y precios
 ```
 
-El front vive en `frontend/`, el dominio (recetas, precios, menú, lista) en `packages/domain/`.
-Todo corre local: no hay backend ni base de datos todavía.
+El front vive en `frontend/`, la API en `backend/local/`, el catálogo y los precios en
+`backend/data/catalog.json`, y la matemática (costos, semana, lista) en `packages/domain/`.
+
+El front solo pide y pinta: la semana, la lista y los costos los calcula el servidor. Todo corre local, sin
+AWS y sin costo. El detalle está en `docs/backend.md` y las opciones para sumar recetas en
+`docs/recetas-fuentes.md`.
 
 ## Fotos
 
@@ -80,6 +85,8 @@ colombiano que nombran y se irán reemplazando por fotos propias.
 
 - Iniciar sesión con Google y con AWS Cognito (hoy los botones están en la pantalla de ingreso pero todavía
   no están conectados).
-- Guardar la cuenta en un backend en vez del navegador.
+- Enviar el correo de recuperación de contraseña: la API ya genera el token, falta el envío y la pantalla
+  para escribir la contraseña nueva.
+- Más recetas y más productos con precio real (ver `docs/recetas-fuentes.md`).
 - Reemplazar las fotos de referencia por fotos propias.
-- Desplegar (Amplify) cuando el diseño quede cerrado.
+- Desplegar en Amplify cuando el diseño quede cerrado; la estructura ya está en `backend/amplify/`.
