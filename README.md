@@ -28,9 +28,9 @@ suma exactamente lo mismo que el menú.
 - **Receta de cada plato**: ingredientes con cantidades y pasos de cocina, con enlace propio
   (`#receta/pollo-guisado`) para compartirla.
 - **Lista del mercado** agrupada por sección (verduras y frutas, granos y despensa, proteínas, lácteos y
-  pan), con cantidades y precios. Ojo: los precios son estimaciones de referencia, no precios verificados de
-  una plaza; están en `packages/domain/src/catalog.ts` y se calibran para que la semana de ejemplo cuadre con
-  las cifras del diseño.
+  pan), con cantidades y precios. Los precios salen de páginas públicas de D1 y Éxito consultadas el 9 de
+  diciembre de 2026, con la regla del más barato por unidad; el detalle por ingrediente está en
+  `packages/domain/src/prices.ts` y el resumen en `docs/precios.md`.
 - **Mi despensa**: lo que ya hay en la nevera, editable; eso se descuenta de la lista del mercado.
 - **Compartir la lista** como texto para pegarla en WhatsApp.
 - **Vista de celular**: barra inferior de navegación y las mismas pantallas en una columna.

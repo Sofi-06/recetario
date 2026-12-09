@@ -1,37 +1,37 @@
 import { DETAILS, MEDIA } from './details';
+import { REAL_PRICES } from './prices';
 import type { Product, Recipe } from './types';
 
 /**
- * Precios por unidad base, en pesos. OJO: son estimaciones de referencia
- * (orden de magnitud de plaza colombiana), NO precios verificados de un
- * mercado de Tunja. Se calibraron para que la semana de ejemplo cuadre con
- * las cifras del diseno ($95.400 de mercado, $125.000 de presupuesto).
- * Cuando haya precios reales con fecha y fuente, se reemplazan aqui.
+ * Catalogo de productos. El precio por unidad base sale de ./prices, que
+ * guarda el precio publico tomado de D1 y Exito el 9 de diciembre de 2026,
+ * con su fuente por ingrediente. Si un ingrediente no tiene precio
+ * verificado, aqui queda el valor anterior como respaldo marcado en prices.
  */
 export const PRODUCTS: Product[] = [
-  { id: 'papa', name: 'Papa criolla', section: 'verduras', unit: 'g', pricePerUnit: 3.38 },
-  { id: 'tomate', name: 'Tomate', section: 'verduras', unit: 'g', pricePerUnit: 3.29 },
-  { id: 'cebolla', name: 'Cebolla cabezona', section: 'verduras', unit: 'g', pricePerUnit: 2.99 },
-  { id: 'cebolla-larga', name: 'Cebolla larga', section: 'verduras', unit: 'g', pricePerUnit: 2.44 },
-  { id: 'zanahoria', name: 'Zanahoria', section: 'verduras', unit: 'g', pricePerUnit: 2.63 },
-  { id: 'platano', name: 'Plátano maduro', section: 'verduras', unit: 'u', pricePerUnit: 656.21 },
-  { id: 'banano', name: 'Banano', section: 'verduras', unit: 'g', pricePerUnit: 2.15 },
-  { id: 'mazorca', name: 'Mazorca', section: 'verduras', unit: 'u', pricePerUnit: 703.09 },
-  { id: 'arroz', name: 'Arroz', section: 'despensa', unit: 'g', pricePerUnit: 3.19 },
-  { id: 'lentejas', name: 'Lentejas', section: 'despensa', unit: 'g', pricePerUnit: 5.43 },
-  { id: 'frijoles', name: 'Fríjoles', section: 'despensa', unit: 'g', pricePerUnit: 6 },
-  { id: 'pasta', name: 'Pasta', section: 'despensa', unit: 'g', pricePerUnit: 5.82 },
-  { id: 'harina-maiz', name: 'Harina de maíz (arepas)', section: 'despensa', unit: 'g', pricePerUnit: 3.94 },
-  { id: 'avena', name: 'Avena en hojuelas', section: 'despensa', unit: 'g', pricePerUnit: 5.25 },
-  { id: 'aceite', name: 'Aceite', section: 'despensa', unit: 'ml', pricePerUnit: 8.78 },
-  { id: 'panela', name: 'Panela', section: 'despensa', unit: 'u', pricePerUnit: 1874.89 },
-  { id: 'sal', name: 'Sal y condimentos', section: 'despensa', unit: 'porcion', pricePerUnit: 103.12 },
-  { id: 'huevos', name: 'Huevos', section: 'proteinas', unit: 'u', pricePerUnit: 452.78 },
-  { id: 'pollo', name: 'Pollo', section: 'proteinas', unit: 'g', pricePerUnit: 8.72 },
-  { id: 'atun', name: 'Atún', section: 'proteinas', unit: 'u', pricePerUnit: 3586 },
-  { id: 'queso', name: 'Queso campesino', section: 'lacteos', unit: 'g', pricePerUnit: 16.69 },
-  { id: 'leche', name: 'Leche', section: 'lacteos', unit: 'ml', pricePerUnit: 2.9 },
-  { id: 'pan', name: 'Pan tajado', section: 'lacteos', unit: 'u', pricePerUnit: 4031.04 },
+  { id: 'papa', name: 'Papa criolla', section: 'verduras', unit: 'g', pricePerUnit: REAL_PRICES['papa'] ?? 3.38 },
+  { id: 'tomate', name: 'Tomate', section: 'verduras', unit: 'g', pricePerUnit: REAL_PRICES['tomate'] ?? 3.29 },
+  { id: 'cebolla', name: 'Cebolla cabezona', section: 'verduras', unit: 'g', pricePerUnit: REAL_PRICES['cebolla'] ?? 2.99 },
+  { id: 'cebolla-larga', name: 'Cebolla larga', section: 'verduras', unit: 'g', pricePerUnit: REAL_PRICES['cebolla-larga'] ?? 2.44 },
+  { id: 'zanahoria', name: 'Zanahoria', section: 'verduras', unit: 'g', pricePerUnit: REAL_PRICES['zanahoria'] ?? 2.63 },
+  { id: 'platano', name: 'Plátano maduro', section: 'verduras', unit: 'u', pricePerUnit: REAL_PRICES['platano'] ?? 656.21 },
+  { id: 'banano', name: 'Banano', section: 'verduras', unit: 'g', pricePerUnit: REAL_PRICES['banano'] ?? 2.15 },
+  { id: 'mazorca', name: 'Mazorca', section: 'verduras', unit: 'u', pricePerUnit: REAL_PRICES['mazorca'] ?? 703.09 },
+  { id: 'arroz', name: 'Arroz', section: 'despensa', unit: 'g', pricePerUnit: REAL_PRICES['arroz'] ?? 3.19 },
+  { id: 'lentejas', name: 'Lentejas', section: 'despensa', unit: 'g', pricePerUnit: REAL_PRICES['lentejas'] ?? 5.43 },
+  { id: 'frijoles', name: 'Fríjoles', section: 'despensa', unit: 'g', pricePerUnit: REAL_PRICES['frijoles'] ?? 6 },
+  { id: 'pasta', name: 'Pasta', section: 'despensa', unit: 'g', pricePerUnit: REAL_PRICES['pasta'] ?? 5.82 },
+  { id: 'harina-maiz', name: 'Harina de maíz (arepas)', section: 'despensa', unit: 'g', pricePerUnit: REAL_PRICES['harina-maiz'] ?? 3.94 },
+  { id: 'avena', name: 'Avena en hojuelas', section: 'despensa', unit: 'g', pricePerUnit: REAL_PRICES['avena'] ?? 5.25 },
+  { id: 'aceite', name: 'Aceite', section: 'despensa', unit: 'ml', pricePerUnit: REAL_PRICES['aceite'] ?? 8.78 },
+  { id: 'panela', name: 'Panela', section: 'despensa', unit: 'u', pricePerUnit: REAL_PRICES['panela'] ?? 1874.89 },
+  { id: 'sal', name: 'Sal y condimentos', section: 'despensa', unit: 'porcion', pricePerUnit: REAL_PRICES['sal'] ?? 103.12 },
+  { id: 'huevos', name: 'Huevos', section: 'proteinas', unit: 'u', pricePerUnit: REAL_PRICES['huevos'] ?? 452.78 },
+  { id: 'pollo', name: 'Pollo', section: 'proteinas', unit: 'g', pricePerUnit: REAL_PRICES['pollo'] ?? 8.72 },
+  { id: 'atun', name: 'Atún', section: 'proteinas', unit: 'u', pricePerUnit: REAL_PRICES['atun'] ?? 3586 },
+  { id: 'queso', name: 'Queso campesino', section: 'lacteos', unit: 'g', pricePerUnit: REAL_PRICES['queso'] ?? 16.69 },
+  { id: 'leche', name: 'Leche', section: 'lacteos', unit: 'ml', pricePerUnit: REAL_PRICES['leche'] ?? 2.9 },
+  { id: 'pan', name: 'Pan tajado', section: 'lacteos', unit: 'u', pricePerUnit: REAL_PRICES['pan'] ?? 4031.04 },
 ];
 
 /**

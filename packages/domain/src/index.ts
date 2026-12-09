@@ -4,3 +4,4 @@ export * from './catalog';
 export * from './planner';
 export * from './market';
 export * from './seed';
+export * from './prices';
