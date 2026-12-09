@@ -11,3 +11,6 @@ amplify_outputs.json
 coverage/
 *.tsbuildinfo
 .vite/
+
+# lockfiles de paquetes internos: el del monorepo es la raiz
+packages/*/package-lock.json
