@@ -15,6 +15,7 @@ import { AuthProvider, initials, useAuth } from './auth/AuthContext';
 import { shareText } from './components';
 import { WEEKDAYS, dayNumber, weekdayIndex } from './dates';
 import { Despensa } from './screens/Despensa';
+import { FilledIcon, type FilledName } from './icons-filled';
 import { Inicio } from './screens/Inicio';
 import { Lista } from './screens/Lista';
 import { Login } from './screens/Login';
@@ -142,7 +143,7 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
               onClick={() => go(item.id)}
               type="button"
             >
-              <Icon name={item.icon} size={17} />
+              <FilledIcon name={item.icon as FilledName} size={19} />
               {item.label}
             </button>
           ))}
@@ -157,6 +158,11 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
       </aside>
 
       <div className="main">
+        <div className="decor" aria-hidden="true">
+          <img className="decor-rama" src="/arte/rama.png" alt="" />
+          <img className="decor-flor" src="/arte/flor.png" alt="" />
+          <img className="decor-iglesia" src="/arte/iglesia.png" alt="" />
+        </div>
         <header className="topbar">
           <span className="lugar-pill">
             <Icon name="ubicacion" size={13} />
@@ -169,7 +175,7 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
               type="button"
               aria-label="Avisos"
             >
-              <Icon name="campana" size={16} />
+              <FilledIcon name="campana" size={17} />
             </button>
             <button className="avatar" onClick={() => go('perfil')} type="button" aria-label="Tu cuenta">
               {initials(nombre)}
@@ -178,7 +184,15 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
           </div>
         </header>
 
-        {route.name === 'inicio' && <Inicio nombre={nombre} onGoMenu={() => go('menu')} />}
+        {route.name === 'inicio' && (
+          <Inicio
+            nombre={nombre}
+            onGoMenu={() => go('menu')}
+            onGoLista={() => go('lista')}
+            onGoDespensa={() => go('despensa')}
+            onGoRecetas={() => go('recetas')}
+          />
+        )}
         {route.name === 'menu' && (
           <MenuSemanal onOpenRecipe={abrirReceta} onEditDay={(dayIndex) => setEditarDia(dayIndex)} />
         )}
