@@ -48,6 +48,8 @@ Para desarrollo con recarga del front: `npm run dev` (Vite en 5173) hace proxy d
 | POST | `/api/week/switch` | ir a otra semana (la crea si no existe) |
 | POST | `/api/pantry` | agregar ingrediente a la despensa |
 | DELETE | `/api/pantry/:productId` | quitarlo |
+| POST | `/api/week/ai-plan` | semana armada con IA a partir del presupuesto (si `RECETARIO_AI=on`) |
+| POST | `/api/recipes/draft` | borrador de receta con IA (si `RECETARIO_AI=on`) |
 | GET | `/api/catalog` | recetas con su costo |
 | GET | `/api/recipes/:slug` | una receta |
 
@@ -80,6 +82,12 @@ La API local imita los modelos de Amplify para que el cambio sea de capa, no de 
 Falta, cuando haya cuenta de AWS: conectar el front con `Amplify.configure`, cambiar `api.ts` por las
 llamadas de Amplify Data y subir las fotos a Storage. La lambda `generateWeekPlan` ya existe en
 `backend/amplify/` y usa el mismo paquete de dominio.
+
+## IA opcional
+
+`backend/local/ai.ts` (borradores de recetas) y `backend/local/ai-plan.ts` (semana desde un presupuesto)
+usan Gemini con la clave de `GEMINI_API_KEY` del `.env`. Están apagados por defecto (`RECETARIO_AI=off`) y
+no participan en ningún cálculo de precios. Ver `docs/recetas-ia.md`.
 
 ## Lo que todavía no hace
 

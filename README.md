@@ -71,7 +71,11 @@ El front vive en `frontend/`, la API en `backend/local/`, el catálogo y los pre
 `backend/data/catalog.json`, y la matemática (costos, semana, lista) en `packages/domain/`.
 
 El front solo pide y pinta: la semana, la lista y los costos los calcula el servidor. Todo corre local, sin
-AWS y sin costo. El detalle está en `docs/backend.md` y las opciones para sumar recetas en
+AWS y sin costo.
+
+Para redactar recetas o armar una semana con IA (Gemini, opcional y apagado por defecto): copia
+`.env.example` como `.env`, pega tu `GEMINI_API_KEY` y pon `RECETARIO_AI=on`. Sin clave la app funciona
+igual. Detalle en `docs/recetas-ia.md`. El detalle está en `docs/backend.md` y las opciones para sumar recetas en
 `docs/recetas-fuentes.md`.
 
 ## Fotos
@@ -88,5 +92,6 @@ colombiano que nombran y se irán reemplazando por fotos propias.
 - Enviar el correo de recuperación de contraseña: la API ya genera el token, falta el envío y la pantalla
   para escribir la contraseña nueva.
 - Más recetas y más productos con precio real (ver `docs/recetas-fuentes.md`).
+- El botón de la app para armar la semana con IA: el back ya lo hace, falta la pantalla.
 - Reemplazar las fotos de referencia por fotos propias.
 - Desplegar en Amplify cuando el diseño quede cerrado; la estructura ya está en `backend/amplify/`.
