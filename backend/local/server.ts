@@ -19,6 +19,8 @@ import { generateWeek, swapMeal } from '@recetario/domain/planner';
 import { seedPlan } from '@recetario/domain/seed';
 import type { MealType, MenuStyle, WeekPlan } from '@recetario/domain/types';
 
+import { aiStatus, draftRecipe } from './ai';
+import { draftWeekPlan } from './ai-plan';
 import {
   checkPassword,
   consumeResetToken,
@@ -354,6 +356,36 @@ async function handleApi(req: IncomingMessage, res: ServerResponse, url: URL): P
     save();
     const weekStart = url.searchParams.get('week') ?? todayWeekStart();
     sendJson(res, 200, { pantry: pantryViews(user.id), week: weekPayload(user.id, weekStart) });
+    return true;
+  }
+
+  if (path === '/api/week/ai-plan' && req.method === 'POST') {
+    const status = aiStatus();
+    if (!status.enabled) throw new HttpError(403, status.reason ?? 'La generación con IA está apagada.');
+    const body = await readBody(req);
+    const weekStart = str(body.weekStart) ?? todayWeekStart();
+    const record = ensureWeek(user.id, weekStart);
+    const budget = num(body.budget, record.plan.budget);
+    const preferences = str(body.preferences) ?? undefined;
+    const result = await draftWeekPlan(
+      { weekStart, budget, preferences },
+      [...recipesBySlug.values()],
+      productsById,
+    );
+    const plan = { ...result.plan, fridge: pantryOf(user.id).map((item) => item.productId), checked: [] };
+    const next = commitWeek(user.id, record, plan);
+    sendJson(res, 200, { week: weekPayload(user.id, next.weekStart), notes: result.notes, usedModel: result.usedModel });
+    return true;
+  }
+
+  if (path === '/api/recipes/draft' && req.method === 'POST') {
+    const status = aiStatus();
+    if (!status.enabled) throw new HttpError(403, status.reason ?? 'La generación con IA está apagada.');
+    const body = await readBody(req);
+    const hint = str(body.hint);
+    if (!hint) throw new HttpError(400, 'Dime qué plato quieres que escriba.');
+    const result = await draftRecipe(hint, productsById, new Set(recipesBySlug.keys()));
+    sendJson(res, 200, result);
     return true;
   }
 

@@ -10,7 +10,10 @@
     "sandbox": "ampx sandbox",
     "deploy": "ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID",
     "typecheck": "tsc --noEmit",
-    "data:check": "tsx local/check.ts"
+    "data:check": "tsx local/check.ts",
+    "recipe:draft": "tsx local/ai-draft.ts",
+    "recipe:promote": "tsx local/promote.ts",
+    "test": "tsx --test local/test/*.test.ts"
   },
   "dependencies": {
     "@aws-amplify/backend": "^1.25.1",
