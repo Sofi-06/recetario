@@ -126,3 +126,29 @@ test('formatos en pesos colombianos', () => {
   assert.equal(formatQuantity(1, 'porcion'), '—');
   assert.equal(RECIPES_BY_SLUG.get('avena-con-banano')?.name, 'Avena con banano');
 });
+
+test('los tres estilos arman 21 comidas que caben en el presupuesto', () => {
+  for (const style of ['economico', 'variado', 'rapido'] as const) {
+    const plan = generateWeek({ weekStart: WEEK_START, budget: 110000, seed: 11, style });
+    const priced = priceWeek(plan);
+    assert.equal(priced.mealCount, 21, `estilo ${style}`);
+    assert.ok(priced.total <= 110000, `estilo ${style} genero ${priced.total}`);
+  }
+});
+
+test('el estilo rapido usa recetas mas cortas que el variado con el mismo seed', () => {
+  const promedio = (style: 'variado' | 'rapido') => {
+    const plan = generateWeek({ weekStart: WEEK_START, budget: 200000, seed: 5, style });
+    const slugs = plan.days.flatMap((day) => day.meals.map((meal) => meal.slug));
+    const total = slugs.reduce((sum, slug) => sum + (RECIPES_BY_SLUG.get(slug)?.minutes ?? 0), 0);
+    return total / slugs.length;
+  };
+  assert.ok(promedio('rapido') < promedio('variado'));
+});
+
+test('cada receta trae pasos y minutos', () => {
+  for (const recipe of RECIPES) {
+    assert.ok(recipe.minutes > 0, `${recipe.slug} sin minutos`);
+    assert.ok(recipe.steps.length >= 2, `${recipe.slug} sin pasos`);
+  }
+});

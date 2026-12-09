@@ -8,6 +8,17 @@ export const MEAL_LABEL: Record<MealType, string> = {
   cena: 'Cena',
 };
 
+/** Cómo se arma el menú cuando se genera. */
+export type MenuStyle = 'economico' | 'variado' | 'rapido';
+
+export const MENU_STYLES: MenuStyle[] = ['economico', 'variado', 'rapido'];
+
+export const MENU_STYLE_LABEL: Record<MenuStyle, string> = {
+  economico: 'Económico',
+  variado: 'Variado',
+  rapido: 'Rápido',
+};
+
 export type Section = 'verduras' | 'despensa' | 'proteinas' | 'lacteos';
 
 export const SECTION_LABEL: Record<Section, string> = {
@@ -44,6 +55,10 @@ export interface Recipe {
   tags: string[];
   /** Ilustración de la ficha (se usa cuando no hay foto). */
   icon: string;
+  /** Tiempo aproximado de preparación, en minutos. */
+  minutes: number;
+  /** Pasos cortos para cocinarlo. */
+  steps: string[];
   lines: RecipeLine[];
 }
 

@@ -2,6 +2,9 @@ import { useMemo, useState } from 'react';
 
 import {
   MEAL_LABEL,
+  PANTRY_SUGGESTIONS,
+  PRODUCTS,
+  PRODUCTS_BY_ID,
   RECIPES,
   SECTION_LABEL,
   SECTION_ORDER,
@@ -13,7 +16,7 @@ import {
   priceWeek,
   recipeCost,
 } from '@recetario/domain';
-import type { MealType, PricedWeek, WeekPlan } from '@recetario/domain';
+import type { MealType, MenuStyle, PricedWeek, WeekPlan } from '@recetario/domain';
 
 import { WEEKDAYS, dayNumber, shortDate, weekdayIndex } from './dates';
 import { DishTile, Icon, Modal, ProgressBar } from './ui';
@@ -71,12 +74,14 @@ export function MarketPanel({
   onToggleChecked,
   onToggleFridge,
   onMarkAll,
+  onOpenFridge,
 }: {
   plan: WeekPlan;
   full?: boolean;
   onToggleChecked: (id: string) => void;
   onToggleFridge: (id: string) => void;
   onMarkAll: () => void;
+  onOpenFridge?: () => void;
 }) {
   const [discount, setDiscount] = useState(false);
   const list = useMemo(() => buildMarketList(plan), [plan]);
@@ -95,6 +100,11 @@ export function MarketPanel({
       </div>
 
       <FridgeStrip count={list.fridgeCount} discounted={discount} onToggle={() => setDiscount((v) => !v)} />
+      {onOpenFridge && (
+        <button className="link-inline" onClick={onOpenFridge} type="button">
+          Editar lo que tengo en la nevera
+        </button>
+      )}
 
       <div className={`market-sections${full ? ' two-col' : ''}`}>
         {sections.map((group) => (
@@ -150,9 +160,11 @@ export function MarketPanel({
 export function WeekTable({
   week,
   onSwap,
+  onOpenRecipe,
 }: {
   week: PricedWeek;
   onSwap: (dayIndex: number, mealType: MealType) => void;
+  onOpenRecipe: (slug: string) => void;
 }) {
   const now = new Date();
   const todayIso = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(
@@ -167,7 +179,8 @@ export function WeekTable({
       </div>
       <div className="week-rows">
         {week.days.map((day, dayIndex) => {
-          const iconFor = (slug: string) => RECIPES.find((r) => r.slug === slug)?.icon ?? 'arroz';
+          const recipeFor = (slug: string) => RECIPES.find((r) => r.slug === slug);
+          const iconFor = (slug: string) => recipeFor(slug)?.icon ?? 'arroz';
           const isToday = day.date === todayIso;
           return (
             <div key={day.date} className={`week-row${isToday ? ' is-today' : ''}`}>
@@ -177,19 +190,32 @@ export function WeekTable({
               </div>
               <div className="meals">
                 {day.meals.map((meal) => (
-                  <button
-                    key={meal.mealType}
-                    className="meal-card"
-                    onClick={() => onSwap(dayIndex, meal.mealType)}
-                    type="button"
-                    title={`Cambiar ${MEAL_LABEL[meal.mealType].toLowerCase()}`}
-                  >
-                    <DishTile icon={iconFor(meal.slug)} />
-                    <span className="meal-text">
-                      <span className="meal-name">{meal.name}</span>
-                      <span className="meal-cost">{formatCOP(meal.cost)}</span>
-                    </span>
-                  </button>
+                  <div key={meal.mealType} className="meal-card">
+                    <button
+                      className="meal-main"
+                      onClick={() => onOpenRecipe(meal.slug)}
+                      type="button"
+                      title={`Ver la receta de ${meal.name.toLowerCase()}`}
+                    >
+                      <DishTile icon={iconFor(meal.slug)} size={38} />
+                      <span className="meal-text">
+                        <span className="meal-name">{meal.name}</span>
+                        <span className="meal-cost">
+                          {formatCOP(meal.cost)}
+                          <em>{recipeFor(meal.slug)?.minutes ?? 0} min</em>
+                        </span>
+                      </span>
+                    </button>
+                    <button
+                      className="meal-swap"
+                      onClick={() => onSwap(dayIndex, meal.mealType)}
+                      type="button"
+                      aria-label={`Cambiar ${MEAL_LABEL[meal.mealType].toLowerCase()}`}
+                      title="Cambiar este plato"
+                    >
+                      <Icon name="cambiar" size={14} />
+                    </button>
+                  </div>
                 ))}
               </div>
               <div className="day-total">{formatCOP(day.total)}</div>
@@ -292,16 +318,34 @@ export function SwapDialog({
   );
 }
 
-export function MealRow({ name, icon, label, cost }: { name: string; icon: string; label: string; cost: number }) {
+export function MealRow({
+  name,
+  icon,
+  label,
+  cost,
+  minutes,
+  onOpen,
+}: {
+  name: string;
+  icon: string;
+  label: string;
+  cost: number;
+  minutes?: number;
+  onOpen?: () => void;
+}) {
   return (
-    <div className="today-meal">
+    <button className="today-meal" onClick={onOpen} type="button" aria-label={`Ver la receta de ${name}`}>
       <DishTile icon={icon} size={56} />
       <div className="today-meal-text">
         <span className="eyebrow tiny">{label}</span>
         <strong>{name}</strong>
-        <span className="today-cost">{formatCOP(cost)}</span>
+        <span className="today-cost">
+          {formatCOP(cost)}
+          {minutes ? <em>{minutes} min</em> : null}
+        </span>
       </div>
-    </div>
+      <Icon name="adelante" size={16} className="today-chevron" />
+    </button>
   );
 }
 
@@ -328,4 +372,263 @@ export function shareText(plan: WeekPlan): string {
     `Total: ${formatCOP(list.total)}`,
     `Ya en casa: ${formatCOP(list.fridgeTotal)} · falta comprar ${formatCOP(list.toBuy)}`,
   ].join('\n');
+}
+
+export function RecipeModal({
+  slug,
+  onClose,
+  onChange,
+}: {
+  slug: string;
+  onClose: () => void;
+  onChange?: () => void;
+}) {
+  const recipe = RECIPES.find((item) => item.slug === slug);
+  if (!recipe) return null;
+  const cost = recipeCost(recipe);
+
+  return (
+    <Modal title={recipe.name} onClose={onClose}>
+      <div className="recipe-modal">
+        <div className="recipe-modal-head">
+          <DishTile icon={recipe.icon} size={62} />
+          <div className="recipe-facts">
+            <span>
+              <strong>{formatCOP(cost)}</strong> la porción
+            </span>
+            <span>
+              <strong>{recipe.minutes} min</strong> de cocina
+            </span>
+            <span>
+              <strong>{recipe.lines.length}</strong> ingredientes
+            </span>
+          </div>
+        </div>
+
+        <div className="recipe-modal-tags">
+          {recipe.tags.map((tag) => (
+            <span key={tag} className="tag">
+              {tag}
+            </span>
+          ))}
+          {recipe.mealTypes.map((mealType) => (
+            <span key={mealType} className="tag soft">
+              {MEAL_LABEL[mealType]}
+            </span>
+          ))}
+        </div>
+
+        <div className="recipe-modal-grid">
+          <div>
+            <h3 className="section-label">Ingredientes</h3>
+            <ul className="recipe-lines">
+              {recipe.lines.map((line) => {
+                const product = PRODUCTS_BY_ID.get(line.productId);
+                return (
+                  <li key={line.productId}>
+                    <span>{product?.name ?? line.productId}</span>
+                    <span>{formatQuantity(line.quantity, product?.unit ?? 'u')}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+          <div>
+            <h3 className="section-label">Cómo se hace</h3>
+            <ol className="recipe-steps">
+              {recipe.steps.map((step, index) => (
+                <li key={step}>
+                  <span className="step-number">{index + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+
+        <div className="recipe-modal-foot">
+          <button className="button ghost" onClick={onClose} type="button">
+            Cerrar
+          </button>
+          {onChange && (
+            <button className="button primary" onClick={onChange} type="button">
+              <Icon name="cambiar" size={16} />
+              Cambiar este plato
+            </button>
+          )}
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+export function ShoppingMode({
+  plan,
+  onToggleChecked,
+  onClose,
+}: {
+  plan: WeekPlan;
+  onToggleChecked: (id: string) => void;
+  onClose: () => void;
+}) {
+  const list = useMemo(() => buildMarketList(plan), [plan]);
+  const sections = SECTION_ORDER.map((section) => ({
+    section,
+    items: list.items.filter((item) => item.section === section),
+  })).filter((group) => group.items.length > 0);
+  const done = list.checkedCount;
+  const percent = list.items.length === 0 ? 0 : Math.round((done / list.items.length) * 100);
+  const left = list.items.filter((item) => !item.checked).reduce((sum, item) => sum + item.cost, 0);
+
+  return (
+    <div className="shop-mode" role="dialog" aria-modal="true" aria-label="Modo mercado">
+      <header className="shop-head">
+        <div>
+          <span className="eyebrow tiny">Modo mercado</span>
+          <strong>
+            {done} de {list.items.length} productos
+          </strong>
+        </div>
+        <button className="button ghost" onClick={onClose} type="button">
+          Terminar
+        </button>
+      </header>
+      <ProgressBar percent={percent} />
+      <div className="shop-body">
+        {sections.map((group) => (
+          <section key={group.section}>
+            <h3 className="section-label">{SECTION_LABEL[group.section]}</h3>
+            <ul className="shop-items">
+              {group.items.map((item) => (
+                <li key={item.productId}>
+                  <button
+                    className={`shop-row${item.checked ? ' on' : ''}`}
+                    onClick={() => onToggleChecked(item.productId)}
+                    aria-pressed={item.checked}
+                    type="button"
+                  >
+                    <span className={`shop-check${item.checked ? ' on' : ''}`}>
+                      {item.checked && <Icon name="check" size={15} />}
+                    </span>
+                    <span className="shop-name">
+                      {item.name}
+                      {item.inFridge && <span className="fridge-chip">nevera</span>}
+                    </span>
+                    <span className="shop-qty">{formatQuantity(item.quantity, item.unit)}</span>
+                    <span className="shop-price">{formatCOP(item.cost)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+      <footer className="shop-foot">
+        <span>
+          Falta por comprar
+          <strong>{formatCOP(left)}</strong>
+        </span>
+        <button className="button primary" onClick={onClose} type="button">
+          Listo
+        </button>
+      </footer>
+    </div>
+  );
+}
+
+export function FridgeDrawer({
+  plan,
+  onToggleFridge,
+  onClose,
+}: {
+  plan: WeekPlan;
+  onToggleFridge: (id: string) => void;
+  onClose: () => void;
+}) {
+  const [query, setQuery] = useState('');
+  const inFridge = new Set(plan.fridge);
+  const list = useMemo(() => buildMarketList(plan), [plan]);
+  const needed = useMemo(() => new Set(list.items.map((item) => item.productId)), [list]);
+  const needle = query.trim().toLowerCase();
+  const products = PRODUCTS.filter((product) => !needle || product.name.toLowerCase().includes(needle));
+
+  return (
+    <Modal title="Lo que ya tienes en la nevera" onClose={onClose}>
+      <p className="modal-sub">
+        Marca lo que ya está en tu casa y la lista del mercado lo descuenta. Ahorras{' '}
+        {formatCOP(list.fridgeTotal)} esta semana.
+      </p>
+      <div className="fridge-suggest">
+        <span className="eyebrow tiny">Suele estar en la casa</span>
+        <div className="chips">
+          {PANTRY_SUGGESTIONS.map((id) => {
+            const product = PRODUCTS_BY_ID.get(id);
+            if (!product) return null;
+            return (
+              <button
+                key={id}
+                className={`chip${inFridge.has(id) ? ' on' : ''}`}
+                onClick={() => onToggleFridge(id)}
+                type="button"
+              >
+                {product.name}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <input
+        className="fridge-search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Buscar en la lista del mercado"
+        aria-label="Buscar producto"
+      />
+      <ul className="fridge-list">
+        {products.map((product) => {
+          const on = inFridge.has(product.id);
+          return (
+            <li key={product.id}>
+              <button
+                className={`fridge-row${on ? ' on' : ''}`}
+                onClick={() => onToggleFridge(product.id)}
+                aria-pressed={on}
+                type="button"
+              >
+                <span className={`check${on ? ' on' : ''}`}>{on && <Icon name="check" size={12} />}</span>
+                <span className="fridge-name">
+                  {product.name}
+                  {!needed.has(product.id) && <em>no está en esta semana</em>}
+                </span>
+                <span className="fridge-section">{SECTION_LABEL[product.section]}</span>
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </Modal>
+  );
+}
+
+export function StyleChips({ style, onChange }: { style: MenuStyle; onChange: (style: MenuStyle) => void }) {
+  const options: Array<{ id: MenuStyle; label: string; hint: string }> = [
+    { id: 'economico', label: 'Económico', hint: 'lo más barato primero' },
+    { id: 'variado', label: 'Variado', hint: 'de todo un poco' },
+    { id: 'rapido', label: 'Rápido', hint: 'platos de pocos minutos' },
+  ];
+  return (
+    <div className="style-chips">
+      {options.map((option) => (
+        <button
+          key={option.id}
+          className={`style-chip${style === option.id ? ' on' : ''}`}
+          onClick={() => onChange(option.id)}
+          type="button"
+          title={option.hint}
+        >
+          {option.label}
+        </button>
+      ))}
+    </div>
+  );
 }

@@ -1,105 +1,196 @@
-import { createContext, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import {
   DEFAULT_BUDGET,
+  DEFAULT_FRIDGE,
+  addDays,
   buildMarketList,
   generateWeek,
   mondayOf,
   seedPlan,
   swapMeal as swapInPlan,
 } from '@recetario/domain';
-import type { MealType, WeekPlan } from '@recetario/domain';
+import type { MealType, MenuStyle, WeekPlan } from '@recetario/domain';
 
-const STORAGE_KEY = 'recetario.plan.v1';
+interface Persisted {
+  weeks: Record<string, WeekPlan>;
+  current: string;
+  style: MenuStyle;
+}
 
 interface Store {
   plan: WeekPlan;
+  style: MenuStyle;
+  isCurrentWeek: boolean;
   setBudget: (budget: number) => void;
   swap: (dayIndex: number, mealType: MealType, slug: string) => void;
-  regenerate: () => void;
+  regenerate: (style?: MenuStyle) => void;
   toggleFridge: (productId: string) => void;
   toggleChecked: (productId: string) => void;
   markAllBought: () => void;
   goToWeek: (offset: number) => void;
+  goToToday: () => void;
+  setStyle: (style: MenuStyle) => void;
   reset: () => void;
+  canUndo: boolean;
+  undo: () => void;
 }
 
 const StoreContext = createContext<Store | null>(null);
+
+function storageKey(userId: string) {
+  return `recetario.plan.v2:${userId}`;
+}
 
 function todayWeekStart(): string {
   return mondayOf(new Date());
 }
 
-function load(): WeekPlan {
+function load(userId: string): Persisted {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(storageKey(userId));
     if (raw) {
-      const parsed = JSON.parse(raw) as WeekPlan;
-      if (parsed.days?.length === 7) return parsed;
+      const parsed = JSON.parse(raw) as Persisted;
+      if (parsed?.current && parsed.weeks?.[parsed.current]?.days?.length === 7) {
+        return { ...parsed, style: parsed.style ?? 'variado' };
+      }
     }
   } catch {
     // si el guardado está roto, arrancamos con la semana de ejemplo
   }
-  return seedPlan(todayWeekStart(), DEFAULT_BUDGET);
+  const current = todayWeekStart();
+  return {
+    current,
+    style: 'variado',
+    weeks: { [current]: seedPlan(current, DEFAULT_BUDGET, DEFAULT_FRIDGE) },
+  };
 }
 
-export function StoreProvider({ children }: { children: ReactNode }) {
-  const [plan, setPlan] = useState<WeekPlan>(load);
+export function StoreProvider({ userId, children }: { userId: string; children: ReactNode }) {
+  const [state, setState] = useState<Persisted>(() => load(userId));
+  const history = useRef<Persisted[]>([]);
 
   useEffect(() => {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(plan));
+      localStorage.setItem(storageKey(userId), JSON.stringify(state));
     } catch {
       // sin espacio o sin permiso: la app sigue funcionando en memoria
     }
-  }, [plan]);
+  }, [state, userId]);
+
+  const commit = useCallback((updater: (current: Persisted) => Persisted) => {
+    setState((previous) => {
+      history.current = [...history.current.slice(-9), previous];
+      return updater(previous);
+    });
+  }, []);
+
+  const updateWeek = useCallback(
+    (updater: (plan: WeekPlan) => WeekPlan) => {
+      commit((previous) => {
+        const plan = previous.weeks[previous.current];
+        return { ...previous, weeks: { ...previous.weeks, [previous.current]: updater(plan) } };
+      });
+    },
+    [commit],
+  );
+
+  const plan = state.weeks[state.current];
 
   const store = useMemo<Store>(
     () => ({
       plan,
-      setBudget: (budget) => setPlan((current) => ({ ...current, budget: Math.max(0, budget) })),
+      style: state.style,
+      isCurrentWeek: state.current === todayWeekStart(),
+      setBudget: (budget) => updateWeek((current) => ({ ...current, budget: Math.max(0, budget) })),
       swap: (dayIndex, mealType, slug) =>
-        setPlan((current) => swapInPlan(current, dayIndex, mealType, slug)),
-      regenerate: () =>
-        setPlan((current) =>
-          generateWeek({
-            weekStart: current.weekStart,
-            budget: current.budget,
-            fridge: current.fridge,
+        updateWeek((current) => swapInPlan(current, dayIndex, mealType, slug)),
+      regenerate: (style) =>
+        commit((previous) => {
+          const nextStyle = style ?? previous.style;
+          const base = previous.weeks[previous.current];
+          const generated = generateWeek({
+            weekStart: base.weekStart,
+            budget: base.budget,
+            fridge: base.fridge,
+            style: nextStyle,
             seed: Math.floor(Math.random() * 100000) + 1,
-          }),
-        ),
+          });
+          return {
+            ...previous,
+            style: nextStyle,
+            weeks: { ...previous.weeks, [previous.current]: { ...generated, checked: [] } },
+          };
+        }),
       toggleFridge: (productId) =>
-        setPlan((current) => ({
+        updateWeek((current) => ({
           ...current,
           fridge: current.fridge.includes(productId)
             ? current.fridge.filter((id) => id !== productId)
             : [...current.fridge, productId],
         })),
       toggleChecked: (productId) =>
-        setPlan((current) => ({
+        updateWeek((current) => ({
           ...current,
           checked: current.checked.includes(productId)
             ? current.checked.filter((id) => id !== productId)
             : [...current.checked, productId],
         })),
       markAllBought: () =>
-        setPlan((current) => {
+        updateWeek((current) => {
           const all = buildMarketList(current).items.map((item) => item.productId);
           const done = current.checked.length === all.length;
           return { ...current, checked: done ? [] : all };
         }),
       goToWeek: (offset) =>
-        setPlan((current) => {
-          const start = new Date(`${current.weekStart}T12:00:00`);
-          start.setDate(start.getDate() + offset * 7);
-          const weekStart = start.toISOString().slice(0, 10);
-          return { ...seedPlan(weekStart, current.budget, current.fridge), checked: [] };
+        commit((previous) => {
+          const weekStart = addDays(previous.current, offset * 7);
+          const existing = previous.weeks[weekStart];
+          return {
+            ...previous,
+            current: weekStart,
+            weeks: {
+              ...previous.weeks,
+              [weekStart]:
+                existing ??
+                seedPlan(weekStart, previous.weeks[previous.current].budget, previous.weeks[previous.current].fridge),
+            },
+          };
         }),
-      reset: () => setPlan(seedPlan(todayWeekStart(), DEFAULT_BUDGET)),
+      goToToday: () =>
+        commit((previous) => {
+          const weekStart = todayWeekStart();
+          const existing = previous.weeks[weekStart];
+          return {
+            ...previous,
+            current: weekStart,
+            weeks: {
+              ...previous.weeks,
+              [weekStart]:
+                existing ??
+                seedPlan(weekStart, previous.weeks[previous.current].budget, previous.weeks[previous.current].fridge),
+            },
+          };
+        }),
+      setStyle: (style) => setState((previous) => ({ ...previous, style })),
+      reset: () =>
+        commit((previous) => {
+          const weekStart = previous.current;
+          return {
+            ...previous,
+            weeks: { ...previous.weeks, [weekStart]: seedPlan(weekStart, DEFAULT_BUDGET, DEFAULT_FRIDGE) },
+          };
+        }),
+      canUndo: history.current.length > 0,
+      undo: () =>
+        setState(() => {
+          const last = history.current[history.current.length - 1];
+          history.current = history.current.slice(0, -1);
+          return last;
+        }),
     }),
-    [plan],
+    [plan, state.style, state.current, commit, updateWeek],
   );
 
   return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;

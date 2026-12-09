@@ -17,14 +17,49 @@ suma exactamente lo mismo que el menú.
 
 ## Qué hace hoy
 
+- **Cuenta propia**: registro e inicio de sesión con correo y contraseña. Cada persona ve su semana, guardada
+  en el navegador. También hay un botón **Entrar en modo demo** para probar sin crear cuenta.
 - **Menú semanal de 21 comidas** (desayuno, almuerzo y cena), con el costo de cada plato y el total del día.
+- **Tres formas de armar el menú**: económico (lo más barato primero), variado (de todo un poco) y rápido
+  (platos de pocos minutos).
 - **Presupuesto editable**: si el menú se pasa, se regenera con platos más económicos hasta caber.
 - **Cambiar un plato** y ver en el momento cuánto sube o baja la semana y cómo cambia la lista.
+- **Receta de cada plato**: ingredientes con cantidades y pasos de cocina, con enlace propio
+  (`#receta/pollo-guisado`) para compartirla.
 - **Lista del mercado** agrupada por sección (verduras y frutas, granos y despensa, proteínas, lácteos y pan),
   con cantidades y precios.
+- **Modo mercado**: pantalla completa para ir marcando lo que se echa al canasto, con el total pendiente abajo.
 - **"Ya tienes 4 cosas en la nevera"**: marca lo que ya tienes y descuenta ese dinero de lo que falta comprar.
+- **Semanas**: se puede mirar la semana pasada o planear la siguiente, cada una con su propio menú y lista.
 - **Compartir la lista** como texto para pegarla en WhatsApp.
 - **Vista de celular** con lo que toca comer hoy, los próximos días y el resumen de la lista.
+
+## Capturas
+
+| Ingreso | Menú de la semana |
+| --- | --- |
+| ![Ingreso](docs/capturas/ingreso.png) | ![Menú](docs/capturas/menu-web.png) |
+
+| Receta | Modo mercado |
+| --- | --- |
+| ![Receta](docs/capturas/receta.png) | ![Modo mercado](docs/capturas/modo-mercado.png) |
+
+| Lista del mercado | Nevera |
+| --- | --- |
+| ![Lista](docs/capturas/lista-mercado.png) | ![Nevera](docs/capturas/nevera.png) |
+
+| Recetario | Celular |
+| --- | --- |
+| ![Recetario](docs/capturas/recetas.png) | ![Celular](docs/capturas/menu-celular.png) |
+
+## Cómo entrar
+
+La versión local guarda las cuentas en el navegador: el correo y la contraseña quedan como hash PBKDF2
+(SHA-256, 120.000 iteraciones) en `localStorage`, nunca en texto plano. Al conectar el backend de Amplify
+esto se cambia por el auth de Cognito y la interfaz no cambia.
+
+- `http://localhost:5173/` muestra el ingreso (registro o inicio de sesión).
+- `http://localhost:5173/?demo=1` entra con la cuenta de demostración, sin escribir nada.
 
 Los precios son de referencia en Tunja y viven en un solo archivo de datos (`packages/domain/src/catalog.ts`),
 así que se pueden ajustar sin tocar la lógica.
@@ -46,10 +81,12 @@ Requiere Node 20 o superior.
 recetario/
 ├── frontend/            # React + Vite + TypeScript (la app que se ve)
 │   └── src/
-│       ├── App.tsx      # navegación y modales
+│       ├── App.tsx      # navegación, modales y cuenta
+│       ├── LoginPage.tsx
 │       ├── pages.tsx    # menú, lista, presupuesto, recetas, vista de hoy
 │       ├── components.tsx
-│       ├── store.tsx    # estado + guardado en el navegador
+│       ├── auth/        # cuentas locales (PBKDF2) y contexto de sesión
+│       ├── store.tsx    # estado, semanas y guardado por cuenta
 │       └── ui.tsx
 ├── backend/             # AWS Amplify Gen 3
 │   └── amplify/
@@ -59,6 +96,7 @@ recetario/
 ├── packages/domain/     # la lógica compartida, en TypeScript puro
 │   └── src/
 │       ├── catalog.ts   # 23 productos del mercado y 24 recetas
+│       ├── details.ts   # minutos y pasos de cada receta
 │       ├── planner.ts   # costos, precios de la semana, generar menú, cambiar un plato
 │       ├── market.ts    # lista del mercado y descuento de la nevera
 │       └── seed.ts      # la semana con la que abre la app

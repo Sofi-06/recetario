@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 
 import {
+  MEAL_LABEL,
+  MENU_STYLE_LABEL,
   PRODUCTS_BY_ID,
   formatAmount,
   RECIPES,
@@ -12,7 +14,8 @@ import {
 } from '@recetario/domain';
 import type { MealType } from '@recetario/domain';
 
-import { BudgetCard, MarketPanel, MealRow, TipStrip, WeekTable } from './components';
+import { initials, useAuth } from './auth/AuthContext';
+import { BudgetCard, MarketPanel, MealRow, StyleChips, TipStrip, WeekTable } from './components';
 import { WEEKDAYS, WEEKDAYS_LONG, dayNumber, longDate, shortDate, todayISO, weekdayIndex, weekRangeLabel } from './dates';
 import { useStore } from './store';
 import { DishTile, Icon, ProgressBar } from './ui';
@@ -20,11 +23,28 @@ import { DishTile, Icon, ProgressBar } from './ui';
 export function MenuPage({
   onSwap,
   onShare,
+  onOpenRecipe,
+  onOpenShopping,
+  onOpenFridge,
 }: {
   onSwap: (dayIndex: number, mealType: MealType) => void;
   onShare: () => void;
+  onOpenRecipe: (slug: string) => void;
+  onOpenShopping: () => void;
+  onOpenFridge: () => void;
 }) {
-  const { plan, regenerate, toggleChecked, toggleFridge, markAllBought } = useStore();
+  const {
+    plan,
+    style,
+    regenerate,
+    setStyle,
+    goToWeek,
+    goToToday,
+    isCurrentWeek,
+    toggleChecked,
+    toggleFridge,
+    markAllBought,
+  } = useStore();
   const week = useMemo(() => priceWeek(plan), [plan]);
 
   return (
@@ -38,29 +58,61 @@ export function MenuPage({
           </p>
         </div>
         <div className="page-actions">
-          <button className="button ghost" onClick={regenerate} type="button">
-            <Icon name="cambiar" size={16} />
-            Regenerar menú
-          </button>
-          <button className="button primary" onClick={onShare} type="button">
+          <button className="button ghost" onClick={onShare} type="button">
             <Icon name="compartir" size={16} />
             Compartir lista
+          </button>
+          <button className="button primary" onClick={onOpenShopping} type="button">
+            <Icon name="canasta" size={16} />
+            Ir al mercado
           </button>
         </div>
       </header>
 
+      <div className="week-nav">
+        <button className="icon-button" onClick={() => goToWeek(-1)} type="button" aria-label="Semana anterior">
+          <Icon name="atras" size={18} />
+        </button>
+        <div className="week-nav-label">
+          <strong>Semana del {shortDate(plan.weekStart)}</strong>
+          <span>
+            {isCurrentWeek ? 'esta semana' : 'otra semana'} · {MENU_STYLE_LABEL[style].toLowerCase()}
+          </span>
+        </div>
+        <button className="icon-button" onClick={() => goToWeek(1)} type="button" aria-label="Semana siguiente">
+          <Icon name="adelante" size={18} />
+        </button>
+        {!isCurrentWeek && (
+          <button className="button ghost small" onClick={goToToday} type="button">
+            Hoy
+          </button>
+        )}
+      </div>
+
       <div className="content-grid">
         <div className="col-main">
-          <WeekTable week={week} onSwap={onSwap} />
+          <WeekTable week={week} onSwap={onSwap} onOpenRecipe={onOpenRecipe} />
           <TipStrip week={week} />
         </div>
         <aside className="col-side">
           <BudgetCard week={week} />
+          <section className="card">
+            <div className="card-head">
+              <h2 className="card-title">Cómo armo el menú</h2>
+            </div>
+            <StyleChips style={style} onChange={setStyle} />
+            <button className="button ghost block" onClick={() => regenerate()} type="button">
+              <Icon name="cambiar" size={16} />
+              Regenerar menú
+            </button>
+            <p className="footnote">Mismo presupuesto, otra combinación de platos.</p>
+          </section>
           <MarketPanel
             plan={plan}
             onToggleChecked={toggleChecked}
             onToggleFridge={toggleFridge}
             onMarkAll={markAllBought}
+            onOpenFridge={onOpenFridge}
           />
         </aside>
       </div>
@@ -68,7 +120,15 @@ export function MenuPage({
   );
 }
 
-export function ListaPage({ onShare }: { onShare: () => void }) {
+export function ListaPage({
+  onShare,
+  onOpenShopping,
+  onOpenFridge,
+}: {
+  onShare: () => void;
+  onOpenShopping: () => void;
+  onOpenFridge: () => void;
+}) {
   const { plan, toggleChecked, toggleFridge, markAllBought } = useStore();
   const week = useMemo(() => priceWeek(plan), [plan]);
   const list = useMemo(() => buildMarketList(plan), [plan]);
@@ -88,6 +148,10 @@ export function ListaPage({ onShare }: { onShare: () => void }) {
             <Icon name="compartir" size={16} />
             Compartir lista
           </button>
+          <button className="button primary" onClick={onOpenShopping} type="button">
+            <Icon name="canasta" size={16} />
+            Ir al mercado
+          </button>
         </div>
       </header>
 
@@ -99,6 +163,7 @@ export function ListaPage({ onShare }: { onShare: () => void }) {
             onToggleChecked={toggleChecked}
             onToggleFridge={toggleFridge}
             onMarkAll={markAllBought}
+            onOpenFridge={onOpenFridge}
           />
         </div>
         <aside className="col-side">
@@ -119,6 +184,10 @@ export function ListaPage({ onShare }: { onShare: () => void }) {
                 <span className="dot sand" /> En la nevera: no hay que comprarlo
               </li>
             </ul>
+            <button className="button ghost block" onClick={onOpenFridge} type="button">
+              <Icon name="nevera" size={16} />
+              Editar mi nevera
+            </button>
           </section>
         </aside>
       </div>
@@ -148,7 +217,7 @@ export function PresupuestoPage() {
           <p className="page-sub">Semana del {shortDate(plan.weekStart)} · mercado de Tunja</p>
         </div>
         <div className="page-actions">
-          <button className="button primary" onClick={regenerate} type="button">
+          <button className="button primary" onClick={() => regenerate()} type="button">
             <Icon name="cambiar" size={16} />
             Regenerar con este presupuesto
           </button>
@@ -258,7 +327,23 @@ export function PresupuestoPage() {
   );
 }
 
-export function RecetasPage() {
+const RECIPE_FILTERS: Array<{ id: 'todas' | MealType; label: string }> = [
+  { id: 'todas', label: 'Todas' },
+  { id: 'desayuno', label: 'Desayunos' },
+  { id: 'almuerzo', label: 'Almuerzos' },
+  { id: 'cena', label: 'Cenas' },
+];
+
+export function RecetasPage({ onOpenRecipe }: { onOpenRecipe: (slug: string) => void }) {
+  const [filter, setFilter] = useState<'todas' | MealType>('todas');
+  const recipes = useMemo(
+    () =>
+      [...RECIPES]
+        .filter((recipe) => filter === 'todas' || recipe.mealTypes.includes(filter))
+        .sort((a, b) => recipeCost(a) - recipeCost(b)),
+    [filter],
+  );
+
   return (
     <div className="page">
       <header className="page-head">
@@ -268,17 +353,28 @@ export function RecetasPage() {
           <p className="page-sub">{RECIPES.length} recetas con precio calculado por ingredientes</p>
         </div>
       </header>
+      <div className="chips filters">
+        {RECIPE_FILTERS.map((option) => (
+          <button
+            key={option.id}
+            className={`chip${filter === option.id ? ' on' : ''}`}
+            onClick={() => setFilter(option.id)}
+            type="button"
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
       <div className="recipe-grid">
-        {[...RECIPES]
-          .sort((a, b) => recipeCost(a) - recipeCost(b))
-          .map((recipe) => (
-            <article key={recipe.slug} className="card recipe-card">
+        {recipes.map((recipe) => (
+          <article key={recipe.slug} className="card recipe-card">
+            <button className="recipe-open" onClick={() => onOpenRecipe(recipe.slug)} type="button">
               <div className="recipe-head">
                 <DishTile icon={recipe.icon} size={48} />
                 <div>
                   <h3>{recipe.name}</h3>
                   <p className="recipe-meta">
-                    {recipe.mealTypes.join(' · ')} · {formatCOP(recipeCost(recipe))}
+                    {formatCOP(recipeCost(recipe))} · {recipe.minutes} min
                   </p>
                 </div>
               </div>
@@ -300,15 +396,26 @@ export function RecetasPage() {
                   </span>
                 ))}
               </div>
-            </article>
-          ))}
+              <span className="recipe-cta">Ver la receta</span>
+            </button>
+          </article>
+        ))}
       </div>
     </div>
   );
 }
 
-export function TodayView({ onShare, onGoToTab }: { onShare: () => void; onGoToTab: (tab: 'lista' | 'presupuesto') => void }) {
+export function TodayView({
+  onShare,
+  onGoToTab,
+  onOpenRecipe,
+}: {
+  onShare: () => void;
+  onGoToTab: (tab: 'lista' | 'presupuesto' | 'perfil') => void;
+  onOpenRecipe: (slug: string) => void;
+}) {
   const { plan, markAllBought } = useStore();
+  const { user } = useAuth();
   const week = useMemo(() => priceWeek(plan), [plan]);
   const list = useMemo(() => buildMarketList(plan), [plan]);
   const today = todayISO();
@@ -322,6 +429,7 @@ export function TodayView({ onShare, onGoToTab }: { onShare: () => void; onGoToT
     .filter(Boolean)
     .slice(0, 3);
   const top = [...list.items].sort((a, b) => b.cost - a.cost).slice(0, 3);
+  const firstName = (user?.name ?? 'Sofi').split(' ')[0];
 
   return (
     <div className="mobile-page">
@@ -332,20 +440,32 @@ export function TodayView({ onShare, onGoToTab }: { onShare: () => void; onGoToT
           </span>
           <span className="brand-name">Recetario</span>
         </div>
-        <div className="avatar">ST</div>
+        <button className="avatar" onClick={() => onGoToTab('perfil')} type="button" aria-label="Tu perfil">
+          {initials(user?.name ?? 'Sofi')}
+        </button>
       </header>
 
       <span className="eyebrow">Hoy · {WEEKDAYS_LONG[weekdayIndex(day.date)]}</span>
-      <h1 className="page-title mobile-title">{longDate(day.date)}</h1>
+      <h1 className="page-title mobile-title">Hola, {firstName}</h1>
+      <p className="page-sub mobile-sub">{longDate(day.date)}</p>
 
       <BudgetCard week={week} compact />
 
       <h2 className="section-title">Comidas de hoy</h2>
       <div className="today-list">
         {day.meals.map((meal) => {
-          const icon = RECIPES.find((r) => r.slug === meal.slug)?.icon ?? 'arroz';
-          const label = meal.mealType === 'desayuno' ? 'Desayuno' : meal.mealType === 'almuerzo' ? 'Almuerzo' : 'Cena';
-          return <MealRow key={meal.mealType} name={meal.name} icon={icon} label={label} cost={meal.cost} />;
+          const recipe = RECIPES.find((r) => r.slug === meal.slug);
+          return (
+            <MealRow
+              key={meal.mealType}
+              name={meal.name}
+              icon={recipe?.icon ?? 'arroz'}
+              label={MEAL_LABEL[meal.mealType]}
+              cost={meal.cost}
+              minutes={recipe?.minutes ?? 0}
+              onOpen={() => onOpenRecipe(meal.slug)}
+            />
+          );
         })}
       </div>
 

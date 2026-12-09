@@ -1,6 +1,6 @@
 import { PRODUCTS_BY_ID, RECIPES, RECIPES_BY_SLUG } from './catalog';
 import { MEAL_TYPES } from './types';
-import type { DayPlan, MealType, PricedDay, PricedWeek, Recipe, WeekPlan } from './types';
+import type { DayPlan, MealType, MenuStyle, PricedDay, PricedWeek, Recipe, WeekPlan } from './types';
 
 /** Costo de una receta: suma de sus líneas, redondeada al peso. */
 export function recipeCost(recipe: Recipe, products = PRODUCTS_BY_ID): number {
@@ -113,7 +113,45 @@ export interface GenerateOptions {
   budget: number;
   seed?: number;
   fridge?: string[];
+  style?: MenuStyle;
   recipes?: Recipe[];
+}
+
+/** Ingrediente principal de una receta, para no repetirlo en el mismo día. */
+const MAIN_TAGS = [
+  'pollo',
+  'huevos',
+  'atún',
+  'lentejas',
+  'fríjoles',
+  'pasta',
+  'arroz',
+  'arepa',
+  'plátano',
+  'mazorca',
+  'pan',
+  'avena',
+  'queso',
+  'sopa',
+];
+
+function mainTag(recipe: Recipe): string | undefined {
+  return recipe.tags.find((tag) => MAIN_TAGS.includes(tag));
+}
+
+function orderByStyle(
+  candidates: Recipe[],
+  style: MenuStyle,
+  costOf: Map<string, number>,
+  random: () => number,
+): Recipe[] {
+  if (style === 'economico') {
+    return [...candidates].sort((a, b) => (costOf.get(a.slug) ?? 0) - (costOf.get(b.slug) ?? 0));
+  }
+  if (style === 'rapido') {
+    return [...candidates].sort((a, b) => a.minutes - b.minutes);
+  }
+  return shuffle(candidates, random);
 }
 
 /**
@@ -122,7 +160,7 @@ export interface GenerateOptions {
  * por opciones más económicas hasta entrar en el presupuesto.
  */
 export function generateWeek(options: GenerateOptions): WeekPlan {
-  const { weekStart, budget, seed = 1, fridge = [] } = options;
+  const { weekStart, budget, seed = 1, fridge = [], style = 'variado' } = options;
   const recipes = options.recipes ?? RECIPES;
   const random = rng(seed);
   const dates = weekDates(weekStart);
@@ -131,16 +169,24 @@ export function generateWeek(options: GenerateOptions): WeekPlan {
 
   const days: DayPlan[] = dates.map((date) => ({ date, meals: [] }));
 
+  const tagOf = new Map(recipes.map((recipe) => [recipe.slug, mainTag(recipe)]));
+
   for (const day of days) {
     const usedToday = new Set<string>();
     const usedThisWeek = new Set(days.flatMap((d) => d.meals.map((m) => m.slug)));
     for (const mealType of MEAL_TYPES) {
-      const pool = shuffle(
-        recipes.filter((r) => r.mealTypes.includes(mealType) && !usedToday.has(r.slug)),
-        random,
+      const pool = recipes.filter((r) => r.mealTypes.includes(mealType) && !usedToday.has(r.slug));
+      const usedMainToday = new Set(
+        day.meals.map((meal) => tagOf.get(meal.slug)).filter((tag): tag is string => Boolean(tag)),
       );
       const fresh = pool.filter((r) => !usedThisWeek.has(r.slug));
-      const pick = (fresh.length > 0 ? fresh : pool)[0];
+      const preferred = fresh.length > 0 ? fresh : pool;
+      const varied = preferred.filter((recipe) => {
+        const tag = tagOf.get(recipe.slug);
+        return !tag || !usedMainToday.has(tag);
+      });
+      const ordered = orderByStyle(varied.length > 0 ? varied : preferred, style, costOf, random);
+      const pick = ordered[0];
       if (!pick) continue;
       usedToday.add(pick.slug);
       usedThisWeek.add(pick.slug);
