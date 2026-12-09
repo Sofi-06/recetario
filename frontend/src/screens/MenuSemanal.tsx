@@ -1,7 +1,5 @@
-import { useMemo } from 'react';
-
-import { RECIPES_BY_SLUG, formatCOP, priceWeek } from '@recetario/domain';
-import type { MealType } from '@recetario/domain';
+import { formatCOP } from '@recetario/domain/ui';
+import type { MealType } from '@recetario/domain/types';
 
 import { WEEKDAYS_LONG, longDate, weekdayIndex } from '../dates';
 import { useStore } from '../store';
@@ -16,8 +14,7 @@ export function MenuSemanal({
   onOpenRecipe: (slug: string) => void;
   onEditDay: (dayIndex: number) => void;
 }) {
-  const { plan } = useStore();
-  const week = useMemo(() => priceWeek(plan), [plan]);
+  const { priced: week, recipesBySlug } = useStore();
 
   return (
     <div className="page page-menu">
@@ -53,7 +50,7 @@ export function MenuSemanal({
               </header>
               <div className="meal-grid">
                 {day.meals.map((meal) => {
-                  const receta = RECIPES_BY_SLUG.get(meal.slug);
+                  const receta = recipesBySlug.get(meal.slug);
                   return (
                     <button
                       key={meal.mealType}

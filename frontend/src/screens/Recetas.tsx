@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react';
 
-import { RECIPES, formatCOP, recipeCost } from '@recetario/domain';
-import type { MealType } from '@recetario/domain';
+import { formatCOP } from '@recetario/domain/ui';
+import type { MealType } from '@recetario/domain/types';
 
+import { useStore } from '../store';
 import { Icon, Photo } from '../ui';
 
 const FILTROS: Array<{ id: 'todas' | MealType; label: string }> = [
@@ -13,20 +14,21 @@ const FILTROS: Array<{ id: 'todas' | MealType; label: string }> = [
 ];
 
 export function Recetas({ onOpenRecipe }: { onOpenRecipe: (slug: string) => void }) {
+  const { recipes } = useStore();
   const [filtro, setFiltro] = useState<'todas' | MealType>('todas');
   const recetas = useMemo(
     () =>
-      [...RECIPES]
+      recipes
         .filter((recipe) => filtro === 'todas' || recipe.mealTypes.includes(filtro))
-        .sort((a, b) => recipeCost(a) - recipeCost(b)),
-    [filtro],
+        .sort((a, b) => a.cost - b.cost),
+    [filtro, recipes],
   );
 
   return (
     <div className="page">
       <div>
         <h1 className="page-title">Recetas</h1>
-        <p className="page-sub">{RECIPES.length} recetas con el precio de sus ingredientes</p>
+        <p className="page-sub">{recipes.length} recetas con el precio de sus ingredientes</p>
       </div>
 
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
@@ -49,7 +51,7 @@ export function Recetas({ onOpenRecipe }: { onOpenRecipe: (slug: string) => void
             <span className="recipe-card-body">
               <span className="recipe-card-name">{recipe.name}</span>
               <span className="recipe-card-meta">
-                <span className="price-pill">{formatCOP(recipeCost(recipe))}</span>
+                <span className="price-pill">{formatCOP(recipe.cost)}</span>
                 <span>
                   <Icon name="reloj" size={12} /> {recipe.minutes} min
                 </span>

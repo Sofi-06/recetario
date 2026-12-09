@@ -1,19 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import {
-  MEAL_LABEL,
-  RECIPES,
-  RECIPES_BY_SLUG,
-  candidatesFor,
-  formatCOP,
-  recipeCost,
-  priceWeek,
-} from '@recetario/domain';
-import type { MealType } from '@recetario/domain';
+import { MEAL_LABEL, formatCOP } from '@recetario/domain/ui';
+import type { MealType } from '@recetario/domain/types';
 
 import { AuthProvider, useAuth } from './auth/AuthContext';
 import { AccountMenu } from './AccountMenu';
-import { shareText } from './components';
+import { copyText } from './components';
 import { WEEKDAYS, dayNumber, weekdayIndex } from './dates';
 import { Despensa } from './screens/Despensa';
 import { Inicio } from './screens/Inicio';
@@ -83,14 +75,14 @@ function Gate() {
   }
 
   return (
-    <StoreProvider key={user.id} userId={user.id}>
+    <StoreProvider>
       <Shell aviso={aviso} setAviso={setAviso} />
     </StoreProvider>
   );
 }
 
 function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: string | null) => void }) {
-  const { plan, swap, markAllBought } = useStore();
+  const { plan, swap, markAllBought, recipesBySlug, shareText } = useStore();
   const { user } = useAuth();
   const [route, setRoute] = useState<Route>(() => parseHash());
   const [editarDia, setEditarDia] = useState<number | null>(null);
@@ -117,14 +109,14 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
 
   const compartir = useCallback(async () => {
     try {
-      await navigator.clipboard.writeText(shareText(plan));
+      await copyText(shareText);
       setAviso('Lista copiada. Ya la puedes pegar en WhatsApp.');
     } catch {
       setAviso('Este navegador no dejó copiar la lista.');
     }
-  }, [plan, setAviso]);
+  }, [shareText, setAviso]);
 
-  const receta = route.name === 'receta' ? RECIPES_BY_SLUG.get(route.slug) : undefined;
+  const receta = route.name === 'receta' ? recipesBySlug.get(route.slug) : undefined;
   const tabActiva: Tab = route.name === 'receta' ? 'recetas' : route.name;
   const nombre = user?.name ?? 'Sofía';
 
@@ -212,7 +204,6 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
 
       {cambiar && (
         <SwapDialog
-          plan={plan}
           target={cambiar}
           onClose={() => setCambiar(null)}
           onPick={(slug) => {
@@ -242,23 +233,25 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
 }
 
 function SwapDialog({
-  plan,
   target,
   onClose,
   onPick,
 }: {
-  plan: ReturnType<typeof useStore>['plan'];
   target: { dayIndex: number; mealType: MealType };
   onClose: () => void;
   onPick: (slug: string) => void;
 }) {
+  const { plan, recipesBySlug, candidates } = useStore();
   const dia = plan.days[target.dayIndex];
   const actual = dia.meals.find((meal) => meal.mealType === target.mealType);
-  const recetaActual = actual ? RECIPES_BY_SLUG.get(actual.slug) : undefined;
-  const costoActual = recetaActual ? recipeCost(recetaActual) : 0;
+  const recetaActual = actual ? recipesBySlug.get(actual.slug) : undefined;
+  const costoActual = recetaActual?.cost ?? 0;
   const opciones = useMemo(
-    () => candidatesFor(target.mealType, dia).sort((a, b) => recipeCost(a) - recipeCost(b)),
-    [target.mealType, dia],
+    () =>
+      candidates[target.mealType].filter(
+        (recipe) => !dia.meals.some((meal) => meal.slug === recipe.slug),
+      ),
+    [candidates, target.mealType, dia],
   );
 
   return (
@@ -268,7 +261,7 @@ function SwapDialog({
       </p>
       <div className="needs-list">
         {opciones.map((recipe) => {
-          const costo = recipeCost(recipe);
+          const costo = recipe.cost;
           const delta = costo - costoActual;
           return (
             <button key={recipe.slug} className="item-row" onClick={() => onPick(recipe.slug)} type="button">
@@ -296,8 +289,8 @@ function AddToMenuDialog({
   onClose: () => void;
   onPick: (dayIndex: number, mealType: MealType) => void;
 }) {
-  const { plan } = useStore();
-  const receta = RECIPES_BY_SLUG.get(slug);
+  const { plan, recipesBySlug } = useStore();
+  const receta = recipesBySlug.get(slug);
   const tipos = (receta?.mealTypes ?? ['almuerzo']) as MealType[];
 
   return (
@@ -340,12 +333,14 @@ function FragmentRow({
   tipos: MealType[];
   onPick: (dayIndex: number, mealType: MealType) => void;
 }) {
+  const { recipesBySlug } = useStore();
+
   return (
     <>
       <span className="slot-day">{label}</span>
       {(['desayuno', 'almuerzo', 'cena'] as MealType[]).map((mealType) => {
         const actual = day.meals.find((meal) => meal.mealType === mealType);
-        const nombreActual = actual ? RECIPES_BY_SLUG.get(actual.slug)?.name : undefined;
+        const nombreActual = actual ? recipesBySlug.get(actual.slug)?.name : undefined;
         const habilitado = tipos.includes(mealType);
         return (
           <button

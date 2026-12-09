@@ -1,8 +1,9 @@
 import { useState } from 'react';
 
-import { PRODUCTS_BY_ID, formatCOP, formatQuantity, recipeCost } from '@recetario/domain';
-import type { Recipe } from '@recetario/domain';
+import { formatCOP, formatQuantity } from '@recetario/domain/ui';
+import type { RecipeView } from '@recetario/domain/api';
 
+import { useStore } from '../store';
 import { Icon, Photo } from '../ui';
 
 export function Receta({
@@ -10,12 +11,13 @@ export function Receta({
   onBack,
   onAddToMenu,
 }: {
-  receta: Recipe;
+  receta: RecipeView;
   onBack: () => void;
   onAddToMenu: () => void;
 }) {
+  const { productsById } = useStore();
   const [marcados, setMarcados] = useState<string[]>([]);
-  const cost = recipeCost(receta);
+  const cost = receta.cost;
 
   const toggle = (productId: string) =>
     setMarcados((prev) =>
@@ -53,7 +55,7 @@ export function Receta({
           <h2 id="ingredients-title">Ingredientes</h2>
           <ul className="ingredients">
             {receta.lines.map((line) => {
-              const producto = PRODUCTS_BY_ID.get(line.productId);
+              const producto = productsById.get(line.productId);
               const marcado = marcados.includes(line.productId);
               return (
                 <li key={line.productId}>

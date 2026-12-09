@@ -1,7 +1,7 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
-import { SECTION_LABEL, buildMarketList, formatCOP, formatQuantity, priceWeek } from '@recetario/domain';
-import type { Section } from '@recetario/domain';
+import { SECTION_LABEL, formatCOP, formatQuantity } from '@recetario/domain/ui';
+import type { Section } from '@recetario/domain/types';
 
 import { useStore } from '../store';
 import { Icon } from '../ui';
@@ -17,9 +17,7 @@ const ICONO: Record<Section, IconName> = {
 const ORDEN: Section[] = ['verduras', 'proteinas', 'despensa', 'lacteos'];
 
 export function Lista({ onShare, onMarkAll }: { onShare: () => void; onMarkAll: () => void }) {
-  const { plan, toggleChecked } = useStore();
-  const list = useMemo(() => buildMarketList(plan), [plan]);
-  const week = useMemo(() => priceWeek(plan), [plan]);
+  const { market: list, priced: week, toggleChecked } = useStore();
   const [abiertas, setAbiertas] = useState<Section[]>(['verduras', 'proteinas']);
 
   const secciones = ORDEN.map((section) => ({

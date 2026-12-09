@@ -1,28 +1,35 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import {
-  DEFAULT_BUDGET,
-  DEFAULT_FRIDGE,
-  addDays,
-  buildMarketList,
-  generateWeek,
-  mondayOf,
-  seedPlan,
-  swapMeal as swapInPlan,
-} from '@recetario/domain';
-import type { MealType, MenuStyle, WeekPlan } from '@recetario/domain';
+import type {
+  BootstrapPayload,
+  PantryItemView,
+  ProductView,
+  RecipeView,
+  WeekPayload,
+} from '@recetario/domain/api';
+import type { MarketList, MealType, MenuStyle, PricedWeek, WeekPlan } from '@recetario/domain/types';
 
-interface Persisted {
-  weeks: Record<string, WeekPlan>;
-  current: string;
-  style: MenuStyle;
-}
+import { api } from './api';
+import type { WeekPatch } from './api';
 
 interface Store {
   plan: WeekPlan;
+  priced: PricedWeek;
+  market: MarketList;
+  week: WeekPayload;
+  recipes: RecipeView[];
+  recipesBySlug: Map<string, RecipeView>;
+  products: ProductView[];
+  productsById: Map<string, ProductView>;
+  candidates: Record<MealType, RecipeView[]>;
+  pantry: PantryItemView[];
+  pantrySuggestions: string[];
+  shareText: string;
   style: MenuStyle;
   isCurrentWeek: boolean;
+  canUndo: boolean;
+  busy: boolean;
   setBudget: (budget: number) => void;
   swap: (dayIndex: number, mealType: MealType, slug: string) => void;
   regenerate: (style?: MenuStyle) => void;
@@ -33,169 +40,153 @@ interface Store {
   goToToday: () => void;
   setStyle: (style: MenuStyle) => void;
   reset: () => void;
-  canUndo: boolean;
   undo: () => void;
 }
 
 const StoreContext = createContext<Store | null>(null);
 
-function storageKey(userId: string) {
-  return `recetario.plan.v2:${userId}`;
+function shiftWeek(weekStart: string, offset: number): string {
+  const date = new Date(`${weekStart}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + offset * 7);
+  return date.toISOString().slice(0, 10);
 }
 
-function todayWeekStart(): string {
-  return mondayOf(new Date());
+function message(error: unknown): string {
+  return error instanceof Error ? error.message : 'Algo salió mal. Intenta otra vez.';
 }
 
-function load(userId: string): Persisted {
-  try {
-    const raw = localStorage.getItem(storageKey(userId));
-    if (raw) {
-      const parsed = JSON.parse(raw) as Persisted;
-      if (parsed?.current && parsed.weeks?.[parsed.current]?.days?.length === 7) {
-        return { ...parsed, style: parsed.style ?? 'variado' };
-      }
-    }
-  } catch {
-    // si el guardado está roto, arrancamos con la semana de ejemplo
-  }
-  const current = todayWeekStart();
-  return {
-    current,
-    style: 'variado',
-    weeks: { [current]: seedPlan(current, DEFAULT_BUDGET, DEFAULT_FRIDGE) },
-  };
-}
-
-export function StoreProvider({ userId, children }: { userId: string; children: ReactNode }) {
-  const [state, setState] = useState<Persisted>(() => load(userId));
-  const history = useRef<Persisted[]>([]);
+export function StoreProvider({ children }: { children: ReactNode }) {
+  const [boot, setBoot] = useState<BootstrapPayload | null>(null);
+  const [week, setWeek] = useState<WeekPayload | null>(null);
+  const [pantry, setPantry] = useState<PantryItemView[]>([]);
+  const [canUndo, setCanUndo] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    try {
-      localStorage.setItem(storageKey(userId), JSON.stringify(state));
-    } catch {
-      // sin espacio o sin permiso: la app sigue funcionando en memoria
-    }
-  }, [state, userId]);
-
-  const commit = useCallback((updater: (current: Persisted) => Persisted) => {
-    setState((previous) => {
-      history.current = [...history.current.slice(-9), previous];
-      return updater(previous);
-    });
+    let alive = true;
+    api
+      .bootstrap()
+      .then((data) => {
+        if (!alive) return;
+        setBoot(data);
+        setWeek(data.week);
+        setPantry(data.pantry);
+      })
+      .catch((problem: unknown) => {
+        if (alive) setError(message(problem));
+      });
+    return () => {
+      alive = false;
+    };
   }, []);
 
-  const updateWeek = useCallback(
-    (updater: (plan: WeekPlan) => WeekPlan) => {
-      commit((previous) => {
-        const plan = previous.weeks[previous.current];
-        return { ...previous, weeks: { ...previous.weeks, [previous.current]: updater(plan) } };
-      });
+  const run = useCallback(async (action: () => Promise<{ week: WeekPayload }>, undoable = true) => {
+    setBusy(true);
+    try {
+      const result = await action();
+      setWeek(result.week);
+      if (undoable) setCanUndo(true);
+      setError(null);
+    } catch (problem) {
+      setError(message(problem));
+    } finally {
+      setBusy(false);
+    }
+  }, []);
+
+  const patchWeek = useCallback(
+    (body: WeekPatch) => {
+      if (!week) return;
+      void run(() => api.patchWeek({ weekStart: week.weekStart, ...body }));
     },
-    [commit],
+    [run, week],
   );
 
-  const plan = state.weeks[state.current];
+  const store = useMemo<Store | null>(() => {
+    if (!boot || !week) return null;
+    const recipesBySlug = new Map(boot.catalog.recipes.map((recipe) => [recipe.slug, recipe]));
+    const productsById = new Map(boot.catalog.products.map((product) => [product.id, product]));
 
-  const store = useMemo<Store>(
-    () => ({
-      plan,
-      style: state.style,
-      isCurrentWeek: state.current === todayWeekStart(),
-      setBudget: (budget) => updateWeek((current) => ({ ...current, budget: Math.max(0, budget) })),
-      swap: (dayIndex, mealType, slug) =>
-        updateWeek((current) => swapInPlan(current, dayIndex, mealType, slug)),
-      regenerate: (style) =>
-        commit((previous) => {
-          const nextStyle = style ?? previous.style;
-          const base = previous.weeks[previous.current];
-          const generated = generateWeek({
-            weekStart: base.weekStart,
-            budget: base.budget,
-            fridge: base.fridge,
-            style: nextStyle,
-            seed: Math.floor(Math.random() * 100000) + 1,
-          });
-          return {
-            ...previous,
-            style: nextStyle,
-            weeks: { ...previous.weeks, [previous.current]: { ...generated, checked: [] } },
-          };
-        }),
-      toggleFridge: (productId) =>
-        updateWeek((current) => ({
-          ...current,
-          fridge: current.fridge.includes(productId)
-            ? current.fridge.filter((id) => id !== productId)
-            : [...current.fridge, productId],
-        })),
-      toggleChecked: (productId) =>
-        updateWeek((current) => ({
-          ...current,
-          checked: current.checked.includes(productId)
-            ? current.checked.filter((id) => id !== productId)
-            : [...current.checked, productId],
-        })),
-      markAllBought: () =>
-        updateWeek((current) => {
-          const all = buildMarketList(current)
-            .items.filter((item) => !item.inFridge)
-            .map((item) => item.productId);
-          const done = current.checked.length === all.length;
-          return { ...current, checked: done ? [] : all };
-        }),
-      goToWeek: (offset) =>
-        commit((previous) => {
-          const weekStart = addDays(previous.current, offset * 7);
-          const existing = previous.weeks[weekStart];
-          return {
-            ...previous,
-            current: weekStart,
-            weeks: {
-              ...previous.weeks,
-              [weekStart]:
-                existing ??
-                seedPlan(weekStart, previous.weeks[previous.current].budget, previous.weeks[previous.current].fridge),
-            },
-          };
-        }),
-      goToToday: () =>
-        commit((previous) => {
-          const weekStart = todayWeekStart();
-          const existing = previous.weeks[weekStart];
-          return {
-            ...previous,
-            current: weekStart,
-            weeks: {
-              ...previous.weeks,
-              [weekStart]:
-                existing ??
-                seedPlan(weekStart, previous.weeks[previous.current].budget, previous.weeks[previous.current].fridge),
-            },
-          };
-        }),
-      setStyle: (style) => setState((previous) => ({ ...previous, style })),
-      reset: () =>
-        commit((previous) => {
-          const weekStart = previous.current;
-          return {
-            ...previous,
-            weeks: { ...previous.weeks, [weekStart]: seedPlan(weekStart, DEFAULT_BUDGET, DEFAULT_FRIDGE) },
-          };
-        }),
-      canUndo: history.current.length > 0,
-      undo: () =>
-        setState(() => {
-          const last = history.current[history.current.length - 1];
-          history.current = history.current.slice(0, -1);
-          return last;
-        }),
-    }),
-    [plan, state.style, state.current, commit, updateWeek],
+    return {
+      plan: week.plan,
+      priced: week.priced,
+      market: week.market,
+      week,
+      recipes: boot.catalog.recipes,
+      recipesBySlug,
+      products: boot.catalog.products,
+      productsById,
+      candidates: week.candidates,
+      pantry,
+      pantrySuggestions: boot.pantrySuggestions,
+      shareText: week.shareText,
+      style: week.style,
+      isCurrentWeek: week.isCurrentWeek,
+      canUndo,
+      busy,
+      setBudget: (budget) => patchWeek({ budget: Math.max(0, Math.round(budget)) }),
+      swap: (dayIndex, mealType, slug) => patchWeek({ swap: { dayIndex, mealType, slug } }),
+      regenerate: (style) => patchWeek({ generate: true, style }),
+      toggleFridge: (productId) => {
+        const inPantry = pantry.some((item) => item.productId === productId);
+        setBusy(true);
+        (inPantry ? api.removePantry(productId) : api.addPantry(productId))
+          .then((result) => {
+            setPantry(result.pantry);
+            setWeek(result.week);
+            setError(null);
+          })
+          .catch((problem: unknown) => setError(message(problem)))
+          .finally(() => setBusy(false));
+      },
+      toggleChecked: (productId) => {
+        const checked = week.plan.checked.includes(productId)
+          ? week.plan.checked.filter((id) => id !== productId)
+          : [...week.plan.checked, productId];
+        patchWeek({ checked });
+      },
+      markAllBought: () => patchWeek({ markAll: true }),
+      goToWeek: (offset) => {
+        const target = shiftWeek(week.weekStart, offset);
+        void run(() => api.switchWeek(target), false);
+      },
+      goToToday: () => {
+        void run(() => api.switchWeek(boot.week.weekStart), false);
+      },
+      setStyle: (style) => patchWeek({ style }),
+      reset: () => patchWeek({ reset: true }),
+      undo: () => patchWeek({ undo: true }),
+    };
+  }, [boot, week, pantry, canUndo, busy, patchWeek, run]);
+
+  if (error && !store) {
+    return (
+      <div className="boot boot-error">
+        <img className="boot-brand-symbol" src="/brand/menu-symbol.png" alt="" width={48} height={48} />
+        <p>{error}</p>
+        <button className="button primary" type="button" onClick={() => window.location.reload()}>
+          Reintentar
+        </button>
+      </div>
+    );
+  }
+
+  if (!store) {
+    return (
+      <div className="boot">
+        <img className="boot-brand-symbol" src="/brand/menu-symbol.png" alt="" width={48} height={48} />
+        Cargando MenU…
+      </div>
+    );
+  }
+
+  return (
+    <StoreContext.Provider value={store}>
+      {children}
+      {error && <div className="toast">{error}</div>}
+    </StoreContext.Provider>
   );
-
-  return <StoreContext.Provider value={store}>{children}</StoreContext.Provider>;
 }
 
 export function useStore(): Store {

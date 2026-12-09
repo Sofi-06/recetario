@@ -1,6 +1,4 @@
-import { useMemo } from 'react';
-
-import { formatCOP, priceWeek } from '@recetario/domain';
+import { formatCOP } from '@recetario/domain/ui';
 
 import { initials, useAuth } from '../auth/AuthContext';
 import { shortDate } from '../dates';
@@ -9,9 +7,8 @@ import { Icon } from '../ui';
 import './Perfil.css';
 
 export function Perfil() {
-  const { plan, reset } = useStore();
+  const { plan, priced: week, reset } = useStore();
   const { user, signOut } = useAuth();
-  const week = useMemo(() => priceWeek(plan), [plan]);
   const name = user?.name ?? 'Mi cuenta';
   const overBudget = week.remaining < 0;
 

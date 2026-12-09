@@ -1,48 +1,79 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import type { ReactNode } from 'react';
 
-import { currentUser, signIn, signInDemo, signOut, signUp } from './local';
-import type { LocalUser } from './local';
+import type { PublicUser } from '@recetario/domain/api';
+
+import { api } from '../api';
 
 interface AuthState {
-  user: LocalUser | null;
+  user: PublicUser | null;
   ready: boolean;
   signIn: (email: string, password: string) => Promise<void>;
   signUp: (name: string, email: string, password: string) => Promise<void>;
-  demo: () => void;
+  demo: () => Promise<void>;
   signOut: () => void;
+  recover: (email: string) => Promise<{ message: string; devToken?: string }>;
+  reset: (token: string, password: string) => Promise<void>;
 }
 
 const AuthContext = createContext<AuthState | null>(null);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<LocalUser | null>(null);
+  const [user, setUser] = useState<PublicUser | null>(null);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
-    const session = currentUser();
-    if (session) {
-      setUser(session);
-      setReady(true);
-      return;
-    }
-    // Enlace de demostración: ?demo=1 entra sin cuenta para probar la app.
-    if (new URLSearchParams(window.location.search).get('demo') === '1') {
-      setUser(signInDemo());
-    }
-    setReady(true);
+    let alive = true;
+    const demo = new URLSearchParams(window.location.search).get('demo') === '1';
+
+    api
+      .me()
+      .then(async (result) => {
+        if (!alive) return;
+        if (result.user) {
+          setUser(result.user);
+          return;
+        }
+        if (demo) {
+          const demoUser = await api.demo();
+          if (alive) setUser(demoUser.user);
+        }
+      })
+      .catch(() => {
+        // sin servidor: la pantalla de ingreso muestra el aviso al intentar entrar
+      })
+      .finally(() => {
+        if (alive) setReady(true);
+      });
+
+    return () => {
+      alive = false;
+    };
   }, []);
 
   const value = useMemo<AuthState>(
     () => ({
       user,
       ready,
-      signIn: async (email, password) => setUser(await signIn(email, password)),
-      signUp: async (name, email, password) => setUser(await signUp(name, email, password)),
-      demo: () => setUser(signInDemo()),
+      signIn: async (email, password) => {
+        const result = await api.signIn(email, password);
+        setUser(result.user);
+      },
+      signUp: async (name, email, password) => {
+        const result = await api.signUp(name, email, password);
+        setUser(result.user);
+      },
+      demo: async () => {
+        const result = await api.demo();
+        setUser(result.user);
+      },
       signOut: () => {
-        signOut();
+        void api.signOut();
         setUser(null);
+      },
+      recover: (email) => api.recover(email),
+      reset: async (token, password) => {
+        await api.reset(token, password);
       },
     }),
     [user, ready],
@@ -60,12 +91,4 @@ export function useAuth(): AuthState {
 export function initials(name: string): string {
   const parts = name.trim().split(/\s+/).slice(0, 2);
   return parts.map((part) => part[0]?.toUpperCase() ?? '').join('') || 'R';
-}
-
-/** Se usa para reiniciar el estado cuando cambia la cuenta. */
-export function useResetOnUserChange(userId: string | null, reset: () => void) {
-  const callback = useCallback(reset, [reset]);
-  useEffect(() => {
-    callback();
-  }, [userId, callback]);
 }

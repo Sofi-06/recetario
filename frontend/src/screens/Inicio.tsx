@@ -1,6 +1,4 @@
-import { useMemo } from 'react';
-
-import { RECIPES_BY_SLUG, buildMarketList, formatCOP, priceWeek } from '@recetario/domain';
+import { formatCOP } from '@recetario/domain/ui';
 
 import { WEEKDAYS, longDate, weekdayIndex } from '../dates';
 import { useStore } from '../store';
@@ -8,9 +6,7 @@ import { Icon, Photo } from '../ui';
 import { FilledIcon } from '../icons-filled';
 
 export function Inicio({ nombre, onGoMenu }: { nombre: string; onGoMenu: () => void }) {
-  const { plan } = useStore();
-  const week = useMemo(() => priceWeek(plan), [plan]);
-  const list = useMemo(() => buildMarketList(plan), [plan]);
+  const { priced: week, market: list, recipesBySlug } = useStore();
   const primerNombre = nombre.split(' ')[0] || 'Sofía';
 
   return (
@@ -71,7 +67,7 @@ export function Inicio({ nombre, onGoMenu }: { nombre: string; onGoMenu: () => v
           <section className="week-strip" aria-label="Tu menú de lunes a domingo">
             {week.days.map((day) => {
               const desayuno = day.meals.find((meal) => meal.mealType === 'desayuno') ?? day.meals[0];
-              const receta = desayuno ? RECIPES_BY_SLUG.get(desayuno.slug) : undefined;
+              const receta = desayuno ? recipesBySlug.get(desayuno.slug) : undefined;
               return (
                 <button
                   key={day.date}

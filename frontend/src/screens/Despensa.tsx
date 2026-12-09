@@ -1,12 +1,6 @@
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 
-import {
-  PANTRY_SUGGESTIONS,
-  PRODUCTS,
-  PRODUCTS_BY_ID,
-  buildMarketList,
-  formatQuantity,
-} from '@recetario/domain';
+import { formatQuantity } from '@recetario/domain/ui';
 
 import { useStore } from '../store';
 import { Icon, Modal } from '../ui';
@@ -23,21 +17,20 @@ const FOTO: Record<string, number> = {
 };
 
 export function Despensa() {
-  const { plan, toggleFridge } = useStore();
-  const list = useMemo(() => buildMarketList(plan), [plan]);
+  const { pantry, pantrySuggestions, products, productsById, market, toggleFridge } = useStore();
   const [agregando, setAgregando] = useState(false);
   const [busqueda, setBusqueda] = useState('');
 
-  const enNevera = plan.fridge;
-  const cantidades = new Map(list.items.map((item) => [item.productId, item]));
-  const necesarios = PANTRY_SUGGESTIONS.filter((id) => !enNevera.includes(id)).slice(0, 3);
+  const enNevera = pantry.map((item) => item.productId);
+  const cantidades = new Map(market.items.map((item) => [item.productId, item]));
+  const necesarios = pantrySuggestions;
 
   const cerrarAgregar = () => {
     setAgregando(false);
     setBusqueda('');
   };
 
-  const sugerencias = PRODUCTS.filter(
+  const sugerencias = products.filter(
     (product) =>
       !enNevera.includes(product.id) &&
       (!busqueda.trim() || product.name.toLowerCase().includes(busqueda.trim().toLowerCase())),
@@ -65,7 +58,7 @@ export function Despensa() {
           ) : (
             <section className="pantry-grid" aria-label="Ingredientes de tu despensa">
               {enNevera.map((id) => {
-                const producto = PRODUCTS_BY_ID.get(id);
+                const producto = productsById.get(id);
                 if (!producto) return null;
                 const enLista = cantidades.get(id);
                 return (
@@ -109,7 +102,7 @@ export function Despensa() {
           <h2>¿Qué necesitas?</h2>
           <div className="needs-list">
             {necesarios.map((id) => {
-              const producto = PRODUCTS_BY_ID.get(id);
+              const producto = productsById.get(id);
               if (!producto) return null;
               return (
                 <label key={id}>
