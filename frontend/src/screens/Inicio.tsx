@@ -4,15 +4,7 @@ import { RECIPES_BY_SLUG, buildMarketList, formatCOP, priceWeek } from '@recetar
 
 import { WEEKDAYS, dayNumber, weekdayIndex } from '../dates';
 import { useStore } from '../store';
-import { Icon, Photo, Ring } from '../ui';
-
-const ORDEN = ['desayuno', 'almuerzo', 'cena'] as const;
-
-const ETIQUETA: Record<string, string> = {
-  desayuno: 'Desayuno',
-  almuerzo: 'Almuerzo',
-  cena: 'Cena',
-};
+import { Icon, Photo } from '../ui';
 
 export function Inicio({ nombre, onGoMenu }: { nombre: string; onGoMenu: () => void }) {
   const { plan } = useStore();
@@ -74,63 +66,19 @@ export function Inicio({ nombre, onGoMenu }: { nombre: string; onGoMenu: () => v
 
       <section className="week-strip">
         {week.days.map((day) => {
-          const comidas = ORDEN.map((tipo) => day.meals.find((meal) => meal.mealType === tipo)).filter(
-            (meal): meal is NonNullable<typeof meal> => Boolean(meal),
-          );
+          const almuerzo = day.meals.find((meal) => meal.mealType === 'almuerzo') ?? day.meals[0];
+          const receta = almuerzo ? RECIPES_BY_SLUG.get(almuerzo.slug) : undefined;
           return (
             <button key={day.date} className="day-card" onClick={onGoMenu} type="button">
               <span className="day-card-name">
                 {WEEKDAYS[weekdayIndex(day.date)]} {dayNumber(day.date)}
               </span>
-              <span className="day-card-meals">
-                {comidas.map((meal) => {
-                  const receta = RECIPES_BY_SLUG.get(meal.slug);
-                  return (
-                    <span key={meal.mealType} className="day-meal">
-                      <Photo src={receta?.photo} alt={receta?.name ?? meal.name} />
-                      <span className="day-meal-text">
-                        <span className="day-meal-label">{ETIQUETA[meal.mealType] ?? meal.mealType}</span>
-                        <span className="day-meal-name">{meal.name}</span>
-                      </span>
-                      <span className="day-meal-price">{formatCOP(meal.cost)}</span>
-                    </span>
-                  );
-                })}
-              </span>
-              <span className="day-card-total">
-                <span>Total del día</span>
-                <strong>{formatCOP(day.total)}</strong>
-              </span>
+              <Photo src={receta?.photo} alt={receta?.name ?? 'Plato del día'} />
+              <span className="day-card-dish">{almuerzo?.name ?? '—'}</span>
+              <span className="day-card-price">{formatCOP(almuerzo?.cost ?? day.total)}</span>
             </button>
           );
         })}
-      </section>
-
-      <section className="budget-band">
-        <div className="budget-ring">
-          <Ring percent={week.percent} label="del presupuesto" />
-        </div>
-        <div className="budget-copy">
-          <h2>Así va tu presupuesto</h2>
-          <p>
-            Llevas <strong>{formatCOP(week.total)}</strong> en comida esta semana y te quedan{' '}
-            <strong>{formatCOP(Math.max(0, week.remaining))}</strong> de {formatCOP(week.budget)}.
-          </p>
-        </div>
-        <div className="budget-figures">
-          <div>
-            <span>Presupuesto</span>
-            <strong>{formatCOP(week.budget)}</strong>
-          </div>
-          <div>
-            <span>Mercado estimado</span>
-            <strong>{formatCOP(list.total)}</strong>
-          </div>
-          <div>
-            <span>Comidas planeadas</span>
-            <strong>{week.mealCount}</strong>
-          </div>
-        </div>
       </section>
     </div>
   );
