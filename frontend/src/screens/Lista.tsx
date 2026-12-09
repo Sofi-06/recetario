@@ -52,6 +52,22 @@ export function Lista({ onShare, onMarkAll }: { onShare: () => void; onMarkAll: 
         </div>
       </div>
 
+      <div className="fridge-box">
+        <div className="fridge-line">
+          <Icon name="caja" size={17} />
+          <span>
+            {list.fridgeCount === 0
+              ? 'No has marcado nada en tu despensa'
+              : `${list.fridgeCount} ${list.fridgeCount === 1 ? 'cosa ya está' : 'cosas ya están'} en tu despensa`}
+          </span>
+          <strong>{list.fridgeCount === 0 ? formatCOP(0) : `− ${formatCOP(list.fridgeTotal)}`}</strong>
+        </div>
+        <div className="to-buy-line">
+          <span>A comprar esta semana</span>
+          <strong>{formatCOP(list.toBuy)}</strong>
+        </div>
+      </div>
+
       <div className="market-layout">
         <div className="accordion">
           {secciones.map((grupo) => {
@@ -80,6 +96,7 @@ export function Lista({ onShare, onMarkAll }: { onShare: () => void; onMarkAll: 
                         </span>
                         <span className="item-name">{item.name}</span>
                         <span className="item-qty">· {formatQuantity(item.quantity, item.unit)}</span>
+                        {item.inFridge && <span className="chip-home">en casa</span>}
                         <span className="item-price">{formatCOP(item.cost)}</span>
                       </button>
                     ))}
@@ -95,7 +112,8 @@ export function Lista({ onShare, onMarkAll }: { onShare: () => void; onMarkAll: 
           <div className="panel">
             <h2>Tu compra</h2>
             <p className="page-sub" style={{ marginTop: 0 }}>
-              {list.checkedCount} de {list.items.length} productos marcados.
+              {list.items.filter((item) => !item.inFridge && item.checked).length} de{' '}
+              {list.items.filter((item) => !item.inFridge).length} por comprar marcados.
             </p>
             <div className="market-foot">
               <button className="button ghost" onClick={onShare} type="button">
@@ -103,7 +121,7 @@ export function Lista({ onShare, onMarkAll }: { onShare: () => void; onMarkAll: 
                 Compartir
               </button>
               <button className="button primary" onClick={onMarkAll} type="button">
-                {list.checkedCount === list.items.length ? 'Reiniciar' : 'Marcar todo'}
+                {list.items.filter((item) => !item.inFridge).every((item) => item.checked) ? 'Reiniciar' : 'Marcar todo'}
               </button>
             </div>
           </div>

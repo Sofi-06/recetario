@@ -139,7 +139,9 @@ export function StoreProvider({ userId, children }: { userId: string; children: 
         })),
       markAllBought: () =>
         updateWeek((current) => {
-          const all = buildMarketList(current).items.map((item) => item.productId);
+          const all = buildMarketList(current)
+            .items.filter((item) => !item.inFridge)
+            .map((item) => item.productId);
           const done = current.checked.length === all.length;
           return { ...current, checked: done ? [] : all };
         }),

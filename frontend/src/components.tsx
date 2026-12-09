@@ -23,7 +23,13 @@ export function shareText(plan: WeekPlan): string {
     `Semana del ${shortDate(plan.weekStart)} · ${week.mealCount} comidas`,
     '',
     ...lineas,
-    `Total: ${formatCOP(list.total)}`,
+    `Total del mercado: ${formatCOP(list.total)}`,
+    ...(list.fridgeCount > 0
+      ? [
+          `Ya tienes en casa: −${formatCOP(list.fridgeTotal)} (${list.fridgeCount} productos)`,
+          `A comprar: ${formatCOP(list.toBuy)}`,
+        ]
+      : []),
     `Presupuesto: ${formatCOP(week.budget)} · restan ${formatCOP(Math.max(0, week.remaining))}`,
   ].join('\n');
 }
