@@ -103,27 +103,6 @@ export function Inicio({
           </section>
         </div>
 
-        <aside className="panel presupuesto-panel">
-          <h2 className="panel-title">
-            <FilledIcon name="billetera" size={18} />
-            Tu presupuesto
-          </h2>
-          <Ring percent={week.percent} label="del presupuesto" />
-          <div className="summary-rows">
-            <div>
-              <span>Te quedan</span>
-              <strong>{formatCOP(Math.max(0, week.remaining))}</strong>
-            </div>
-            <div className="row">
-              <span>Presupuesto total</span>
-              <strong style={{ fontSize: 14, fontFamily: 'Inter, sans-serif' }}>{formatCOP(week.budget)}</strong>
-            </div>
-          </div>
-          <button className="btn-generar" onClick={generarMenu} type="button">
-            <Icon name="mas" size={16} />
-            Generar menú
-          </button>
-        </aside>
       </div>
 
       <section className="accesos">

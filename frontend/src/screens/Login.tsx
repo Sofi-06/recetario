@@ -29,17 +29,19 @@ export function Login({ onProviderNotice }: { onProviderNotice: (mensaje: string
   return (
     <div className="login-shell">
       <div className="login-card">
-        <div className="login-hero">
-          <img className="hero-photo" src="/fotos/arroz-con-pollo.jpg" alt="" />
-          <span className="hero-veil" />
-          <div className="login-hero-content">
-            <span className="brand-mark">
-              <Icon name="hoja" size={22} />
+        <div className="login-art">
+          <span className="login-circle" aria-hidden="true" />
+          <span className="login-circle-soft" aria-hidden="true" />
+          <div className="login-brand">
+            <span className="login-leaf" aria-hidden="true">
+              <Icon name="hoja" size={26} />
             </span>
-            <span className="login-hero-title">Recetario</span>
-            <span className="login-hero-tag">Planifica. Cocina. Disfruta.</span>
+            <span className="login-wordmark">Recetario</span>
+            <span className="login-tag">Planifica. Cocina. Disfruta.</span>
           </div>
-          <img className="catedral" src="/arte/iglesia.png" alt="" />
+          <img className="login-dish" src="/fotos/arroz-con-pollo.jpg" alt="" />
+          <img className="login-iglesia" src="/arte/iglesia.png" alt="" />
+          <img className="login-flor" src="/arte/flor.png" alt="" />
         </div>
 
         <div className="login-side">
@@ -51,7 +53,7 @@ export function Login({ onProviderNotice }: { onProviderNotice: (mensaje: string
           <button
             className="btn-provider google"
             type="button"
-            onClick={() => onProviderNotice('Google entra cuando conectemos AWS. Por ahora usa tu correo.')}
+            onClick={() => onProviderNotice('Google entra cuando conectemos el servidor. Por ahora usa tu correo.')}
           >
             <Icon name="google" size={16} />
             Continuar con Google
@@ -112,7 +114,7 @@ export function Login({ onProviderNotice }: { onProviderNotice: (mensaje: string
             <button
               className="login-forgot"
               type="button"
-              onClick={() => onProviderNotice('Cuando conectemos el backend te mandamos el enlace al correo.')}
+              onClick={() => onProviderNotice('Cuando conectemos el servidor te mandamos el enlace al correo.')}
             >
               ¿Olvidaste tu contraseña?
             </button>

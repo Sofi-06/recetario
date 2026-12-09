@@ -2309,3 +2309,430 @@ a {
   font-weight: 600;
   flex: none;
 }
+
+/* ---------- ajuste fino contra las referencias de Sofi ---------- */
+:root {
+  --bg: #f7f4ec;
+  --card: #ffffff;
+  --panel: #fffdf8;
+  --line: #e9e4d3;
+  --line-2: #efeade;
+  --radius: 16px;
+  --shadow: 0 14px 30px -28px rgba(47, 53, 36, 0.5);
+}
+
+body { background: #f4f0e3; }
+
+.app {
+  background:
+    radial-gradient(70% 55% at 100% 0%, #e9edd9 0%, rgba(233, 237, 217, 0) 62%),
+    radial-gradient(60% 45% at 0% 100%, #eff1e2 0%, rgba(239, 241, 226, 0) 58%),
+    #f7f4ec;
+}
+
+.sidebar {
+  background: #fbf8ef;
+  border-right: 1px solid #eee8d7;
+}
+
+.nav-item.on { background: #e9edd9; color: #3f4a2c; }
+.stat-icon { border-radius: 12px; width: 40px; height: 40px; }
+.stat { border-radius: 14px; }
+
+.day-block-head {
+  background: transparent;
+  padding: 0 2px 6px;
+  color: #2c3323;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.day-block {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+  box-shadow: var(--shadow);
+}
+
+.meal-cell .photo { border-radius: 12px; }
+.summary-card { border-radius: 18px; border-color: var(--line); box-shadow: var(--shadow); }
+.summary-card h2 { font-family: Fraunces, Georgia, serif; font-weight: 700; font-size: 16px; }
+.summary-rows strong { font-family: Fraunces, Georgia, serif; }
+.item-row.on .item-name { text-decoration: line-through; color: #9a9782; }
+.acc { background: #ffffff; border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow); }
+.market-aside .photo { border-radius: 18px; }
+
+/* ---------- ingreso como la referencia ---------- */
+.login-shell {
+  background: #f4f0e3;
+  padding: 28px;
+}
+
+.login-card {
+  width: min(980px, 100%);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  border-radius: 20px;
+  border: 1px solid #e6e0cd;
+  box-shadow: 0 24px 60px -48px rgba(47, 53, 36, 0.7);
+  background: #fffdf7;
+  min-height: 520px;
+}
+
+.login-art {
+  position: relative;
+  overflow: hidden;
+  background: #efe9d6;
+  min-height: 520px;
+}
+
+.login-circle {
+  position: absolute;
+  left: -18%;
+  top: -12%;
+  width: 118%;
+  height: 124%;
+  background: #7f8a63;
+  border-radius: 46% 54% 42% 58% / 52% 44% 56% 48%;
+}
+
+.login-circle-soft {
+  position: absolute;
+  right: -22%;
+  bottom: -30%;
+  width: 70%;
+  height: 70%;
+  background: rgba(217, 155, 112, 0.28);
+  border-radius: 50%;
+}
+
+.login-brand {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 46px 24px 0;
+  color: #f8f5e8;
+  text-align: center;
+}
+
+.login-leaf {
+  color: #f8f5e8;
+  display: grid;
+  place-items: center;
+  margin-bottom: 4px;
+}
+
+.login-wordmark {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.login-tag {
+  font-family: Fraunces, Georgia, serif;
+  font-style: italic;
+  font-size: 14.5px;
+  color: #f2eedc;
+}
+
+.login-dish {
+  position: absolute;
+  left: -6%;
+  bottom: -8%;
+  width: 52%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 22px;
+  z-index: 3;
+  box-shadow: 0 18px 40px -28px rgba(30, 34, 22, 0.8);
+}
+
+.login-iglesia {
+  position: absolute;
+  right: -4%;
+  bottom: 6px;
+  width: 68%;
+  z-index: 2;
+  opacity: 0.95;
+  filter: brightness(0) saturate(100%) invert(96%) sepia(8%) saturate(380%) hue-rotate(4deg) brightness(103%);
+}
+
+.login-flor {
+  position: absolute;
+  right: 10%;
+  top: 8%;
+  width: 54px;
+  opacity: 0.55;
+  z-index: 2;
+  filter: brightness(0) invert(1);
+}
+
+.login-side {
+  background: #fffdf7;
+  padding: 30px 38px 26px;
+  gap: 10px;
+}
+
+.login-side h1 {
+  font-family: Fraunces, Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3323;
+}
+
+.login-side .login-sub {
+  color: #8d8a75;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.btn-provider {
+  padding: 11px 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.btn-provider.google {
+  background: #57653a;
+}
+
+.field {
+  border: 1px solid #e6e0cd;
+  background: #fffdf7;
+  border-radius: 10px;
+}
+
+/* ---------- segunda pasada: tarjetas, fotos y detalles como la maqueta ---------- */
+
+/* Inicio · tira de días con cabecera tintada */
+.day-card {
+  background: #fbf7e9;
+  border: 1px solid #ece5d2;
+  border-radius: 14px;
+  padding: 0 0 10px;
+  gap: 0;
+  overflow: hidden;
+}
+
+.day-card-name {
+  background: #f2ecdb;
+  color: #5b6444;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 6px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.day-card .photo {
+  margin: 0 8px;
+  border-radius: 10px;
+  aspect-ratio: 5 / 4;
+}
+
+.day-card-dish {
+  padding: 7px 8px 0;
+  font-size: 11.5px;
+  min-height: 0;
+  color: #4a4a37;
+}
+
+.day-card-price {
+  padding: 3px 8px 0;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: #3f4030;
+}
+
+/* Mi menú · bloques de día compactos con banda tintada */
+.menu-layout { grid-template-columns: minmax(0, 1fr) 238px; gap: 18px; }
+
+.day-block {
+  padding: 0 0 14px;
+  overflow: hidden;
+  background: #fffdf8;
+  border-radius: 16px;
+}
+
+.day-block-head {
+  background: #f7f3e4;
+  border-bottom: 1px solid #efe9d6;
+  padding: 10px 16px;
+  border-radius: 0;
+  font-size: 16px;
+}
+
+.meal-grid { gap: 12px; padding: 0 14px; }
+.meal-cell .photo { aspect-ratio: 16 / 10; border-radius: 10px; }
+.meal-label { font-size: 10.5px; letter-spacing: 0.01em; color: #9a9782; }
+.meal-name { font-size: 12px; }
+.meal-price { font-family: Fraunces, Georgia, serif; font-size: 14px; font-weight: 700; }
+.summary-card svg { width: 112px; height: 112px; }
+
+/* Receta */
+.detail-top { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: 24px; }
+.detail-top .photo { aspect-ratio: 16 / 10; max-height: 240px; border-radius: 16px; }
+.price-pill {
+  background: #e9edd9;
+  color: #4d5a33;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 3px 14px;
+}
+.step-number { background: #57653a; color: #fffdf8; width: 20px; height: 20px; font-size: 11px; }
+.detail-foot .button.primary { padding: 11px 22px; border-radius: 999px; }
+
+/* Lista del mercado */
+.bar { height: 12px; background: #e7e2cf; }
+.acc { padding: 2px 6px; }
+.acc-head { padding: 11px 10px; }
+.item-row { padding: 7px 8px; border-radius: 9px; }
+.item-price { font-weight: 600; font-variant-numeric: tabular-nums; }
+
+/* Despensa */
+.pantry-grid {
+  background: #fbf7e9;
+  border: 1px solid #efe9d6;
+  border-radius: 18px;
+  padding: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: 12px;
+}
+
+.pantry-card { text-align: center; align-items: center; padding: 10px 10px 12px; }
+.pantry-card .photo { aspect-ratio: 1 / 1; width: 100%; border-radius: 12px; }
+.pantry-name { font-size: 13px; }
+.pantry-qty { font-size: 11.5px; }
+
+.pantry-layout .panel { position: relative; overflow: hidden; background: #fbf7e9; border-color: #efe9d6; }
+.pantry-layout .panel::after {
+  content: '';
+  position: absolute;
+  right: 10px;
+  bottom: 6px;
+  width: 84px;
+  height: 84px;
+  background: url('/arte/flor.png') center / contain no-repeat;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Ingreso a pantalla completa como la referencia */
+.login-shell { padding: 0; min-height: 100vh; }
+.login-card {
+  width: 100%;
+  min-height: 100vh;
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+}
+.login-art { min-height: 100vh; }
+.login-dish {
+  left: 0;
+  top: 0;
+  width: 46%;
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 1;
+}
+.login-circle {
+  left: 24%;
+  right: -8%;
+  top: -12%;
+  bottom: -12%;
+  width: auto;
+  height: auto;
+  border-radius: 44% 56% 46% 54% / 56% 42% 58% 44%;
+}
+.login-circle-soft {
+  left: 2%;
+  bottom: -16%;
+  width: 42%;
+  height: 40%;
+  background: rgba(217, 155, 112, 0.45);
+  border-radius: 50%;
+  z-index: 2;
+}
+.login-brand { padding-top: 92px; }
+.login-leaf svg { width: 40px; height: 40px; }
+.login-wordmark { font-size: 38px; }
+.login-tag { font-size: 15px; }
+.login-iglesia { width: 54%; right: 1%; bottom: 10px; opacity: 0.7; }
+.login-flor { right: 13%; top: 7%; width: 62px; opacity: 0.5; }
+.login-side { padding: 44px 40px; align-items: center; }
+.login-side h1, .login-side .login-sub { text-align: center; }
+.login-side form, .login-side .btn-provider, .login-divider, .login-links { width: min(400px, 100%); }
+.login-side form { align-self: center; }
+.login-divider { display: flex; align-items: center; gap: 10px; justify-content: center; color: #8d8a75; font-size: 11px; }
+.login-divider::before, .login-divider::after { content: ''; flex: 1; height: 1px; background: #e6e0cd; }
+
+/* ---------- tercera pasada: ingreso y resumen ---------- */
+.login-dish { z-index: 1; object-position: 52% 45%; }
+.login-circle { z-index: 2; left: 30%; right: -10%; top: -14%; bottom: -14%; }
+.login-circle-soft { z-index: 2; left: 6%; bottom: -24%; width: 34%; height: 34%; opacity: 0.6; }
+.login-brand { z-index: 5; padding-top: 104px; }
+.login-iglesia { z-index: 3; }
+.login-flor { z-index: 3; }
+.login-side { background: #fdfbf2; justify-content: flex-start; padding-top: 76px; }
+
+.summary-card {
+  background: #fbf7e9;
+  border-color: #efe9d6;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.summary-card svg { width: 134px; height: 134px; margin: 4px auto 2px; }
+.summary-card .summary-rows > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.summary-card .summary-rows strong { font-size: 20px; }
+.summary-card::after {
+  content: '';
+  position: absolute;
+  right: -10px;
+  bottom: -6px;
+  width: 98px;
+  height: 98px;
+  background: url('/arte/rama.png') center / contain no-repeat;
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* ---------- cuarta pasada ---------- */
+.login-circle { left: 29%; right: 0; top: 3%; bottom: 3%; border-radius: 42% 58% 46% 54% / 54% 44% 56% 46%; }
+.login-iglesia { opacity: 0.62; }
+.login-brand { padding-top: 120px; }
+
+.summary-card { padding-bottom: 16px; }
+.summary-card > * { position: relative; z-index: 1; }
+.summary-card::after { width: 84px; height: 84px; right: -10px; bottom: -10px; opacity: 0.2; z-index: 0; }
+.summary-card svg { width: 122px; height: 122px; }
+
+/* ---------- quinta pasada: forma del blob del ingreso ---------- */
+.login-circle {
+  left: 26%;
+  right: -1%;
+  top: 0;
+  bottom: 0;
+  border-radius: 46% 14px 14px 46% / 50% 12px 12px 50%;
+}
+.login-iglesia { opacity: 0.9; filter: brightness(0) invert(1); }
+
+.summary-card::after { width: 70px; height: 70px; right: -20px; bottom: -18px; opacity: 0.16; }
+.summary-card .summary-rows { position: relative; z-index: 2; }
