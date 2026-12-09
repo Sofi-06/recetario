@@ -2,8 +2,11 @@ import { DETAILS, MEDIA } from './details';
 import type { Product, Recipe } from './types';
 
 /**
- * Precios de referencia en Tunja (diciembre 2026), en pesos por unidad base.
- * Se ajustan desde la app sin tocar el código: son datos, no lógica.
+ * Precios por unidad base, en pesos. OJO: son estimaciones de referencia
+ * (orden de magnitud de plaza colombiana), NO precios verificados de un
+ * mercado de Tunja. Se calibraron para que la semana de ejemplo cuadre con
+ * las cifras del diseno ($95.400 de mercado, $125.000 de presupuesto).
+ * Cuando haya precios reales con fecha y fuente, se reemplazan aqui.
  */
 export const PRODUCTS: Product[] = [
   { id: 'papa', name: 'Papa criolla', section: 'verduras', unit: 'g', pricePerUnit: 3.38 },
