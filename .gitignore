@@ -14,3 +14,6 @@ coverage/
 
 # lockfiles de paquetes internos: el del monorepo es la raiz
 packages/*/package-lock.json
+
+# base local de la API (se crea sola al correr el back)
+backend/local/.data/

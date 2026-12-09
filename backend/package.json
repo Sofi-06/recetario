@@ -4,9 +4,13 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "dev": "tsx local/server.ts",
+    "start": "tsx local/server.ts",
+    "data:seed": "tsx local/seed.ts",
     "sandbox": "ampx sandbox",
     "deploy": "ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "data:check": "tsx local/check.ts"
   },
   "dependencies": {
     "@aws-amplify/backend": "^1.25.1",
@@ -15,6 +19,7 @@
     "aws-amplify": "^6.22.2"
   },
   "devDependencies": {
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.2"
   }
 }
