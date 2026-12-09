@@ -188,26 +188,11 @@ a {
   user-select: none;
 }
 
-.decor-rama {
-  bottom: 250px;
-  left: -34px;
-  width: 210px;
-  opacity: 0.4;
-  transform: rotate(-8deg);
-}
-
-.decor-flor {
-  bottom: 40px;
-  left: 96px;
-  width: 104px;
-  opacity: 0.26;
-}
-
 .decor-iglesia {
-  right: 14px;
-  bottom: -10px;
-  width: 290px;
-  opacity: 0.45;
+  right: 10px;
+  bottom: -8px;
+  width: 270px;
+  opacity: 0.42;
 }
 
 .main {
@@ -218,6 +203,15 @@ a {
 .main > *:not(.decor):not(.topbar) {
   position: relative;
   z-index: 1;
+}
+
+.sidebar-rama {
+  width: 132px;
+  height: auto;
+  display: block;
+  margin: 0 auto 2px;
+  opacity: 0.55;
+  transform: rotate(-6deg);
 }
 
 .sidebar-flor {

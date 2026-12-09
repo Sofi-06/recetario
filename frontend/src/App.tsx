@@ -149,6 +149,7 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
           ))}
         </nav>
         <div className="sidebar-foot">
+          <img className="sidebar-rama" src="/arte/rama.png" alt="" />
           <img className="sidebar-flor" src="/arte/flor.png" alt="" />
           <span className="sidebar-place">
             <Icon name="ubicacion" size={11} />
@@ -159,9 +160,7 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
 
       <div className="main">
         <div className="decor" aria-hidden="true">
-          <img className="decor-rama" src="/arte/rama.png" alt="" />
-          <img className="decor-flor" src="/arte/flor.png" alt="" />
-          <img className="decor-iglesia" src="/arte/iglesia.png" alt="" />
+          {route.name === 'inicio' && <img className="decor-iglesia" src="/arte/iglesia.png" alt="" />}
         </div>
         <header className="topbar">
           <span className="lugar-pill">
