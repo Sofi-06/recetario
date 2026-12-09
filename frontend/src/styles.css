@@ -521,9 +521,9 @@ a {
   position: absolute;
   top: 0;
   right: 0;
-  width: 42%;
-  max-width: 540px;
-  height: 176px;
+  width: 40%;
+  max-width: 520px;
+  height: 132px;
   overflow: hidden;
   border-bottom-left-radius: 60px;
   pointer-events: none;
@@ -758,6 +758,10 @@ a {
     grid-template-columns: 1fr;
   }
 }
+.page-inicio .stats {
+  margin-top: 26px;
+}
+
 .stats {
   position: relative;
   z-index: 3;

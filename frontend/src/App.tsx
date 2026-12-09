@@ -127,7 +127,7 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
 
   const receta = route.name === 'receta' ? RECIPES_BY_SLUG.get(route.slug) : undefined;
   const tabActiva: Tab = route.name === 'receta' ? 'recetas' : route.name;
-  const nombre = user?.name ?? 'Sofi';
+  const nombre = user?.name ?? 'Sofía';
 
   return (
     <div className="frame">

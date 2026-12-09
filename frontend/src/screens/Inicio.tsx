@@ -10,7 +10,7 @@ export function Inicio({ nombre, onGoMenu }: { nombre: string; onGoMenu: () => v
   const { plan } = useStore();
   const week = useMemo(() => priceWeek(plan), [plan]);
   const list = useMemo(() => buildMarketList(plan), [plan]);
-  const primerNombre = nombre.split(' ')[0] || 'Sofi';
+  const primerNombre = nombre.split(' ')[0] || 'Sofía';
 
   return (
     <div className="page page-inicio">

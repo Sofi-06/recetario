@@ -128,7 +128,7 @@ export function signInDemo(): LocalUser {
   }
   const created: StoredUser = {
     id: 'u_demo',
-    name: 'Sofi Torres',
+    name: 'Sofía Torres',
     email: demoEmail,
     createdAt: new Date().toISOString(),
     salt: '',
