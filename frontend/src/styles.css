@@ -58,9 +58,7 @@ a {
 /* ---------- armazon ---------- */
 .frame {
   position: relative;
-  padding: 0 34px 34px;
-  max-width: 1480px;
-  margin: 0 auto;
+  min-height: 100vh;
 }
 
 .frame::before {
@@ -169,17 +167,13 @@ a {
 
 .app {
   display: grid;
-  grid-template-columns: 226px 1fr;
-  min-height: calc(100vh - 210px);
-  background: var(--panel);
-  border-radius: 24px;
-  overflow: hidden;
-  border: 1px solid #e7e0ca;
-  box-shadow: 0 24px 50px -40px rgba(47, 53, 36, 0.7);
+  grid-template-columns: 214px 1fr;
+  min-height: 100vh;
+  background: #f7f5ef;
 }
 
 .sidebar-flor {
-  width: 92px;
+  width: 74px;
   height: auto;
   display: block;
   margin: 0 auto 8px;
@@ -187,7 +181,7 @@ a {
 }
 
 .sidebar {
-  background: var(--panel);
+  background: #f2efe4;
   border-right: 1px solid var(--line-2);
   padding: 36px 16px 18px;
   display: flex;
@@ -292,6 +286,10 @@ a {
 
 /* ---------- barra superior ---------- */
 .topbar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 214px;
   justify-content: flex-end;
   display: flex;
   align-items: center;
@@ -299,9 +297,7 @@ a {
   padding: 18px 32px 14px;
   border-bottom: 0;
   background: transparent;
-  position: sticky;
-  top: 0;
-  z-index: 5;
+  z-index: 6;
 }
 
 .topbar-brand {
@@ -365,7 +361,7 @@ a {
 
 /* ---------- paginas ---------- */
 .page {
-  padding: 24px 32px 40px;
+  padding: 64px 32px 40px;
   display: flex;
   flex-direction: column;
   gap: 20px;
@@ -502,7 +498,8 @@ a {
 
 /* ---------- inicio ---------- */
 .lugar-pill {
-  display: inline-flex;
+  display: none;
+  align-items: center;
   align-items: center;
   gap: 6px;
   border: 1px solid var(--line);
@@ -514,8 +511,36 @@ a {
   margin-right: auto;
 }
 
+.page-inicio {
+  position: relative;
+  padding-top: 26px;
+  gap: 18px;
+}
+
+.hero-foto {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 42%;
+  max-width: 540px;
+  height: 176px;
+  overflow: hidden;
+  border-bottom-left-radius: 60px;
+  pointer-events: none;
+}
+
+.hero-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 60% 50%;
+  opacity: 0.95;
+}
+
 .saludo {
-  margin-bottom: 4px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 2;
 }
 
 .saludo-hola {
@@ -524,12 +549,15 @@ a {
 }
 
 .saludo h1 {
-  font-family: Inter, system-ui, sans-serif;
-  font-size: 33px;
-  font-weight: 700;
-  letter-spacing: -0.025em;
-  margin: 6px 0 4px;
-  color: #262c22;
+  font-family: Fraunces, Georgia, serif;
+  font-size: 27px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0 0 4px;
+  color: #2c3323;
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
 
 .saludo p {
@@ -731,6 +759,8 @@ a {
   }
 }
 .stats {
+  position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;

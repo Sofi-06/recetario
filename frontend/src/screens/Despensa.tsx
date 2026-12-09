@@ -11,6 +11,8 @@ const FOTO: Record<string, string> = {
   cebolla: '/fotos/ing-cebolla.jpg',
   lentejas: '/fotos/ing-lentejas.jpg',
   tomate: '/fotos/ing-tomate.jpg',
+  aceite: '/fotos/ing-aceite.jpg',
+  leche: '/fotos/ing-leche.jpg',
 };
 
 export function Despensa() {

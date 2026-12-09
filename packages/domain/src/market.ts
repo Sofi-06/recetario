@@ -59,7 +59,7 @@ export function buildMarketList(plan: WeekPlan, recipes = RECIPES_BY_SLUG): Mark
 }
 
 /** Productos de despensa que casi siempre se tienen en casa. */
-export const PANTRY_SUGGESTIONS = ['arroz', 'aceite', 'sal', 'panela', 'huevos', 'leche'];
+export const PANTRY_SUGGESTIONS = ['leche', 'queso', 'pan', 'sal', 'panela'];
 
 export function productName(productId: string): string {
   return PRODUCTS.find((p) => p.id === productId)?.name ?? productId;

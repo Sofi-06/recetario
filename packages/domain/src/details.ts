@@ -14,7 +14,7 @@ export const DETAILS: Record<string, RecipeDetail> = {
     ],
   },
   'arroz-con-pollo': {
-    minutes: 40,
+    minutes: 30,
     steps: [
       'Sofríe el pollo en aceite hasta que dore, con cebolla, tomate y zanahoria.',
       'Agrega el arroz, revuelve y añade el doble de agua caliente con sal.',
@@ -197,6 +197,14 @@ export const DETAILS: Record<string, RecipeDetail> = {
       'Acompaña con el queso en tajadas.',
     ],
   },
+  'ensalada-fresca': { minutes: 10, steps: ['Pica el tomate, la cebolla y la zanahoria en tiras finas.', 'Aliña con aceite y sal justo antes de servir.'] },
+  'sandwich-mixto': { minutes: 10, steps: ['Tuesta el pan en la sartén con un poquito de aceite.', 'Arma el sándwich con queso y tomate en tajadas.', 'Tapa y deja un minuto para que el queso se derrita.'] },
+  'pasta-bolonesa': { minutes: 30, steps: ['Cocina la pasta en agua con sal.', 'Sofríe el pollo picado con cebolla y tomate hasta que espese.', 'Mezcla la pasta con la salsa y sirve.'] },
+  sancocho: { minutes: 50, steps: ['Pon el pollo a hervir con cebolla y sal.', 'Agrega papa, mazorca, plátano y zanahoria y cocina hasta que ablanden.', 'Deja reposar cinco minutos y sirve con cilantro.'] },
+  'tostadas-con-palta': { minutes: 8, steps: ['Tuesta el pan.', 'Unta la palta con un tenedor y ponle tomate en tajadas.', 'Termina con aceite y sal.'] },
+  'ensalada-caprese': { minutes: 10, steps: ['Corta el tomate y el queso en tajadas.', 'Alterna las tajadas en el plato.', 'Baña con aceite y sal.'] },
+  'pasta-alfredo': { minutes: 25, steps: ['Cocina la pasta en agua con sal.', 'Calienta la leche con el queso hasta que espese.', 'Mezcla con la pasta y sirve de inmediato.'] },
+  'avena-con-banana': { minutes: 10, steps: ['Calienta la leche con la avena y la panela.', 'Revuelve hasta que espese.', 'Sirve con banano en rodajas.'] },
   'arroz-con-atun': {
     minutes: 20,
     steps: [
@@ -236,5 +244,13 @@ export const MEDIA: Record<string, { description: string; photo: string }> = {
   'sopa-de-lentejas': { description: 'Sopa de lentejas espesa, con papa y zanahoria.', photo: '/fotos/sopa-de-lentejas.jpg' },
   'pan-con-huevo': { description: 'Pan con huevo frito, desayuno de cinco minutos.', photo: '/fotos/pan-con-huevo.jpg' },
   'aguapanela-con-queso': { description: 'Aguapanela caliente con queso, como en la casa.', photo: '/fotos/aguapanela-con-queso.jpg' },
+  'ensalada-fresca': { description: 'Verdura fresca con aceite y sal, lista en diez minutos.', photo: '/fotos/ensalada-fresca.jpg' },
+  'sandwich-mixto': { description: 'Pan tostado con queso derretido y tomate.', photo: '/fotos/sandwich-mixto.jpg' },
+  'pasta-bolonesa': { description: 'Pasta con salsa de pollo y tomate, el gusto de un domingo.', photo: '/fotos/pasta-bolonesa.jpg' },
+  sancocho: { description: 'Sopa de pollo con papa, mazorca y plátano.', photo: '/fotos/sancocho.jpg' },
+  'tostadas-con-palta': { description: 'Pan tostado con palta y tomate, desayuno de cinco minutos.', photo: '/fotos/tostadas-con-palta.jpg' },
+  'ensalada-caprese': { description: 'Tomate y queso en tajadas con aceite de oliva.', photo: '/fotos/ensalada-caprese.jpg' },
+  'pasta-alfredo': { description: 'Pasta en salsa cremosa de leche y queso.', photo: '/fotos/pasta-alfredo.jpg' },
+  'avena-con-banana': { description: 'Avena cremosa con banano y panela.', photo: '/fotos/avena-con-banano.jpg' },
   'arroz-con-atun': { description: 'Arroz con atun y tomate, listo en veinte minutos.', photo: '/fotos/arroz-con-atun.jpg' },
 };

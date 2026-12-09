@@ -4,19 +4,9 @@ import { RECIPES_BY_SLUG, buildMarketList, formatCOP, priceWeek } from '@recetar
 
 import { WEEKDAYS, dayNumber, weekdayIndex } from '../dates';
 import { useStore } from '../store';
-import { Icon, Photo, Ring } from '../ui';
+import { Icon, Photo } from '../ui';
 
-const DIAS_LARGOS = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
-
-export function Inicio({
-  nombre,
-  onGoMenu,
-  onGo,
-}: {
-  nombre: string;
-  onGoMenu: () => void;
-  onGo: (tab: 'lista' | 'despensa' | 'recetas') => void;
-}) {
+export function Inicio({ nombre, onGoMenu }: { nombre: string; onGoMenu: () => void }) {
   const { plan } = useStore();
   const week = useMemo(() => priceWeek(plan), [plan]);
   const list = useMemo(() => buildMarketList(plan), [plan]);
@@ -24,10 +14,15 @@ export function Inicio({
 
   return (
     <div className="page page-inicio">
+      <div className="hero-foto">
+        <img src="/arte/hero.png" alt="" />
+      </div>
+
       <header className="saludo">
-        <span className="saludo-hola">Buenos días, {primerNombre} 👋</span>
-        <h1>Come rico. Gasta mejor.</h1>
-        <p>Tu semana organizada, sin salirte del presupuesto.</p>
+        <h1>
+          ¡Hola {primerNombre}! <span aria-hidden="true">👋</span>
+        </h1>
+        <p>Esta semana, come rico y gasta mejor.</p>
       </header>
 
       <section className="stats">
@@ -36,8 +31,8 @@ export function Inicio({
             <Icon name="billetera" size={20} />
           </span>
           <div>
-            <div className="stat-label">Presupuesto semanal</div>
             <div className="stat-value">{formatCOP(week.budget)}</div>
+            <div className="stat-label">Presupuesto</div>
           </div>
         </div>
         <div className="stat peach">
@@ -45,106 +40,46 @@ export function Inicio({
             <Icon name="cubiertos" size={20} />
           </span>
           <div>
-            <div className="stat-value">{week.mealCount} comidas</div>
-            <div className="stat-label">para toda la semana</div>
+            <div className="stat-value">{week.mealCount}</div>
+            <div className="stat-label">Comidas</div>
           </div>
         </div>
-        <div className="stat cream">
+        <div className="stat cream stat-foto">
           <span className="stat-icon">
             <Icon name="carrito" size={20} />
           </span>
           <div>
-            <div className="stat-label">Mercado estimado</div>
             <div className="stat-value">{formatCOP(list.total)}</div>
+            <div className="stat-label">Mercado estimado</div>
           </div>
         </div>
       </section>
 
-      <div className="inicio-grid">
-        <section className="panel semana">
-          <div className="panel-head">
-            <h2 className="section-title">
-              <Icon name="calendario" size={17} />
-              Tu menú de esta semana
-            </h2>
-            <button className="section-link" onClick={onGoMenu} type="button">
-              Ver todas las recetas →
-            </button>
-          </div>
-          <div className="semana-cols">
-            {week.days.map((day) => (
-              <div key={day.date} className="dia-col">
-                <span className="dia-pill">{DIAS_LARGOS[weekdayIndex(day.date)]}</span>
-                {day.meals.map((meal) => {
-                  const receta = RECIPES_BY_SLUG.get(meal.slug);
-                  return (
-                    <button
-                      key={meal.mealType}
-                      className="plato-mini"
-                      onClick={onGoMenu}
-                      type="button"
-                      title={`${meal.name} · ${WEEKDAYS[weekdayIndex(day.date)]} ${dayNumber(day.date)}`}
-                    >
-                      <Photo src={receta?.photo} alt={meal.name} ratio="16 / 11" />
-                      <span className="plato-mini-name">{meal.name}</span>
-                      <span className="plato-mini-price">{formatCOP(meal.cost)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            ))}
-          </div>
-        </section>
-
-        <aside className="panel presupuesto">
-          <h2 className="section-title">
-            <Icon name="porciones" size={16} />
-            Tu presupuesto
-          </h2>
-          <Ring percent={week.percent} label="del presupuesto" />
-          <div className="presupuesto-quedan">
-            <span>Te quedan</span>
-            <strong>{formatCOP(Math.max(0, week.remaining))}</strong>
-          </div>
-          <p className="presupuesto-total">Presupuesto total: {formatCOP(week.budget)}</p>
-          <button className="btn-generar" onClick={onGoMenu} type="button">
-            <Icon name="ajustes" size={15} />
-            Generar menú
-          </button>
-        </aside>
+      <div className="section-head">
+        <h2 className="section-title">
+          <Icon name="calendario" size={17} />
+          Tu menú de esta semana
+        </h2>
+        <button className="section-link" onClick={onGoMenu} type="button">
+          Ver menú completo →
+        </button>
       </div>
 
-      <section className="accesos">
-        <button className="acceso" onClick={() => onGo('lista')} type="button">
-          <span className="acceso-icon">
-            <Icon name="carrito" size={18} />
-          </span>
-          <span className="acceso-text">
-            <strong>Tu lista del mercado</strong>
-            <span>Todos los ingredientes de tu menú</span>
-          </span>
-          <Icon name="adelante" size={15} />
-        </button>
-        <button className="acceso" onClick={() => onGo('despensa')} type="button">
-          <span className="acceso-icon">
-            <Icon name="caja" size={18} />
-          </span>
-          <span className="acceso-text">
-            <strong>Mi despensa</strong>
-            <span>Gestiona lo que ya tienes en casa</span>
-          </span>
-          <Icon name="adelante" size={15} />
-        </button>
-        <button className="acceso" onClick={() => onGo('recetas')} type="button">
-          <span className="acceso-icon">
-            <Icon name="gorro" size={18} />
-          </span>
-          <span className="acceso-text">
-            <strong>Explora recetas</strong>
-            <span>Descubre más opciones deliciosas</span>
-          </span>
-          <Icon name="adelante" size={15} />
-        </button>
+      <section className="week-strip">
+        {week.days.map((day) => {
+          const desayuno = day.meals.find((meal) => meal.mealType === 'desayuno') ?? day.meals[0];
+          const receta = desayuno ? RECIPES_BY_SLUG.get(desayuno.slug) : undefined;
+          return (
+            <button key={day.date} className="day-card" onClick={onGoMenu} type="button">
+              <span className="day-card-name">
+                {WEEKDAYS[weekdayIndex(day.date)]} {dayNumber(day.date)}
+              </span>
+              <Photo src={receta?.photo} alt={desayuno?.name ?? 'Plato del día'} />
+              <span className="day-card-dish">{desayuno?.name ?? '—'}</span>
+              <span className="day-card-price">{formatCOP(desayuno?.cost ?? day.total)}</span>
+            </button>
+          );
+        })}
       </section>
     </div>
   );
