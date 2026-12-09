@@ -1,0 +1,2030 @@
+{
+  "version": 1,
+  "priceDate": "2026-12-09",
+  "note": "Productos, recetas y precios de Recetario. Cada precio guarda tienda, empaque, fecha y URL de origen. Regla: el precio por unidad base mas barato entre las tiendas con precio publico verificable.",
+  "products": [
+    {
+      "id": "papa",
+      "name": "Papa criolla",
+      "section": "verduras",
+      "unit": "g",
+      "pricePerUnit": 7.1
+    },
+    {
+      "id": "tomate",
+      "name": "Tomate",
+      "section": "verduras",
+      "unit": "g",
+      "pricePerUnit": 4.8
+    },
+    {
+      "id": "cebolla",
+      "name": "Cebolla cabezona",
+      "section": "verduras",
+      "unit": "g",
+      "pricePerUnit": 3.7
+    },
+    {
+      "id": "cebolla-larga",
+      "name": "Cebolla larga",
+      "section": "verduras",
+      "unit": "g",
+      "pricePerUnit": 5.98
+    },
+    {
+      "id": "zanahoria",
+      "name": "Zanahoria",
+      "section": "verduras",
+      "unit": "g",
+      "pricePerUnit": 3.7
+    },
+    {
+      "id": "platano",
+      "name": "Plátano maduro",
+      "section": "verduras",
+      "unit": "u",
+      "pricePerUnit": 656.21
+    },
+    {
+      "id": "banano",
+      "name": "Banano",
+      "section": "verduras",
+      "unit": "g",
+      "pricePerUnit": 4.58
+    },
+    {
+      "id": "mazorca",
+      "name": "Mazorca",
+      "section": "verduras",
+      "unit": "u",
+      "pricePerUnit": 3800
+    },
+    {
+      "id": "arroz",
+      "name": "Arroz",
+      "section": "despensa",
+      "unit": "g",
+      "pricePerUnit": 4.1
+    },
+    {
+      "id": "lentejas",
+      "name": "Lentejas",
+      "section": "despensa",
+      "unit": "g",
+      "pricePerUnit": 3.18
+    },
+    {
+      "id": "frijoles",
+      "name": "Fríjoles",
+      "section": "despensa",
+      "unit": "g",
+      "pricePerUnit": 12.4
+    },
+    {
+      "id": "pasta",
+      "name": "Pasta",
+      "section": "despensa",
+      "unit": "g",
+      "pricePerUnit": 3.85
+    },
+    {
+      "id": "harina-maiz",
+      "name": "Harina de maíz (arepas)",
+      "section": "despensa",
+      "unit": "g",
+      "pricePerUnit": 2.55
+    },
+    {
+      "id": "avena",
+      "name": "Avena en hojuelas",
+      "section": "despensa",
+      "unit": "g",
+      "pricePerUnit": 12.38
+    },
+    {
+      "id": "aceite",
+      "name": "Aceite",
+      "section": "despensa",
+      "unit": "ml",
+      "pricePerUnit": 7.5
+    },
+    {
+      "id": "panela",
+      "name": "Panela",
+      "section": "despensa",
+      "unit": "u",
+      "pricePerUnit": 3990
+    },
+    {
+      "id": "sal",
+      "name": "Sal y condimentos",
+      "section": "despensa",
+      "unit": "porcion",
+      "pricePerUnit": 29
+    },
+    {
+      "id": "huevos",
+      "name": "Huevos",
+      "section": "proteinas",
+      "unit": "u",
+      "pricePerUnit": 666.33
+    },
+    {
+      "id": "pollo",
+      "name": "Pollo",
+      "section": "proteinas",
+      "unit": "g",
+      "pricePerUnit": 14.5
+    },
+    {
+      "id": "atun",
+      "name": "Atún",
+      "section": "proteinas",
+      "unit": "u",
+      "pricePerUnit": 4450
+    },
+    {
+      "id": "queso",
+      "name": "Queso campesino",
+      "section": "lacteos",
+      "unit": "g",
+      "pricePerUnit": 27.11
+    },
+    {
+      "id": "leche",
+      "name": "Leche",
+      "section": "lacteos",
+      "unit": "ml",
+      "pricePerUnit": 3.94
+    },
+    {
+      "id": "pan",
+      "name": "Pan tajado",
+      "section": "lacteos",
+      "unit": "u",
+      "pricePerUnit": 2988
+    }
+  ],
+  "recipes": [
+    {
+      "slug": "huevos-pericos",
+      "name": "Huevos con arepa",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "huevos",
+        "arepa",
+        "rápido"
+      ],
+      "icon": "huevos",
+      "lines": [
+        {
+          "productId": "huevos",
+          "quantity": 3
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 50
+        },
+        {
+          "productId": "aceite",
+          "quantity": 30
+        },
+        {
+          "productId": "leche",
+          "quantity": 100
+        },
+        {
+          "productId": "harina-maiz",
+          "quantity": 150
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 15,
+      "steps": [
+        "Pica el tomate y la cebolla en cuadritos y sofríelos en un poco de aceite.",
+        "Bate los huevos con la leche y la sal, échalos encima y revuelve despacio.",
+        "Aplana la harina con agua y sal, arma las arepas y ásalas en la sartén."
+      ],
+      "description": "Huevos revueltos con tomate y cebolla, el desayuno de siempre.",
+      "photo": "/fotos/huevos-pericos.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "arroz-con-pollo",
+      "name": "Arroz con pollo",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "pollo",
+        "arroz",
+        "domingo"
+      ],
+      "icon": "arroz",
+      "lines": [
+        {
+          "productId": "arroz",
+          "quantity": 250
+        },
+        {
+          "productId": "pollo",
+          "quantity": 500
+        },
+        {
+          "productId": "tomate",
+          "quantity": 150
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 150
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 150
+        },
+        {
+          "productId": "aceite",
+          "quantity": 60
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 30,
+      "steps": [
+        "Sofríe el pollo en aceite hasta que dore, con cebolla, tomate y zanahoria.",
+        "Agrega el arroz, revuelve y añade el doble de agua caliente con sal.",
+        "Tapa y deja a fuego bajo 20 minutos, sin revolver."
+      ],
+      "description": "El clasico de los domingos, en version de una sola olla.",
+      "photo": "/fotos/arroz-con-pollo.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "calentado",
+      "name": "Calentado",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "frijoles",
+        "arroz",
+        "rápido"
+      ],
+      "icon": "arroz",
+      "lines": [
+        {
+          "productId": "arroz",
+          "quantity": 150
+        },
+        {
+          "productId": "frijoles",
+          "quantity": 90
+        },
+        {
+          "productId": "huevos",
+          "quantity": 2
+        },
+        {
+          "productId": "platano",
+          "quantity": 1
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 20,
+      "steps": [
+        "Calienta el arroz y los fríjoles del día anterior en la misma sartén.",
+        "Haz un huevo frito aparte y ásale una tajada de plátano.",
+        "Sirve todo junto, con el huevo encima."
+      ],
+      "description": "El desayuno de sobras que sabe a domingo: arroz, fríjoles, huevo y plátano.",
+      "photo": "/fotos/calentado.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "tostadas-con-queso",
+      "name": "Tostadas con queso",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "pan",
+        "queso",
+        "rápido"
+      ],
+      "icon": "pan",
+      "lines": [
+        {
+          "productId": "pan",
+          "quantity": 0.4
+        },
+        {
+          "productId": "queso",
+          "quantity": 50
+        },
+        {
+          "productId": "leche",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 8,
+      "steps": [
+        "Tuesta el pan en la sartén con un poquito de aceite.",
+        "Pon el queso encima y tapa un minuto para que se derrita.",
+        "Acompaña con un vaso de leche caliente."
+      ],
+      "description": "Pan tostado con queso derretido, listo en minutos.",
+      "photo": "/fotos/tostadas-con-queso.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "arepa-con-queso",
+      "name": "Arepa con queso",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "arepa",
+        "queso"
+      ],
+      "icon": "arepa",
+      "lines": [
+        {
+          "productId": "harina-maiz",
+          "quantity": 150
+        },
+        {
+          "productId": "queso",
+          "quantity": 100
+        },
+        {
+          "productId": "leche",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 30
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 15,
+      "steps": [
+        "Mezcla la harina con agua tibia y sal hasta que no se pegue.",
+        "Arma las arepas, ponles queso en la mitad y ciérralas.",
+        "Ásalas o fríelas hasta que doren por los dos lados."
+      ],
+      "description": "Arepa caliente con queso campesino.",
+      "photo": "/fotos/arepa-con-queso.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "lentejas-con-arroz",
+      "name": "Lentejas",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "lentejas",
+        "arroz",
+        "económico"
+      ],
+      "icon": "lentejas",
+      "lines": [
+        {
+          "productId": "lentejas",
+          "quantity": 500
+        },
+        {
+          "productId": "arroz",
+          "quantity": 200
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 100
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 150
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 30
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        },
+        {
+          "productId": "platano",
+          "quantity": 1
+        }
+      ],
+      "minutes": 45,
+      "steps": [
+        "Pon las lentejas a cocinar con cebolla, zanahoria y tomate picados.",
+        "Cuando estén blandas, sazona y deja secar un poco.",
+        "Sirve con arroz y una tajada de plátano maduro asado."
+      ],
+      "description": "Lentejas guisadas con papa y zanahoria, con arroz al lado.",
+      "photo": "/fotos/lentejas-con-arroz.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "tortilla-de-papa",
+      "name": "Tortilla de papa",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "papa",
+        "huevos"
+      ],
+      "icon": "tortilla",
+      "lines": [
+        {
+          "productId": "papa",
+          "quantity": 600
+        },
+        {
+          "productId": "huevos",
+          "quantity": 3
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 200
+        },
+        {
+          "productId": "aceite",
+          "quantity": 150
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 30,
+      "steps": [
+        "Pela y corta la papa en rodajas delgadas; sofríela con la cebolla.",
+        "Bate los huevos con sal y mézclalos con la papa ya blandita.",
+        "Cuaja la tortilla en la sartén, volteándola una vez."
+      ],
+      "description": "Tortilla de papa y huevo, jugosa por dentro.",
+      "photo": "/fotos/tortilla-de-papa.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "avena-con-banano",
+      "name": "Avena con fruta",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "avena",
+        "fruta",
+        "económico"
+      ],
+      "icon": "avena",
+      "lines": [
+        {
+          "productId": "avena",
+          "quantity": 100
+        },
+        {
+          "productId": "banano",
+          "quantity": 500
+        },
+        {
+          "productId": "leche",
+          "quantity": 500
+        },
+        {
+          "productId": "panela",
+          "quantity": 0.5
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Calienta la leche con la avena y la panela, revolviendo.",
+        "Cuando espese, apaga y añade el banano en rodajas.",
+        "Deja reposar un minuto antes de servir."
+      ],
+      "description": "Avena cremosa con banano y panela.",
+      "photo": "/fotos/avena-con-banano.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "pollo-guisado",
+      "name": "Pollo guisado",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "pollo",
+        "papa"
+      ],
+      "icon": "pollo",
+      "lines": [
+        {
+          "productId": "pollo",
+          "quantity": 600
+        },
+        {
+          "productId": "papa",
+          "quantity": 400
+        },
+        {
+          "productId": "tomate",
+          "quantity": 150
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 150
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 200
+        },
+        {
+          "productId": "aceite",
+          "quantity": 60
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 40,
+      "steps": [
+        "Dora el pollo en aceite con cebolla y tomate.",
+        "Agrega papa y zanahoria en trozos y cubre con agua.",
+        "Tapa y cocina 25 minutos hasta que la papa esté blanda."
+      ],
+      "description": "Pollo guisado con tomate, cebolla y zanahoria.",
+      "photo": "/fotos/pollo-guisado.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "ensalada-de-atun",
+      "name": "Ensalada de atún",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "atún",
+        "arroz",
+        "fresco"
+      ],
+      "icon": "atun",
+      "lines": [
+        {
+          "productId": "atun",
+          "quantity": 2
+        },
+        {
+          "productId": "arroz",
+          "quantity": 150
+        },
+        {
+          "productId": "tomate",
+          "quantity": 150
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 50
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "huevos",
+          "quantity": 2
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 20,
+      "steps": [
+        "Cocina el arroz y déjalo enfriar.",
+        "Mezcla el atún con tomate y cebolla picados y un huevo cocido.",
+        "Une todo con el arroz, aceite y sal."
+      ],
+      "description": "Atun con verduras frescas, sin prender el fogon.",
+      "photo": "/fotos/ensalada-de-atun.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "sopa-de-verduras",
+      "name": "Sopa de verduras",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "sopa",
+        "verduras"
+      ],
+      "icon": "sopa",
+      "lines": [
+        {
+          "productId": "papa",
+          "quantity": 400
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 300
+        },
+        {
+          "productId": "mazorca",
+          "quantity": 1
+        },
+        {
+          "productId": "pollo",
+          "quantity": 300
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 100
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 35,
+      "steps": [
+        "Sofríe cebolla y tomate, agrega el pollo en trozos y agua.",
+        "Suma papa, zanahoria y mazorca en rodajas.",
+        "Cocina 25 minutos y ajusta la sal."
+      ],
+      "description": "Sopa de verduras para un dia frio en Tunja.",
+      "photo": "/fotos/sopa-de-verduras.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "platano-con-queso",
+      "name": "Plátano con queso",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "plátano",
+        "queso",
+        "económico"
+      ],
+      "icon": "platano",
+      "lines": [
+        {
+          "productId": "platano",
+          "quantity": 2
+        },
+        {
+          "productId": "queso",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 50
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 15,
+      "steps": [
+        "Pela el plátano maduro y córtalo en tajadas gruesas.",
+        "Fríelo o ásalo hasta que dore.",
+        "Pon el queso encima y deja que se derrita con el calor."
+      ],
+      "description": "Platano maduro con queso, dulce y salado.",
+      "photo": "/fotos/platano-con-queso.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "huevo-revuelto-con-arepa",
+      "name": "Huevos revueltos",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "huevos",
+        "arepa",
+        "rápido"
+      ],
+      "icon": "huevos",
+      "lines": [
+        {
+          "productId": "huevos",
+          "quantity": 3
+        },
+        {
+          "productId": "harina-maiz",
+          "quantity": 150
+        },
+        {
+          "productId": "tomate",
+          "quantity": 80
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 60
+        },
+        {
+          "productId": "aceite",
+          "quantity": 30
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 12,
+      "steps": [
+        "Prepara la masa de arepa y ásala.",
+        "Sofríe tomate y cebolla y revuelve ahí los huevos.",
+        "Sirve el revuelto sobre la arepa caliente."
+      ],
+      "description": "Huevos revueltos con arepa recien hecha.",
+      "photo": "/fotos/huevo-revuelto-con-arepa.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "pasta-con-tomate",
+      "name": "Pasta con tomate",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "pasta",
+        "tomate"
+      ],
+      "icon": "pasta",
+      "lines": [
+        {
+          "productId": "pasta",
+          "quantity": 300
+        },
+        {
+          "productId": "tomate",
+          "quantity": 250
+        },
+        {
+          "productId": "queso",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 30
+        },
+        {
+          "productId": "huevos",
+          "quantity": 1
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 25,
+      "steps": [
+        "Cocina la pasta en agua con sal.",
+        "Aparte, cocina el tomate picado con aceite hasta que se deshaga.",
+        "Mezcla la pasta con la salsa y termina con queso rallado."
+      ],
+      "description": "Pasta con salsa de tomate, rapida y barata.",
+      "photo": "/fotos/pasta-con-tomate.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "sandwich-de-pollo",
+      "name": "Sándwich de pollo",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "pollo",
+        "pan",
+        "rápido"
+      ],
+      "icon": "pan",
+      "lines": [
+        {
+          "productId": "pan",
+          "quantity": 0.2
+        },
+        {
+          "productId": "pollo",
+          "quantity": 400
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 40
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 20,
+      "steps": [
+        "Cocina o sofríe el pollo y desmenúzalo.",
+        "Arma el sándwich con pan, tomate y el pollo.",
+        "Pásalo por la sartén un minuto para que el pan dore."
+      ],
+      "description": "Sandwich de pollo con lechuga y tomate.",
+      "photo": "/fotos/sandwich-de-pollo.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "arepa-con-huevo",
+      "name": "Arepa con huevo",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "arepa",
+        "huevos",
+        "económico"
+      ],
+      "icon": "arepa",
+      "lines": [
+        {
+          "productId": "harina-maiz",
+          "quantity": 150
+        },
+        {
+          "productId": "huevos",
+          "quantity": 3
+        },
+        {
+          "productId": "aceite",
+          "quantity": 40
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 12,
+      "steps": [
+        "Prepara y asa la arepa.",
+        "Fríe el huevo con poquito aceite.",
+        "Pon el huevo encima de la arepa y sazona."
+      ],
+      "description": "Arepa de huevo, crocante por fuera.",
+      "photo": "/fotos/arepa-con-huevo.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "arroz-con-huevo",
+      "name": "Arroz con huevo",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "arroz",
+        "huevos",
+        "económico"
+      ],
+      "icon": "arroz",
+      "lines": [
+        {
+          "productId": "arroz",
+          "quantity": 200
+        },
+        {
+          "productId": "huevos",
+          "quantity": 4
+        },
+        {
+          "productId": "cebolla-larga",
+          "quantity": 50
+        },
+        {
+          "productId": "aceite",
+          "quantity": 50
+        },
+        {
+          "productId": "leche",
+          "quantity": 100
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 20,
+      "steps": [
+        "Cocina el arroz con la cebolla larga picada.",
+        "Fríe los huevos y pícalos encima del arroz.",
+        "Sirve con un chorrito de leche para que quede cremoso."
+      ],
+      "description": "Arroz blanco con huevo frito, el salvavidas.",
+      "photo": "/fotos/arroz-con-huevo.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "mazorca-con-queso",
+      "name": "Mazorca con queso",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "mazorca",
+        "queso"
+      ],
+      "icon": "mazorca",
+      "lines": [
+        {
+          "productId": "mazorca",
+          "quantity": 2
+        },
+        {
+          "productId": "queso",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 30
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 20,
+      "steps": [
+        "Cocina la mazorca en agua con sal.",
+        "Escúrrela y ásala un momento en la sartén.",
+        "Cubre con queso y sirve caliente."
+      ],
+      "description": "Mazorca cocida con queso y mantequilla.",
+      "photo": "/fotos/mazorca-con-queso.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "frijoles-con-arroz",
+      "name": "Fríjoles con arroz",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "frijoles",
+        "arroz",
+        "económico"
+      ],
+      "icon": "frijoles",
+      "lines": [
+        {
+          "productId": "frijoles",
+          "quantity": 300
+        },
+        {
+          "productId": "arroz",
+          "quantity": 200
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 150
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "platano",
+          "quantity": 1
+        },
+        {
+          "productId": "aceite",
+          "quantity": 40
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 50,
+      "steps": [
+        "Remoja los fríjoles desde la noche anterior.",
+        "Cuécelos con cebolla y tomate hasta que ablanden.",
+        "Sirve con arroz y plátano maduro."
+      ],
+      "description": "Frijoles cargamanto con arroz y platano.",
+      "photo": "/fotos/frijoles-con-arroz.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "sopa-de-pasta",
+      "name": "Sopa de pasta",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "sopa",
+        "pasta"
+      ],
+      "icon": "sopa",
+      "lines": [
+        {
+          "productId": "pasta",
+          "quantity": 200
+        },
+        {
+          "productId": "papa",
+          "quantity": 300
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 200
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 150
+        },
+        {
+          "productId": "tomate",
+          "quantity": 150
+        },
+        {
+          "productId": "pollo",
+          "quantity": 200
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 30,
+      "steps": [
+        "Sofríe cebolla y tomate, agrega el pollo y agua.",
+        "Suma papa y zanahoria en trozos y cocina 15 minutos.",
+        "Agrega la pasta y cocina hasta que esté al dente."
+      ],
+      "description": "Sopa de pasta con verduras, para llenar.",
+      "photo": "/fotos/sopa-de-pasta.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "tortilla-de-verduras",
+      "name": "Tortilla de verduras",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "huevos",
+        "verduras",
+        "económico"
+      ],
+      "icon": "tortilla",
+      "lines": [
+        {
+          "productId": "huevos",
+          "quantity": 2
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 100
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 40
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 18,
+      "steps": [
+        "Ralla la zanahoria y pica el tomate.",
+        "Bate los huevos con sal y mezcla las verduras.",
+        "Cuaja en la sartén a fuego bajo."
+      ],
+      "description": "Tortilla con las verduras que haya en la nevera.",
+      "photo": "/fotos/tortilla-de-verduras.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "sopa-de-lentejas",
+      "name": "Sopa de lentejas",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "lentejas",
+        "sopa",
+        "económico"
+      ],
+      "icon": "lentejas",
+      "lines": [
+        {
+          "productId": "lentejas",
+          "quantity": 300
+        },
+        {
+          "productId": "papa",
+          "quantity": 300
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 150
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 100
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 40,
+      "steps": [
+        "Lava las lentejas y ponlas a cocinar con cebolla.",
+        "Agrega papa y zanahoria en trozos.",
+        "Cocina hasta que todo esté blando y ajusta la sal."
+      ],
+      "description": "Sopa de lentejas espesa, con papa y zanahoria.",
+      "photo": "/fotos/sopa-de-lentejas.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "pan-con-huevo",
+      "name": "Pan con huevo",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "pan",
+        "huevos",
+        "rápido"
+      ],
+      "icon": "pan",
+      "lines": [
+        {
+          "productId": "pan",
+          "quantity": 0.3
+        },
+        {
+          "productId": "huevos",
+          "quantity": 2
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Fríe el huevo en un poquito de aceite.",
+        "Tuesta el pan y pon el huevo encima.",
+        "Sazona y sirve de una."
+      ],
+      "description": "Pan con huevo frito, desayuno de cinco minutos.",
+      "photo": "/fotos/pan-con-huevo.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "aguapanela-con-queso",
+      "name": "Aguapanela con queso",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "panela",
+        "queso"
+      ],
+      "icon": "avena",
+      "lines": [
+        {
+          "productId": "panela",
+          "quantity": 1
+        },
+        {
+          "productId": "leche",
+          "quantity": 200
+        },
+        {
+          "productId": "queso",
+          "quantity": 80
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Disuelve la panela en agua caliente.",
+        "Agrega la leche y revuelve.",
+        "Acompaña con el queso en tajadas."
+      ],
+      "description": "Aguapanela caliente con queso, como en la casa.",
+      "photo": "/fotos/aguapanela-con-queso.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "ensalada-fresca",
+      "name": "Ensalada fresca",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "fresco",
+        "rápido",
+        "verduras"
+      ],
+      "icon": "verduras",
+      "lines": [
+        {
+          "productId": "tomate",
+          "quantity": 150
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 50
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 80
+        },
+        {
+          "productId": "aceite",
+          "quantity": 15
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Pica el tomate, la cebolla y la zanahoria en tiras finas.",
+        "Aliña con aceite y sal justo antes de servir."
+      ],
+      "description": "Verdura fresca con aceite y sal, lista en diez minutos.",
+      "photo": "/fotos/ensalada-fresca.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "sandwich-mixto",
+      "name": "Sándwich mixto",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "pan",
+        "queso",
+        "rápido"
+      ],
+      "icon": "pan",
+      "lines": [
+        {
+          "productId": "pan",
+          "quantity": 2
+        },
+        {
+          "productId": "queso",
+          "quantity": 50
+        },
+        {
+          "productId": "tomate",
+          "quantity": 50
+        },
+        {
+          "productId": "aceite",
+          "quantity": 10
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Tuesta el pan en la sartén con un poquito de aceite.",
+        "Arma el sándwich con queso y tomate en tajadas.",
+        "Tapa y deja un minuto para que el queso se derrita."
+      ],
+      "description": "Pan tostado con queso derretido y tomate.",
+      "photo": "/fotos/sandwich-mixto.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "pasta-bolonesa",
+      "name": "Pasta boloñesa",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "pasta",
+        "pollo",
+        "domingo"
+      ],
+      "icon": "pasta",
+      "lines": [
+        {
+          "productId": "pasta",
+          "quantity": 120
+        },
+        {
+          "productId": "pollo",
+          "quantity": 100
+        },
+        {
+          "productId": "tomate",
+          "quantity": 150
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 50
+        },
+        {
+          "productId": "aceite",
+          "quantity": 15
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 30,
+      "steps": [
+        "Cocina la pasta en agua con sal.",
+        "Sofríe el pollo picado con cebolla y tomate hasta que espese.",
+        "Mezcla la pasta con la salsa y sirve."
+      ],
+      "description": "Pasta con salsa de pollo y tomate, el gusto de un domingo.",
+      "photo": "/fotos/pasta-bolonesa.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "sancocho",
+      "name": "Sancocho",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "pollo",
+        "sopa",
+        "domingo"
+      ],
+      "icon": "sopa",
+      "lines": [
+        {
+          "productId": "pollo",
+          "quantity": 200
+        },
+        {
+          "productId": "papa",
+          "quantity": 200
+        },
+        {
+          "productId": "mazorca",
+          "quantity": 1
+        },
+        {
+          "productId": "platano",
+          "quantity": 1
+        },
+        {
+          "productId": "zanahoria",
+          "quantity": 80
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 50
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 50,
+      "steps": [
+        "Pon el pollo a hervir con cebolla y sal.",
+        "Agrega papa, mazorca, plátano y zanahoria y cocina hasta que ablanden.",
+        "Deja reposar cinco minutos y sirve con cilantro."
+      ],
+      "description": "Sopa de pollo con papa, mazorca y plátano.",
+      "photo": "/fotos/sancocho.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "tostadas-con-palta",
+      "name": "Tostadas con palta",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "pan",
+        "fresco",
+        "rápido"
+      ],
+      "icon": "pan",
+      "lines": [
+        {
+          "productId": "pan",
+          "quantity": 2
+        },
+        {
+          "productId": "tomate",
+          "quantity": 80
+        },
+        {
+          "productId": "aceite",
+          "quantity": 10
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 8,
+      "steps": [
+        "Tuesta el pan.",
+        "Unta la palta con un tenedor y ponle tomate en tajadas.",
+        "Termina con aceite y sal."
+      ],
+      "description": "Pan tostado con palta y tomate, desayuno de cinco minutos.",
+      "photo": "/fotos/tostadas-con-palta.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "ensalada-caprese",
+      "name": "Ensalada caprese",
+      "mealTypes": [
+        "cena"
+      ],
+      "tags": [
+        "fresco",
+        "queso",
+        "rápido"
+      ],
+      "icon": "verduras",
+      "lines": [
+        {
+          "productId": "tomate",
+          "quantity": 200
+        },
+        {
+          "productId": "queso",
+          "quantity": 80
+        },
+        {
+          "productId": "aceite",
+          "quantity": 15
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Corta el tomate y el queso en tajadas.",
+        "Alterna las tajadas en el plato.",
+        "Baña con aceite y sal."
+      ],
+      "description": "Tomate y queso en tajadas con aceite de oliva.",
+      "photo": "/fotos/ensalada-caprese.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "pasta-alfredo",
+      "name": "Pasta Alfredo",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "pasta",
+        "lácteos"
+      ],
+      "icon": "pasta",
+      "lines": [
+        {
+          "productId": "pasta",
+          "quantity": 120
+        },
+        {
+          "productId": "leche",
+          "quantity": 150
+        },
+        {
+          "productId": "queso",
+          "quantity": 60
+        },
+        {
+          "productId": "aceite",
+          "quantity": 10
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 25,
+      "steps": [
+        "Cocina la pasta en agua con sal.",
+        "Calienta la leche con el queso hasta que espese.",
+        "Mezcla con la pasta y sirve de inmediato."
+      ],
+      "description": "Pasta en salsa cremosa de leche y queso.",
+      "photo": "/fotos/pasta-alfredo.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "avena-con-banana",
+      "name": "Avena con banana",
+      "mealTypes": [
+        "desayuno"
+      ],
+      "tags": [
+        "avena",
+        "fruta",
+        "rápido"
+      ],
+      "icon": "avena",
+      "lines": [
+        {
+          "productId": "avena",
+          "quantity": 60
+        },
+        {
+          "productId": "banano",
+          "quantity": 120
+        },
+        {
+          "productId": "leche",
+          "quantity": 150
+        },
+        {
+          "productId": "panela",
+          "quantity": 1
+        }
+      ],
+      "minutes": 10,
+      "steps": [
+        "Calienta la leche con la avena y la panela.",
+        "Revuelve hasta que espese.",
+        "Sirve con banano en rodajas."
+      ],
+      "description": "Avena cremosa con banano y panela.",
+      "photo": "/fotos/avena-con-banano.jpg",
+      "porciones": 4
+    },
+    {
+      "slug": "arroz-con-atun",
+      "name": "Arroz con atún",
+      "mealTypes": [
+        "almuerzo"
+      ],
+      "tags": [
+        "atún",
+        "arroz",
+        "rápido"
+      ],
+      "icon": "atun",
+      "lines": [
+        {
+          "productId": "arroz",
+          "quantity": 200
+        },
+        {
+          "productId": "atun",
+          "quantity": 1
+        },
+        {
+          "productId": "tomate",
+          "quantity": 100
+        },
+        {
+          "productId": "cebolla",
+          "quantity": 50
+        },
+        {
+          "productId": "aceite",
+          "quantity": 20
+        },
+        {
+          "productId": "sal",
+          "quantity": 1
+        }
+      ],
+      "minutes": 20,
+      "steps": [
+        "Cocina el arroz y sofríe tomate con cebolla.",
+        "Agrega el atún y mezcla con el arroz.",
+        "Sazona y sirve."
+      ],
+      "description": "Arroz con atun y tomate, listo en veinte minutos.",
+      "photo": "/fotos/arroz-con-atun.jpg",
+      "porciones": 4
+    }
+  ],
+  "prices": [
+    {
+      "productId": "papa",
+      "store": "D1",
+      "storeProduct": "Papa criolla 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 7100,
+      "pricePerUnit": 7.1,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/papa-criolla-1000g-12007453/p"
+    },
+    {
+      "productId": "tomate",
+      "store": "D1",
+      "storeProduct": "Tomate chonto x 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 4800,
+      "pricePerUnit": 4.8,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/tomate-chonto-x-1000g-12005556/p"
+    },
+    {
+      "productId": "cebolla",
+      "store": "D1",
+      "storeProduct": "Cebolla cabezona x 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 3700,
+      "pricePerUnit": 3.7,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/cebolla-cabezona-x-1000g-12005767/p"
+    },
+    {
+      "productId": "cebolla-larga",
+      "store": "D1",
+      "storeProduct": "Cebolla larga 500 g",
+      "packSize": "500 g",
+      "packPrice": 2990,
+      "pricePerUnit": 5.98,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/cebolla-larga-500g-12003363/p"
+    },
+    {
+      "productId": "zanahoria",
+      "store": "D1",
+      "storeProduct": "Zanahoria x 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 3700,
+      "pricePerUnit": 3.7,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/zanahoria-x-1000g-12002258/p"
+    },
+    {
+      "productId": "banano",
+      "store": "D1",
+      "storeProduct": "Banano (1 unidad)",
+      "packSize": "1 u",
+      "packPrice": 550,
+      "pricePerUnit": 4.58,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/banano-12005468/p",
+      "note": "Se vende por unidad a $550. Se asume un banano de 120 g para pasar a gramos."
+    },
+    {
+      "productId": "mazorca",
+      "store": "D1",
+      "storeProduct": "Mazorca unidad (400 g)",
+      "packSize": "1 u",
+      "packPrice": 3800,
+      "pricePerUnit": 3800,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/mazorca-unidad-1200898/p"
+    },
+    {
+      "productId": "arroz",
+      "store": "D1",
+      "storeProduct": "Arroz Premium Albar 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 4100,
+      "pricePerUnit": 4.1,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/arroz-premium-albar-1000-grs-12000083/p"
+    },
+    {
+      "productId": "lentejas",
+      "store": "D1",
+      "storeProduct": "Lenteja El Estio 500 g",
+      "packSize": "500 g",
+      "packPrice": 1590,
+      "pricePerUnit": 3.18,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/lenteja-el-estio-500g-12000042/p"
+    },
+    {
+      "productId": "frijoles",
+      "store": "D1",
+      "storeProduct": "Frijol cargamanto rojo El Estio 500 g",
+      "packSize": "500 g",
+      "packPrice": 6200,
+      "pricePerUnit": 12.4,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/frijol-cargamanto-rojo-el-estio-500g-12000041/p"
+    },
+    {
+      "productId": "pasta",
+      "store": "D1",
+      "storeProduct": "Spaguetti Caprissima 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 3850,
+      "pricePerUnit": 3.85,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/spaguetti-caprissima-1000-g-12007741/p"
+    },
+    {
+      "productId": "harina-maiz",
+      "store": "D1",
+      "storeProduct": "Harina de maiz blanco Quicksy 1 kg",
+      "packSize": "1000 g",
+      "packPrice": 2550,
+      "pricePerUnit": 2.55,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/harina-maiz-blanco-quicksy-1kg-12001208/p"
+    },
+    {
+      "productId": "avena",
+      "store": "D1",
+      "storeProduct": "Avena en hojuelas Quaker 400 g",
+      "packSize": "400 g",
+      "packPrice": 4952,
+      "pricePerUnit": 12.38,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/avena-hojuelas-quaker-400g-12007684/p"
+    },
+    {
+      "productId": "aceite",
+      "store": "D1",
+      "storeProduct": "Aceite vegetal Imata 900 ml",
+      "packSize": "900 ml",
+      "packPrice": 6750,
+      "pricePerUnit": 7.5,
+      "unit": "ml",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/aceite-vegetal-imata-12004358/p"
+    },
+    {
+      "productId": "panela",
+      "store": "D1",
+      "storeProduct": "Panela pulverizada El Refugio 500 g",
+      "packSize": "500 g",
+      "packPrice": 3990,
+      "pricePerUnit": 3990,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/panela-pulverizada-el-refugio-500g-12002415/p",
+      "note": "La app cuenta la panela por unidad; se toma el paquete de 500 g como una unidad."
+    },
+    {
+      "productId": "sal",
+      "store": "D1",
+      "storeProduct": "Sal Refisal 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 2900,
+      "pricePerUnit": 29,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/sal-refisal-1000g-12002874/p",
+      "note": "La app cuenta la sal por porciones; se toma una porcion de 10 g ($29)."
+    },
+    {
+      "productId": "huevos",
+      "store": "D1",
+      "storeProduct": "Huevo AA x 30 libres de jaula",
+      "packSize": "30 u",
+      "packPrice": 19990,
+      "pricePerUnit": 666.33,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/huevo-aa-x-30-libres-de-jaula-sol-naciente-12008604/p"
+    },
+    {
+      "productId": "pollo",
+      "store": "D1",
+      "storeProduct": "Pechugas de pollo Brasset 1100 g",
+      "packSize": "1100 g",
+      "packPrice": 15950,
+      "pricePerUnit": 14.5,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/pechugas-pollo-brasset-1100g-12001287/p"
+    },
+    {
+      "productId": "atun",
+      "store": "D1",
+      "storeProduct": "Atun en agua Carlo Forte 170 g",
+      "packSize": "1 u",
+      "packPrice": 4450,
+      "pricePerUnit": 4450,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/atun-en-agua-carlo-forte-170g-12004370/p"
+    },
+    {
+      "productId": "queso",
+      "store": "D1",
+      "storeProduct": "Queso campesino en bloque Latti 350 g",
+      "packSize": "350 g",
+      "packPrice": 9490,
+      "pricePerUnit": 27.11,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/queso-campesino-bloque-latti-x350g-12006219/p"
+    },
+    {
+      "productId": "leche",
+      "store": "D1",
+      "storeProduct": "Leche entera UHT Latti 900 ml",
+      "packSize": "900 ml",
+      "packPrice": 3546,
+      "pricePerUnit": 3.94,
+      "unit": "ml",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/leche-entera-tetrapak-uht-latti-900ml-12000543/p"
+    },
+    {
+      "productId": "pan",
+      "store": "D1",
+      "storeProduct": "Pan tajado blanco Horneaditos 450 g",
+      "packSize": "1 u",
+      "packPrice": 2988,
+      "pricePerUnit": 2988,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.d1.com.co/pan-tajado-blanco-horneaditos-450g-12000050/p",
+      "note": "La app cuenta el pan por unidad; se toma el paquete de 450 g como una unidad."
+    },
+    {
+      "productId": "arroz",
+      "store": "Exito",
+      "storeProduct": "Arroz Diana blanco vitamor 1000 g",
+      "packSize": "1000 g",
+      "packPrice": 6120,
+      "pricePerUnit": 6.12,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/arroz-diana-1000-gr-624332/p"
+    },
+    {
+      "productId": "lentejas",
+      "store": "Exito",
+      "storeProduct": "Lenteja (500 g)",
+      "packSize": "500 g",
+      "packPrice": 1590,
+      "pricePerUnit": 3.18,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/lenteja-837337/p"
+    },
+    {
+      "productId": "sal",
+      "store": "Exito",
+      "storeProduct": "Sal marina Refisal 800 g",
+      "packSize": "800 g",
+      "packPrice": 4790,
+      "pricePerUnit": 5.99,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/sal-marin-refisal-800-gramo-439009/p"
+    },
+    {
+      "productId": "pollo",
+      "store": "Exito",
+      "storeProduct": "Pechuga de pollo Campesina",
+      "packSize": "1000 g",
+      "packPrice": 15120,
+      "pricePerUnit": 15.12,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/pechuga-pollo-campesina-836282/p"
+    },
+    {
+      "productId": "queso",
+      "store": "Exito",
+      "storeProduct": "Queso campesino empacado al vacio",
+      "packSize": "240 g",
+      "packPrice": 9630,
+      "pricePerUnit": 40.13,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/qso-campesino-emp-al-vaci-589373/p"
+    },
+    {
+      "productId": "leche",
+      "store": "Exito",
+      "storeProduct": "Leche entera en bolsa 1100 ml",
+      "packSize": "1100 ml",
+      "packPrice": 8070,
+      "pricePerUnit": 7.34,
+      "unit": "ml",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/leche-entera-en-bolsa-x-1100-ml-211916/p"
+    },
+    {
+      "productId": "pan",
+      "store": "Exito",
+      "storeProduct": "Pan tajado integral 650 g",
+      "packSize": "650 g",
+      "packPrice": 9900,
+      "pricePerUnit": 15.23,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/pan-tajado-integral-x650-gramos-917968/p"
+    },
+    {
+      "productId": "panela",
+      "store": "Exito",
+      "storeProduct": "Panela pulverizada natural 500 g",
+      "packSize": "500 g",
+      "packPrice": 10850,
+      "pricePerUnit": 21.7,
+      "unit": "g",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/panela-pulverizada-natural-autor-500-gr-3061680/p"
+    },
+    {
+      "productId": "atun",
+      "store": "Exito",
+      "storeProduct": "Lomitos de atun en agua La Soberana 140 g",
+      "packSize": "1 u",
+      "packPrice": 7520,
+      "pricePerUnit": 7520,
+      "unit": "u",
+      "date": "2026-12-09",
+      "url": "https://www.exito.com/lomitos-de-atun-en-agua-la-soberana-140-gr-754708/p"
+    }
+  ],
+  "noPrice": {
+    "platano": "Platano maduro: D1 solo publica platano harton por kilo ($3.650/kg), que es otro producto, y Ara y Jumbo no entregan precio en linea. Se deja el valor anterior marcado como estimacion."
+  }
+}

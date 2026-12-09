@@ -1,6 +1,6 @@
 import { PRODUCTS_BY_ID, RECIPES, RECIPES_BY_SLUG } from './catalog';
 import { MEAL_TYPES } from './types';
-import type { DayPlan, MealType, MenuStyle, PricedDay, PricedWeek, Recipe, WeekPlan } from './types';
+import type { DayPlan, MealType, MenuStyle, PricedDay, PricedWeek, Product, Recipe, WeekPlan } from './types';
 
 /** Costo de una receta: suma de sus líneas, redondeada al peso. */
 export function recipeCost(recipe: Recipe, products = PRODUCTS_BY_ID): number {
@@ -12,10 +12,14 @@ export function recipeCost(recipe: Recipe, products = PRODUCTS_BY_ID): number {
 }
 
 /** Costo de un plato por su slug. */
-export function mealCost(slug: string, recipes = RECIPES_BY_SLUG): number {
+export function mealCost(
+  slug: string,
+  recipes = RECIPES_BY_SLUG,
+  products = PRODUCTS_BY_ID,
+): number {
   const recipe = recipes.get(slug);
   if (!recipe) throw new Error(`Receta desconocida: ${slug}`);
-  return recipeCost(recipe);
+  return recipeCost(recipe, products);
 }
 
 /** Lunes de la semana de una fecha, en formato YYYY-MM-DD. */
@@ -38,14 +42,18 @@ export function weekDates(weekStart: string): string[] {
 }
 
 /** Precios de la semana: lo que ve la persona en pantalla. */
-export function priceWeek(plan: WeekPlan, recipes = RECIPES_BY_SLUG): PricedWeek {
+export function priceWeek(
+  plan: WeekPlan,
+  recipes = RECIPES_BY_SLUG,
+  products = PRODUCTS_BY_ID,
+): PricedWeek {
   const days: PricedDay[] = plan.days.map((day) => {
     const meals = day.meals.map((meal) => {
       const recipe = recipes.get(meal.slug);
       return {
         ...meal,
         name: recipe?.name ?? meal.slug,
-        cost: recipe ? recipeCost(recipe) : 0,
+        cost: recipe ? recipeCost(recipe, products) : 0,
       };
     });
     return { date: day.date, meals, total: meals.reduce((sum, m) => sum + m.cost, 0) };
@@ -115,6 +123,7 @@ export interface GenerateOptions {
   fridge?: string[];
   style?: MenuStyle;
   recipes?: Recipe[];
+  products?: Map<string, Product>;
 }
 
 /** Ingrediente principal de una receta, para no repetirlo en el mismo día. */
@@ -162,9 +171,10 @@ function orderByStyle(
 export function generateWeek(options: GenerateOptions): WeekPlan {
   const { weekStart, budget, seed = 1, fridge = [], style = 'variado' } = options;
   const recipes = options.recipes ?? RECIPES;
+  const products = options.products ?? PRODUCTS_BY_ID;
   const random = rng(seed);
   const dates = weekDates(weekStart);
-  const costOf = new Map(recipes.map((r) => [r.slug, recipeCost(r)]));
+  const costOf = new Map(recipes.map((r) => [r.slug, recipeCost(r, products)]));
   const recipeMap = new Map(recipes.map((r) => [r.slug, r]));
 
   const days: DayPlan[] = dates.map((date) => ({ date, meals: [] }));
@@ -198,9 +208,9 @@ export function generateWeek(options: GenerateOptions): WeekPlan {
 
   // Ajuste al presupuesto: cambia los platos más caros por los más baratos disponibles.
   let guard = 0;
-  while (priceWeek(plan, recipeMap).total > budget && guard < 200) {
+  while (priceWeek(plan, recipeMap, products).total > budget && guard < 200) {
     guard++;
-    const priced = priceWeek(plan, recipeMap);
+    const priced = priceWeek(plan, recipeMap, products);
     const slots = priced.days.flatMap((day, dayIndex) =>
       day.meals.map((meal) => ({ dayIndex, mealType: meal.mealType, slug: meal.slug, cost: meal.cost })),
     );

@@ -7,7 +7,11 @@ import type { MarketItem, MarketList, Recipe, WeekPlan } from './types';
  * El total de la lista siempre suma exactamente lo mismo que el menú, porque
  * cada línea se calcula con el mismo precio y la misma cantidad.
  */
-export function buildMarketList(plan: WeekPlan, recipes = RECIPES_BY_SLUG): MarketList {
+export function buildMarketList(
+  plan: WeekPlan,
+  recipes = RECIPES_BY_SLUG,
+  products = PRODUCTS_BY_ID,
+): MarketList {
   const totals = new Map<string, { quantity: number; cost: number }>();
 
   for (const day of plan.days) {
@@ -15,7 +19,7 @@ export function buildMarketList(plan: WeekPlan, recipes = RECIPES_BY_SLUG): Mark
       const recipe: Recipe | undefined = recipes.get(meal.slug);
       if (!recipe) continue;
       for (const line of recipe.lines) {
-        const product = PRODUCTS_BY_ID.get(line.productId);
+        const product = products.get(line.productId);
         if (!product) continue;
         const current = totals.get(line.productId) ?? { quantity: 0, cost: 0 };
         current.quantity += line.quantity;
@@ -27,7 +31,7 @@ export function buildMarketList(plan: WeekPlan, recipes = RECIPES_BY_SLUG): Mark
 
   const items: MarketItem[] = [...totals.entries()]
     .map(([productId, value]) => {
-      const product = PRODUCTS_BY_ID.get(productId)!;
+      const product = products.get(productId)!;
       return {
         productId,
         name: product.name,
