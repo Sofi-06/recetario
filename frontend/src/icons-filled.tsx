@@ -49,8 +49,9 @@ const PATHS: Record<FilledName, React.ReactNode> = {
   ),
   cubiertos: (
     <>
-      <path d="M6.1 2.4h1.9v6.2a2.7 2.7 0 0 1-2.7 2.7h-.3V4.6a2.2 2.2 0 0 1 1.1-2.2Zm3.5 0h1.9a2.2 2.2 0 0 1 1.1 2.2v6.7h-.3a2.7 2.7 0 0 1-2.7-2.7Zm1.1 11.2h.8V21.6h-2V13.6Z" />
-      <path d="M15.4 2.4c2.4 1.6 3.6 3.9 3.6 6.7 0 1.8-.9 3-2.6 3.6V21.6h-2V2.4Z" />
+      <path d="M3 2h1.8v5H6V2h1.8v5H9V2h1.8v6.2a3.9 3.9 0 0 1-2.9 3.7V22H5.8V11.9A3.9 3.9 0 0 1 3 8.2V2Z" />
+      <ellipse cx="18" cy="7" rx="3.4" ry="5" />
+      <rect x="17" y="10" width="2" height="12" rx="1" />
     </>
   ),
   campana: (

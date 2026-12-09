@@ -19,7 +19,7 @@ export function shareText(plan: WeekPlan): string {
     ];
   });
   return [
-    'Lista del mercado · Recetario',
+    'Lista del mercado · MenU',
     `Semana del ${shortDate(plan.weekStart)} · ${week.mealCount} comidas`,
     '',
     ...lineas,

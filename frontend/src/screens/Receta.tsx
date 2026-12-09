@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import { MEAL_LABEL, PRODUCTS_BY_ID, formatCOP, formatQuantity, recipeCost } from '@recetario/domain';
+import { PRODUCTS_BY_ID, formatCOP, formatQuantity, recipeCost } from '@recetario/domain';
 import type { Recipe } from '@recetario/domain';
 
 import { Icon, Photo } from '../ui';
@@ -18,12 +18,14 @@ export function Receta({
   const cost = recipeCost(receta);
 
   const toggle = (productId: string) =>
-    setMarcados((prev) => (prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId]));
+    setMarcados((prev) =>
+      prev.includes(productId) ? prev.filter((id) => id !== productId) : [...prev, productId],
+    );
 
   return (
-    <div className="page">
+    <div className="page page-receta">
       <button className="back-link" onClick={onBack} type="button">
-        <Icon name="atras" size={15} />
+        <Icon name="atras" size={21} />
         Volver
       </button>
 
@@ -38,7 +40,8 @@ export function Receta({
               {receta.minutes} min
             </span>
             <span>
-              <Icon name="porciones" size={15} />{receta.porciones} porciones
+              <Icon name="porciones" size={15} />
+              {receta.porciones} porciones
             </span>
           </div>
           <p className="detail-desc">{receta.description}</p>
@@ -46,8 +49,8 @@ export function Receta({
       </div>
 
       <div className="detail-cards">
-        <section className="panel">
-          <h2>Ingredientes</h2>
+        <section className="panel recipe-ingredients" aria-labelledby="ingredients-title">
+          <h2 id="ingredients-title">Ingredientes</h2>
           <ul className="ingredients">
             {receta.lines.map((line) => {
               const producto = PRODUCTS_BY_ID.get(line.productId);
@@ -64,7 +67,10 @@ export function Receta({
                     {marcado && <Icon name="check" size={11} />}
                   </button>
                   <span>
-                    {producto?.name ?? line.productId} – {formatQuantity(line.quantity, producto?.unit ?? 'u')}
+                    {producto?.name ?? line.productId}{' '}
+                    {producto?.unit === 'porcion'
+                      ? 'al gusto'
+                      : `– ${formatQuantity(line.quantity, producto?.unit ?? 'u')}`}
                   </span>
                 </li>
               );
@@ -72,8 +78,8 @@ export function Receta({
           </ul>
         </section>
 
-        <section className="panel">
-          <h2>Preparación</h2>
+        <section className="panel recipe-preparation" aria-labelledby="preparation-title">
+          <h2 id="preparation-title">Preparación</h2>
           <ol className="steps">
             {receta.steps.map((paso, index) => (
               <li key={paso}>
@@ -84,16 +90,12 @@ export function Receta({
           </ol>
           <div className="detail-foot">
             <button className="button primary" onClick={onAddToMenu} type="button">
-              <Icon name="mas" size={15} />
+              <Icon name="mas" size={24} />
               Agregar al menú
             </button>
           </div>
         </section>
       </div>
-
-      <p className="page-sub" style={{ marginTop: 4 }}>
-        {receta.tags.join(' · ')} · {receta.mealTypes.map((tipo) => MEAL_LABEL[tipo]).join(', ')}
-      </p>
     </div>
   );
 }

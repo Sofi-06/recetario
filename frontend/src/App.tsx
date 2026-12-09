@@ -11,11 +11,11 @@ import {
 } from '@recetario/domain';
 import type { MealType } from '@recetario/domain';
 
-import { AuthProvider, initials, useAuth } from './auth/AuthContext';
+import { AuthProvider, useAuth } from './auth/AuthContext';
+import { AccountMenu } from './AccountMenu';
 import { shareText } from './components';
 import { WEEKDAYS, dayNumber, weekdayIndex } from './dates';
 import { Despensa } from './screens/Despensa';
-import { FilledIcon, type FilledName } from './icons-filled';
 import { Inicio } from './screens/Inicio';
 import { Lista } from './screens/Lista';
 import { Login } from './screens/Login';
@@ -67,10 +67,8 @@ function Gate() {
   if (!ready) {
     return (
       <div className="boot">
-        <span className="brand-mark">
-          <Icon name="hoja" size={18} />
-        </span>
-        Cargando tu recetario…
+        <img className="boot-brand-symbol" src="/brand/menu-symbol.png" alt="" width={48} height={48} />
+        Cargando MenU…
       </div>
     );
   }
@@ -132,25 +130,25 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
 
   return (
     <div className="frame">
-      <div className="app">
+      <div className={`app app-${tabActiva} app-route-${route.name}`}>
       <aside className="sidebar">
         <Brand small />
-        <nav className="nav">
+        <nav className="nav" aria-label="Navegación principal">
           {NAV.map((item) => (
             <button
               key={item.id}
               className={`nav-item${tabActiva === item.id ? ' on' : ''}`}
+              aria-current={tabActiva === item.id ? 'page' : undefined}
               onClick={() => go(item.id)}
               type="button"
             >
-              <FilledIcon name={item.icon as FilledName} size={19} />
-              {item.label}
+              <Icon name={item.icon} size={22} />
+              <span>{item.label}</span>
             </button>
           ))}
         </nav>
         <div className="sidebar-foot">
-          <img className="sidebar-rama" src="/arte/rama.png" alt="" />
-          <img className="sidebar-flor" src="/arte/flor.png" alt="" />
+          <img className="sidebar-flowers" src="/arte/sidebar-flowers.svg" alt="" />
           <span className="sidebar-place">
             <Icon name="ubicacion" size={11} />
             Tunja, Boyacá
@@ -159,14 +157,7 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
       </aside>
 
       <div className="main">
-        <div className="decor" aria-hidden="true">
-          {route.name === 'inicio' && <img className="decor-iglesia" src="/arte/iglesia.png" alt="" />}
-        </div>
         <header className="topbar">
-          <span className="lugar-pill">
-            <Icon name="ubicacion" size={13} />
-            Tunja, Boyacá
-          </span>
           <div className="topbar-actions">
             <button
               className="icon-button"
@@ -174,12 +165,9 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
               type="button"
               aria-label="Avisos"
             >
-              <FilledIcon name="campana" size={17} />
+              <Icon name="campana" size={21} />
             </button>
-            <button className="avatar" onClick={() => go('perfil')} type="button" aria-label="Tu cuenta">
-              {initials(nombre)}
-            </button>
-            <Icon name="abajo" size={13} />
+            <AccountMenu onOpenProfile={() => go('perfil')} />
           </div>
         </header>
 
@@ -187,13 +175,10 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
           <Inicio
             nombre={nombre}
             onGoMenu={() => go('menu')}
-            onGoLista={() => go('lista')}
-            onGoDespensa={() => go('despensa')}
-            onGoRecetas={() => go('recetas')}
           />
         )}
         {route.name === 'menu' && (
-          <MenuSemanal onOpenRecipe={abrirReceta} onEditDay={(dayIndex) => setEditarDia(dayIndex)} />
+          <MenuSemanal onBack={() => go('inicio')} onOpenRecipe={abrirReceta} onEditDay={(dayIndex) => setEditarDia(dayIndex)} />
         )}
         {route.name === 'recetas' && <Recetas onOpenRecipe={abrirReceta} />}
         {route.name === 'receta' && receta && (

@@ -36,8 +36,8 @@ export type IconName =
 const PATHS: Record<IconName, ReactNode> = {
   hoja: (
     <>
-      <path d="M12 20c0-5 3-9 8-9 0 5-3 9-8 9Z" />
-      <path d="M12 20c0-4-2.4-7-6.5-7.6C5.5 16 8 19.4 12 20Z" />
+      <path d="M10.5 22c0-7 4-13 10-19M10.5 19C9 14 6 11 3 9" />
+      <path d="M13 12C11 6 16 1.5 22 2c-.5 6-4 10-9 10ZM9 17C3.5 17 1 12.5 1.5 8c5 .5 8 4 7.5 9Z" fill="currentColor" stroke="none" />
     </>
   ),
   inicio: (
@@ -210,13 +210,15 @@ export function Icon({ name, size = 18, className }: { name: IconName; size?: nu
   );
 }
 
-export function Brand({ small = false }: { small?: boolean }) {
+export function Brand({ small = false, white = false }: { small?: boolean; white?: boolean }) {
   return (
-    <span className={`brand${small ? ' small' : ''}`}>
-      <span className="brand-mark">
-        <Icon name="hoja" size={small ? 16 : 22} />
-      </span>
-      <span className="brand-name">Recetario</span>
+    <span className={`brand${small ? ' small' : ''}${white ? ' brand-white' : ''}`}>
+      <img
+        className="brand-image"
+        src="/brand/menu-original.png"
+        alt={small ? 'MenU' : 'MenU. Planifica. Cocina. Disfruta.'}
+        fetchPriority="high"
+      />
     </span>
   );
 }
@@ -246,7 +248,7 @@ export function Ring({ percent, label, sub }: { percent: number; label: string; 
   const circumference = 2 * Math.PI * radius;
   const dash = (value / 100) * circumference;
   return (
-    <div className="ring">
+    <div className="ring" role="img" aria-label={`${percent}% ${label}`}>
       <svg viewBox="0 0 104 104" width="104" height="104" aria-hidden="true">
         <circle cx="52" cy="52" r={radius} fill="none" stroke="#e7e5d3" strokeWidth="9" />
         <circle

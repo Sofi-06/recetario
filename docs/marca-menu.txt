@@ -1,0 +1,67 @@
+Marca MenU
+===========
+
+Recursos finales
+- frontend/public/brand/menu-symbol.png: U con el gorrito, fondo transparente.
+- frontend/public/brand/menu-favicon.png: favicon con fondo crema opaco.
+- frontend/public/favicon-32.png: PNG de 32 x 32 px con fondo crema.
+- frontend/public/favicon.ico: tamaños 16, 32 y 48 px.
+- frontend/public/brand/menu-original.png: copia intacta del archivo recibido.
+
+Original
+C:\Users\User\Downloads\MenU_ Planifica, Cocina, Disfruta.png
+SHA256: 1cd8457e936bc7bf06738459e493606145f8ce028e4c40a8349b8effbeb8c385
+
+Producción
+Al comparar el archivo original sobre blanco y verde se comprobó que ya
+contenía transparencia limpia: el resplandor solo aparecía en la previsualización.
+Para conservar exactamente las letras, el gorrito, los colores y el lema, la
+interfaz usa menu-original.png con un encuadre CSS en Brand.css. El login usa
+un filtro blanco sobre ese mismo archivo; la barra lateral termina el encuadre
+antes del lema. No se cambian ni se vuelven a dibujar las letras del logo.
+
+Para aislar la U con el gorrito se utilizó image_gen integrado en modo edición
+con fondo transparente. Se seleccionó la tercera variante del símbolo, basada
+directamente en el original; las propuestas anteriores se descartaron.
+Pillow se utilizó para el encuadre cuadrado centrado, redimensionado LANCZOS y
+exportación PNG/ICO, conservando el alfa. El símbolo ocupa el 84% del alto del
+encuadre. El archivo menu-symbol.png se guarda a 256 px y el favicon PNG a 32 px.
+
+Verificación
+- Original y copia: SHA256 idéntico.
+- Login y barra lateral: revisión visual en escritorio y móvil.
+- Sin desbordamiento horizontal: 320, 390, 768, 1280 y 1440 px.
+- Título, descripción y lista compartida: MenU.
+- Sesión, cuentas y plan: mismas claves y valores después de recargar.
+- PNG32 e ICO 16/32/48: fondo crema opaco, símbolo centrado y sin recortes.
+- Compilación: npm run build.
+
+Fondo del favicon (actualización solicitada)
+Se añadió un fondo crema opaco mediante image_gen integrado, conservando
+la U y el gorrito. Se exportaron de nuevo el PNG32 y el ICO 16/32/48.
+Se descartó una primera prueba con esquinas transparentes porque tenía
+irregularidades en el alfa. La versión final usa fondo opaco uniforme.
+El símbolo transparente sigue disponible para la pantalla de carga.
+Los enlaces del favicon llevan ?v=2 para actualizar la caché del navegador.
+
+Prompt final del fondo opaco
+undefined
+
+Prompt de la prueba descartada del fondo
+Use case: precise-object-edit. Image 1 is the EDIT TARGET: existing MenU favicon symbol, an olive U with outlined chef hat on transparency. Add ONLY a solid warm cream (#F8F1E7) rounded-square background tile behind the existing symbol. Keep the exact existing U and chef-hat pixels, shape, stroke weight, proportions, color, position and scale unchanged. Do NOT redesign or redraw the icon. This is a simple background addition. Tile should nearly fill the square canvas, with corner radius 20% of side; only the outside corners are transparent. The inside of the outlined hat and the bowl of the U now show the cream tile behind them. No glow, no shadow, no gradients, no extra elements, no text. Preserve the icon centered with safe padding. Crisp flat favicon, dark olive symbol on light cream, easily readable in a dark browser tab.
+
+Prompt seleccionado del símbolo
+Use case: background-extraction. Image 1 is the edit target, a transparent MenU logo. Its transparency is already clean. Make only a faithful cutout of the final U plus its outlined chef hat, without redrawing or restyling anything. Preserve that original U's exact rounded proportions, width relative to the hat, curve, stroke weight, dark olive color and hat shape. The original hat's inside remains transparent. Erase every other element (M e n, leaves, tagline, underline and two orange accents). Center the exact U+hat cutout on a transparent square with 8% clear padding. Do not stretch the U taller. No new shapes, no font substitution, no glow or backdrop.
+
+Prompts completos (iniciales y corrección)
+{
+  "initial": {
+    "logo": "Use case: background-extraction. Image 1 is the EDIT TARGET: the user's existing MenU brand logo. This is faithful cleanup, NOT a redesign. Remove ONLY all blurry green/orange glow, haze, halos and excess empty margins. Preserve the exact original shape, rounded lettering, weight, spacing and relative placement of the word MenU (capital M, lowercase e, lowercase n, uppercase U), both leaves beside M, the chef hat above U, the two small peach accent strokes beside the hat, the tagline and the peach curved underline. Preserve the original flat colors: dark olive forest green lettering/hat/tagline, light sage leaves, warm peach accents/underline. Main letters, leaves and hat should be solid opaque flat fills with crisp antialiased edges, no semitransparent interior. Text must remain EXACTLY 'MenU' and 'Planifica. Cocina. Disfruta.' Do not replace or retype using a different font. No stylistic embellishment, shadows, bevels, glow, blur or extra outlines. The background must be GENUINELY TRANSPARENT alpha, not black or white, no checkerboard baked into the image. Frame the full logo tightly with a small uniform transparent safety margin, wide landscape approx 2.4:1 composition. Preserve every original shape and relative size; only remove haze and unused canvas. Produce a clean production brand PNG cutout.",
+    "icon": "Use case: precise-object-edit / background-extraction. Image 1 is the EDIT TARGET: the user's existing MenU brand logo. Extract ONLY the final uppercase U together with its chef hat, using the EXACT shapes in the original logo. Remove the M, e, n, the leaves, all tagline text, the curved underline, both peach accent strokes beside the hat, and absolutely ALL glow and haze. Keep only the original dark olive green U and its attached chef hat. Preserve U's original rounded stroke weight, proportions, smooth bowl and the original three-lobed chef-hat shape and brim; do not redesign, substitute a font, or add outlines. Use solid opaque dark olive green fills with crisp antialiased edges. Center the U+hat as a single symbol on a SQUARE genuinely transparent canvas, with approx 8 percent transparent safety margin around the symbol. No background color, no rounded tile, no border, no shadow, no glow, no orange accents. This is a faithful standalone brand favicon symbol, not a new logo design."
+  },
+  "refinements": {
+    "logo": "Use case: background-extraction. Image 1 is the EDIT TARGET (MenU logo cleanup). Remove the colored speckles, fuzzy edge pixels and halos around every shape ONLY. Preserve exact existing lettering, hat outline with TRANSPARENT hollow interior, leaves, orange strokes, tagline and underline without moving anything. Keep exact text 'MenU' and 'Planifica. Cocina. Disfruta.' Keep each existing shape crisp and solid in its original color. Output truly transparent PNG with zero haze or stray pixels. Do not redraw text, do not change geometry, do not fill the chef-hat's hollow inside. No noise, gradients, glow, shadow, background or texture. Tight landscape composition identical to target.",
+    "icon": "Use case: background-extraction. Image 1 is the EDIT TARGET: a clean MenU logo. Extract its final U and its OUTLINED chef hat as one centered square transparent icon. Keep the precise U and outlined hat shapes exactly as in this image. The hat has a broad dark olive green OUTLINE, a TRANSPARENT interior, three cloud-like lobes and a curved brim. Do not fill the inside of the hat! Remove everything else: Men letters, leaves, orange accents, tagline and underline. Clean all fuzzy speckles and halos. Only U + outlined hat, same original dark olive, opaque solid flat fill. Square canvas, 8% empty padding, centered both axes, no glow, no noise, no background. Preserve geometry of the target logo's last U and its hat."
+  }
+}
+

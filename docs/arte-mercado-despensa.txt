@@ -1,0 +1,15 @@
+Generated visual assets
+
+Tool: built-in image_gen. Sources were generated for this project from the user's UI references.
+Format: WebP (quality 88), preserving the complete generated images. Pantry tiles are selected in CSS; source photos are not cropped or altered.
+
+Assets:
+frontend/public/arte/market-bag.webp
+frontend/public/arte/pantry-ingredients.webp
+
+Final grocery bag prompt:
+Use case: photorealistic-natural. Asset type: full-height decorative photo for the right sidebar of a warm recipe and grocery-list app. Generate a portrait 3:5 image, 900x1500 composition. A beautiful unbranded kraft paper grocery bag, standing upright on a pale warm beige kitchen surface, open top overflowing with fresh bright red tomatoes, leafy lettuce, celery, parsley, carrots, a white onion and one long golden French baguette leaning to the right. The bag is centered, its base near 94% height, rim near 48% height, vegetables from 18%-55% height and baguette from 13%-50%. Warm soft daylight from the left, editorial food photography, authentic paper texture, muted sage green and ivory beige background with subtle warm peach gradient, no furniture. A small graceful olive branch with green leaves lies diagonally across the extreme bottom right foreground, partly cropped. Plenty of soft cream background around the upper ingredients. High realism, softly diffused shadows, elegant clean lifestyle product photography. Camera at counter level, slightly elevated. No text, no labels, no lettering, no logos, no watermark, no border, no UI.
+
+Final pantry sprite sheet prompt:
+Use case: photorealistic-natural. Asset type: exactly aligned ingredient photo sprite sheet for a recipe app, FOUR COLUMNS and TWO ROWS of equal SQUARE tiles, total canvas aspect 2:1 (1600x800). Seamless edge-to-edge contact sheet, each tile occupies exactly 25% of width and 50% of height. No gaps, gutters, separators, frames or text. Each tile is a separate editorial studio photo of a pantry ingredient, centered and filling about 80% of its square, same very light ivory warm beige matte background, same soft natural daylight and slight elevated three-quarter camera. Exact reading order top row left to right: 1) small shallow ceramic bowl filled with uncooked white rice, a green leaf at side; 2) five whole fresh brown chicken eggs in a small neutral ceramic bowl; 3) two golden yellow onions, one with upright green stems; 4) small shallow ceramic bowl full of dry brown lentils. Bottom row left to right: 5) one large round ripe red tomato with a green stem; 6) small plain clear glass bottle of golden cooking oil, no label; 7) small glass pitcher of white milk, no label; 8) a fresh block of white farmer cheese on a small neutral plate. Warm earthy elegant food photography matching a cream and olive green UI. These must be 8 independent precisely aligned square photos, NOT a single scene; each subject fully contained in its own tile, no crossing tile boundaries. No writing, letters, labels, people, watermark, decorative border or UI.
+
