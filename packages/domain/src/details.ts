@@ -198,3 +198,31 @@ export const DETAILS: Record<string, RecipeDetail> = {
     ],
   },
 };
+
+/** Descripcion y foto de cada plato, por slug. */
+export const MEDIA: Record<string, { description: string; photo: string }> = {
+  'huevos-pericos': { description: 'Huevos revueltos con tomate y cebolla, el desayuno de siempre.', photo: '/fotos/huevos-pericos.jpg' },
+  'arroz-con-pollo': { description: 'El clasico de los domingos, en version de una sola olla.', photo: '/fotos/arroz-con-pollo.jpg' },
+  'tostadas-con-queso': { description: 'Pan tostado con queso derretido, listo en minutos.', photo: '/fotos/tostadas-con-queso.jpg' },
+  'arepa-con-queso': { description: 'Arepa caliente con queso campesino.', photo: '/fotos/arepa-con-queso.jpg' },
+  'lentejas-con-arroz': { description: 'Lentejas guisadas con papa y zanahoria, con arroz al lado.', photo: '/fotos/lentejas-con-arroz.jpg' },
+  'tortilla-de-papa': { description: 'Tortilla de papa y huevo, jugosa por dentro.', photo: '/fotos/tortilla-de-papa.jpg' },
+  'avena-con-banano': { description: 'Avena cremosa con banano y panela.', photo: '/fotos/avena-con-banano.jpg' },
+  'pollo-guisado': { description: 'Pollo guisado con tomate, cebolla y zanahoria.', photo: '/fotos/pollo-guisado.jpg' },
+  'ensalada-de-atun': { description: 'Atun con verduras frescas, sin prender el fogon.', photo: '/fotos/ensalada-de-atun.jpg' },
+  'sopa-de-verduras': { description: 'Sopa de verduras para un dia frio en Tunja.', photo: '/fotos/sopa-de-verduras.jpg' },
+  'platano-con-queso': { description: 'Platano maduro con queso, dulce y salado.', photo: '/fotos/platano-con-queso.jpg' },
+  'huevo-revuelto-con-arepa': { description: 'Huevos revueltos con arepa recien hecha.', photo: '/fotos/huevo-revuelto-con-arepa.jpg' },
+  'pasta-con-tomate': { description: 'Pasta con salsa de tomate, rapida y barata.', photo: '/fotos/pasta-con-tomate.jpg' },
+  'sandwich-de-pollo': { description: 'Sandwich de pollo con lechuga y tomate.', photo: '/fotos/sandwich-de-pollo.jpg' },
+  'arepa-con-huevo': { description: 'Arepa de huevo, crocante por fuera.', photo: '/fotos/arepa-con-huevo.jpg' },
+  'arroz-con-huevo': { description: 'Arroz blanco con huevo frito, el salvavidas.', photo: '/fotos/arroz-con-huevo.jpg' },
+  'mazorca-con-queso': { description: 'Mazorca cocida con queso y mantequilla.', photo: '/fotos/mazorca-con-queso.jpg' },
+  'frijoles-con-arroz': { description: 'Frijoles cargamanto con arroz y platano.', photo: '/fotos/frijoles-con-arroz.jpg' },
+  'sopa-de-pasta': { description: 'Sopa de pasta con verduras, para llenar.', photo: '/fotos/sopa-de-pasta.jpg' },
+  'tortilla-de-verduras': { description: 'Tortilla con las verduras que haya en la nevera.', photo: '/fotos/tortilla-de-verduras.jpg' },
+  'sopa-de-lentejas': { description: 'Sopa de lentejas espesa, con papa y zanahoria.', photo: '/fotos/sopa-de-lentejas.jpg' },
+  'pan-con-huevo': { description: 'Pan con huevo frito, desayuno de cinco minutos.', photo: '/fotos/pan-con-huevo.jpg' },
+  'aguapanela-con-queso': { description: 'Aguapanela caliente con queso, como en la casa.', photo: '/fotos/aguapanela-con-queso.jpg' },
+  'arroz-con-atun': { description: 'Arroz con atun y tomate, listo en veinte minutos.', photo: '/fotos/arroz-con-atun.jpg' },
+};

@@ -59,6 +59,10 @@ export interface Recipe {
   minutes: number;
   /** Pasos cortos para cocinarlo. */
   steps: string[];
+  /** Una linea para la ficha de la receta. */
+  description: string;
+  /** Foto del plato, relativa a la raiz del front. */
+  photo: string;
   lines: RecipeLine[];
 }
 

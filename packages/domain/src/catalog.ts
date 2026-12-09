@@ -1,4 +1,4 @@
-import { DETAILS } from './details';
+import { DETAILS, MEDIA } from './details';
 import type { Product, Recipe } from './types';
 
 /**
@@ -35,7 +35,7 @@ export const PRODUCTS: Product[] = [
  * Recetario base: 24 recetas de una persona, con mercado de plaza.
  * Cada línea es la cantidad que consume esa receta de un producto del mercado.
  */
-const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps'>> = [
+const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'photo'>> = [
   {
     slug: 'huevos-pericos',
     name: 'Huevos pericos con arepa',
@@ -396,6 +396,8 @@ export const RECIPES: Recipe[] = BASE_RECIPES.map((recipe) => ({
   ...recipe,
   minutes: DETAILS[recipe.slug]?.minutes ?? 25,
   steps: DETAILS[recipe.slug]?.steps ?? [],
+  description: MEDIA[recipe.slug]?.description ?? '',
+  photo: MEDIA[recipe.slug]?.photo ?? '',
 }));
 
 export const PRODUCTS_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));

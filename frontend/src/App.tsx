@@ -1,48 +1,47 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
-import { formatCOP, priceWeek } from '@recetario/domain';
+import {
+  MEAL_LABEL,
+  RECIPES,
+  RECIPES_BY_SLUG,
+  candidatesFor,
+  formatCOP,
+  recipeCost,
+  priceWeek,
+} from '@recetario/domain';
 import type { MealType } from '@recetario/domain';
 
 import { AuthProvider, initials, useAuth } from './auth/AuthContext';
-import {
-  FridgeDrawer,
-  RecipeModal,
-  ShoppingMode,
-  SwapDialog,
-  shareText,
-} from './components';
-import { longDate, shortDate } from './dates';
-import { LoginPage } from './LoginPage';
-import { ListaPage, MenuPage, PresupuestoPage, RecetasPage, TodayView } from './pages';
+import { shareText } from './components';
+import { WEEKDAYS, dayNumber, weekdayIndex } from './dates';
+import { Despensa } from './screens/Despensa';
+import { Inicio } from './screens/Inicio';
+import { Lista } from './screens/Lista';
+import { Login } from './screens/Login';
+import { MenuSemanal } from './screens/MenuSemanal';
+import { Perfil } from './screens/Perfil';
+import { Receta } from './screens/Receta';
+import { Recetas } from './screens/Recetas';
 import { StoreProvider, useStore } from './store';
-import { Icon } from './ui';
+import { Brand, Icon, Modal } from './ui';
+import type { IconName } from './ui';
 
-type Tab = 'menu' | 'lista' | 'presupuesto' | 'recetas' | 'perfil';
+type Tab = 'inicio' | 'menu' | 'recetas' | 'lista' | 'despensa' | 'perfil';
+type Route = { name: Tab } | { name: 'receta'; slug: string };
 
-const NAV: Array<{ id: Tab; label: string; icon: 'calendario' | 'canasta' | 'billetera' | 'guardado' | 'perfil' }> = [
-  { id: 'menu', label: 'Menú de la semana', icon: 'calendario' },
-  { id: 'lista', label: 'Lista del mercado', icon: 'canasta' },
-  { id: 'presupuesto', label: 'Presupuesto', icon: 'billetera' },
-  { id: 'recetas', label: 'Recetas guardadas', icon: 'guardado' },
-  { id: 'perfil', label: 'Perfil', icon: 'perfil' },
+const NAV: Array<{ id: Tab; label: string; icon: IconName }> = [
+  { id: 'inicio', label: 'Inicio', icon: 'inicio' },
+  { id: 'menu', label: 'Mi menú', icon: 'calendario' },
+  { id: 'recetas', label: 'Recetas', icon: 'gorro' },
+  { id: 'lista', label: 'Lista del mercado', icon: 'carrito' },
+  { id: 'despensa', label: 'Mi despensa', icon: 'caja' },
 ];
 
-function panelParam(): string | null {
-  return new URLSearchParams(window.location.search).get('panel');
-}
-
-function useMediaQuery(query: string): boolean {
-  const [matches, setMatches] = useState(() =>
-    typeof window === 'undefined' ? false : window.matchMedia(query).matches,
-  );
-  useEffect(() => {
-    const mql = window.matchMedia(query);
-    const onChange = () => setMatches(mql.matches);
-    onChange();
-    mql.addEventListener('change', onChange);
-    return () => mql.removeEventListener('change', onChange);
-  }, [query]);
-  return matches;
+function parseHash(): Route {
+  const raw = window.location.hash.replace('#', '');
+  if (raw.startsWith('receta/')) return { name: 'receta', slug: raw.slice('receta/'.length) };
+  const tabs: Tab[] = ['inicio', 'menu', 'recetas', 'lista', 'despensa', 'perfil'];
+  return { name: tabs.includes(raw as Tab) ? (raw as Tab) : 'inicio' };
 }
 
 export default function App() {
@@ -55,170 +54,90 @@ export default function App() {
 
 function Gate() {
   const { user, ready } = useAuth();
+  const [aviso, setAviso] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!aviso) return;
+    const timer = setTimeout(() => setAviso(null), 3200);
+    return () => clearTimeout(timer);
+  }, [aviso]);
+
   if (!ready) {
     return (
       <div className="boot">
         <span className="brand-mark">
-          <Icon name="hoja" size={17} />
+          <Icon name="hoja" size={18} />
         </span>
-        <span>Cargando tu recetario…</span>
+        Cargando tu recetario…
       </div>
     );
   }
-  if (!user) return <LoginPage />;
+
+  if (!user) {
+    return (
+      <>
+        <Login onProviderNotice={setAviso} />
+        {aviso && <div className="toast">{aviso}</div>}
+      </>
+    );
+  }
+
   return (
     <StoreProvider key={user.id} userId={user.id}>
-      <Shell />
+      <Shell aviso={aviso} setAviso={setAviso} />
     </StoreProvider>
   );
 }
 
-function Shell() {
-  const { plan, swap, toggleChecked, toggleFridge } = useStore();
-  const { user, signOut } = useAuth();
-  const isMobile = useMediaQuery('(max-width: 900px)');
-  const [tab, setTab] = useState<Tab>(() => {
-    const fromHash = window.location.hash.replace('#', '');
-    return (['menu', 'lista', 'presupuesto', 'recetas', 'perfil'] as Tab[]).includes(fromHash as Tab)
-      ? (fromHash as Tab)
-      : 'menu';
-  });
-  const [target, setTarget] = useState<{ dayIndex: number; mealType: MealType } | null>(null);
-  const [recipe, setRecipe] = useState<string | null>(() => {
-    const match = window.location.hash.match(/^#receta\/([\w-]+)$/);
-    return match ? match[1] : null;
-  });
-  const [shopping, setShopping] = useState(() => panelParam() === 'mercado');
-  const [fridge, setFridge] = useState(() => panelParam() === 'nevera');
-  const [toast, setToast] = useState<string | null>(null);
-  const week = useMemo(() => priceWeek(plan), [plan]);
-
-  const share = useCallback(async () => {
-    const text = shareText(plan);
-    try {
-      await navigator.clipboard.writeText(text);
-      setToast('Lista copiada. Ya la puedes pegar en WhatsApp.');
-    } catch {
-      setToast('Este navegador no dejó copiar la lista.');
-    }
-  }, [plan]);
+function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: string | null) => void }) {
+  const { plan, swap, markAllBought } = useStore();
+  const { user } = useAuth();
+  const [route, setRoute] = useState<Route>(() => parseHash());
+  const [editarDia, setEditarDia] = useState<number | null>(null);
+  const [cambiar, setCambiar] = useState<{ dayIndex: number; mealType: MealType } | null>(null);
+  const [agregar, setAgregar] = useState<string | null>(null);
 
   useEffect(() => {
-    if (recipe) return;
-    if (window.location.hash !== `#${tab}`) window.location.hash = tab;
-  }, [tab, recipe]);
+    const onHash = () => setRoute(parseHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
 
-  useEffect(() => {
-    if (!toast) return;
-    const timer = setTimeout(() => setToast(null), 2600);
-    return () => clearTimeout(timer);
-  }, [toast]);
+  const go = useCallback((name: Tab) => {
+    window.location.hash = name;
+    setRoute({ name });
+    window.scrollTo({ top: 0 });
+  }, []);
 
-  const openSwap = (dayIndex: number, mealType: MealType) => setTarget({ dayIndex, mealType });
-  const openRecipe = (slug: string) => {
-    setRecipe(slug);
+  const abrirReceta = useCallback((slug: string) => {
     window.location.hash = `receta/${slug}`;
-  };
-  const closeRecipe = () => {
-    setRecipe(null);
-    window.location.hash = tab;
-  };
+    setRoute({ name: 'receta', slug });
+    window.scrollTo({ top: 0 });
+  }, []);
 
-  const dialogs = (
-    <>
-      {target && (
-        <SwapDialog
-          plan={plan}
-          target={target}
-          onClose={() => setTarget(null)}
-          onPick={(slug) => {
-            swap(target.dayIndex, target.mealType, slug);
-            setTarget(null);
-            setToast('Plato cambiado. La lista se actualizó.');
-          }}
-        />
-      )}
-      {recipe && (
-        <RecipeModal
-          slug={recipe}
-          onClose={closeRecipe}
-          onChange={() => {
-            const dayIndex = plan.days.findIndex((day) => day.meals.some((meal) => meal.slug === recipe));
-            if (dayIndex >= 0) {
-              const mealType = plan.days[dayIndex].meals.find((meal) => meal.slug === recipe)?.mealType;
-              closeRecipe();
-              if (mealType) openSwap(dayIndex, mealType);
-            }
-          }}
-        />
-      )}
-      {shopping && (
-        <ShoppingMode plan={plan} onToggleChecked={toggleChecked} onClose={() => setShopping(false)} />
-      )}
-      {fridge && <FridgeDrawer plan={plan} onToggleFridge={toggleFridge} onClose={() => setFridge(false)} />}
-    </>
-  );
+  const compartir = useCallback(async () => {
+    try {
+      await navigator.clipboard.writeText(shareText(plan));
+      setAviso('Lista copiada. Ya la puedes pegar en WhatsApp.');
+    } catch {
+      setAviso('Este navegador no dejó copiar la lista.');
+    }
+  }, [plan, setAviso]);
 
-  if (isMobile) {
-    return (
-      <div className="mobile-shell">
-        {tab === 'menu' && (
-          <TodayView onShare={share} onGoToTab={(next) => setTab(next)} onOpenRecipe={openRecipe} />
-        )}
-        {tab === 'lista' && (
-          <div className="mobile-page">
-            <ListaPage onShare={share} onOpenShopping={() => setShopping(true)} onOpenFridge={() => setFridge(true)} />
-          </div>
-        )}
-        {tab === 'presupuesto' && (
-          <div className="mobile-page">
-            <PresupuestoPage />
-          </div>
-        )}
-        {tab === 'perfil' && (
-          <div className="mobile-page">
-            <PerfilPage week={week} />
-          </div>
-        )}
-        <nav className="tabbar">
-          {[
-            { id: 'menu' as Tab, label: 'Menú', icon: 'calendario' as const },
-            { id: 'lista' as Tab, label: 'Lista', icon: 'canasta' as const },
-            { id: 'presupuesto' as Tab, label: 'Presupuesto', icon: 'billetera' as const },
-            { id: 'perfil' as Tab, label: 'Perfil', icon: 'perfil' as const },
-          ].map((item) => (
-            <button
-              key={item.id}
-              className={`tab${tab === item.id ? ' on' : ''}`}
-              onClick={() => setTab(item.id)}
-              type="button"
-            >
-              <Icon name={item.icon} size={20} />
-              {item.label}
-            </button>
-          ))}
-        </nav>
-        {dialogs}
-        {toast && <div className="toast">{toast}</div>}
-      </div>
-    );
-  }
+  const receta = route.name === 'receta' ? RECIPES_BY_SLUG.get(route.slug) : undefined;
+  const tabActiva: Tab = route.name === 'receta' ? 'recetas' : route.name;
+  const nombre = user?.name ?? 'Sofi';
 
   return (
-    <div className="shell">
+    <div className="app">
       <aside className="sidebar">
-        <div className="brand">
-          <span className="brand-mark">
-            <Icon name="hoja" size={17} />
-          </span>
-          <span className="brand-name">Recetario</span>
-        </div>
+        <Brand small />
         <nav className="nav">
           {NAV.map((item) => (
             <button
               key={item.id}
-              className={`nav-item${tab === item.id ? ' on' : ''}`}
-              onClick={() => setTab(item.id)}
+              className={`nav-item${tabActiva === item.id ? ' on' : ''}`}
+              onClick={() => go(item.id)}
               type="button"
             >
               <Icon name={item.icon} size={17} />
@@ -226,121 +145,237 @@ function Shell() {
             </button>
           ))}
         </nav>
-        <button className="sidebar-foot" onClick={() => setTab('perfil')} type="button">
-          <span className="avatar">{initials(user?.name ?? 'Sofi')}</span>
-          <span className="who">
-            <strong>{user?.name ?? 'Sofi Torres'}</strong>
-            <span>{user?.email ?? 'plan gratis'}</span>
+        <div className="sidebar-foot">
+          <Botanica />
+          <span className="sidebar-place">
+            <Icon name="ubicacion" size={11} />
+            Tunja, Boyacá
           </span>
-        </button>
-        <button className="sidebar-out" onClick={signOut} type="button">
-          Cerrar sesión
-        </button>
+        </div>
       </aside>
 
-      <main>
-        {tab === 'menu' && (
-          <MenuPage
-            onSwap={openSwap}
-            onShare={share}
-            onOpenRecipe={openRecipe}
-            onOpenShopping={() => setShopping(true)}
-            onOpenFridge={() => setFridge(true)}
-          />
-        )}
-        {tab === 'lista' && (
-          <ListaPage onShare={share} onOpenShopping={() => setShopping(true)} onOpenFridge={() => setFridge(true)} />
-        )}
-        {tab === 'presupuesto' && <PresupuestoPage />}
-        {tab === 'recetas' && <RecetasPage onOpenRecipe={openRecipe} />}
-        {tab === 'perfil' && <PerfilPage week={week} />}
-      </main>
+      <div className="main">
+        <header className="topbar">
+          <div className="topbar-brand">
+            <span className="brand-mark">
+              <Icon name="hoja" size={18} />
+            </span>
+            Recetario
+          </div>
+          <span className="topbar-divider" />
+          <span className="topbar-tag">Planifica. Cocina. Disfruta.</span>
+          <div className="topbar-actions">
+            <button
+              className="icon-button"
+              onClick={() => setAviso('No tienes avisos nuevos.')}
+              type="button"
+              aria-label="Avisos"
+            >
+              <Icon name="campana" size={16} />
+            </button>
+            <button className="avatar" onClick={() => go('perfil')} type="button" aria-label="Tu cuenta">
+              {initials(nombre)}
+            </button>
+          </div>
+        </header>
 
-      {dialogs}
-      {toast && <div className="toast">{toast}</div>}
+        {route.name === 'inicio' && <Inicio nombre={nombre} onGoMenu={() => go('menu')} />}
+        {route.name === 'menu' && (
+          <MenuSemanal onOpenRecipe={abrirReceta} onEditDay={(dayIndex) => setEditarDia(dayIndex)} />
+        )}
+        {route.name === 'recetas' && <Recetas onOpenRecipe={abrirReceta} />}
+        {route.name === 'receta' && receta && (
+          <Receta receta={receta} onBack={() => go('menu')} onAddToMenu={() => setAgregar(receta.slug)} />
+        )}
+        {route.name === 'lista' && <Lista onShare={compartir} onMarkAll={markAllBought} />}
+        {route.name === 'despensa' && <Despensa />}
+        {route.name === 'perfil' && <Perfil />}
+      </div>
+
+      {editarDia !== null && (
+        <Modal title={`Editar ${WEEKDAYS[weekdayIndex(plan.days[editarDia].date)]}`} onClose={() => setEditarDia(null)}>
+          <div className="needs-list">
+            {(['desayuno', 'almuerzo', 'cena'] as MealType[]).map((mealType) => (
+              <button
+                key={mealType}
+                className="item-row"
+                type="button"
+                onClick={() => {
+                  setCambiar({ dayIndex: editarDia, mealType });
+                  setEditarDia(null);
+                }}
+              >
+                <Icon name="lapiz" size={14} />
+                <span className="item-name">Cambiar {MEAL_LABEL[mealType].toLowerCase()}</span>
+              </button>
+            ))}
+          </div>
+        </Modal>
+      )}
+
+      {cambiar && (
+        <SwapDialog
+          plan={plan}
+          target={cambiar}
+          onClose={() => setCambiar(null)}
+          onPick={(slug) => {
+            swap(cambiar.dayIndex, cambiar.mealType, slug);
+            setCambiar(null);
+            setAviso('Plato cambiado. La lista se actualizó.');
+          }}
+        />
+      )}
+
+      {agregar && (
+        <AddToMenuDialog
+          slug={agregar}
+          onClose={() => setAgregar(null)}
+          onPick={(dayIndex, mealType) => {
+            swap(dayIndex, mealType, agregar);
+            setAgregar(null);
+            setAviso('Plato agregado al menú de la semana.');
+          }}
+        />
+      )}
+
+      {aviso && <div className="toast">{aviso}</div>}
     </div>
   );
 }
 
-function PerfilPage({ week }: { week: ReturnType<typeof priceWeek> }) {
-  const { plan, reset } = useStore();
-  const { user, signOut } = useAuth();
-  const created = user?.createdAt ? new Date(user.createdAt) : null;
+function SwapDialog({
+  plan,
+  target,
+  onClose,
+  onPick,
+}: {
+  plan: ReturnType<typeof useStore>['plan'];
+  target: { dayIndex: number; mealType: MealType };
+  onClose: () => void;
+  onPick: (slug: string) => void;
+}) {
+  const dia = plan.days[target.dayIndex];
+  const actual = dia.meals.find((meal) => meal.mealType === target.mealType);
+  const recetaActual = actual ? RECIPES_BY_SLUG.get(actual.slug) : undefined;
+  const costoActual = recetaActual ? recipeCost(recetaActual) : 0;
+  const opciones = useMemo(
+    () => candidatesFor(target.mealType, dia).sort((a, b) => recipeCost(a) - recipeCost(b)),
+    [target.mealType, dia],
+  );
 
   return (
-    <div className="page">
-      <header className="page-head">
-        <div>
-          <span className="eyebrow">Perfil</span>
-          <h1 className="page-title">{user?.name ?? 'Sofi Torres'}</h1>
-          <p className="page-sub">{user?.email ?? 'plan gratis'} · 1 persona en la casa</p>
-        </div>
-      </header>
-      <div className="content-grid">
-        <div className="col-main">
-          <section className="card">
-            <div className="card-head">
-              <h2 className="card-title">Tu semana</h2>
-            </div>
-            <ul className="profile-list">
-              <li>
-                <span>Semana en curso</span>
-                <strong>
-                  {shortDate(plan.weekStart)} · {longDate(plan.weekStart)}
-                </strong>
-              </li>
-              <li>
-                <span>Presupuesto</span>
-                <strong>{formatCOP(week.budget)}</strong>
-              </li>
-              <li>
-                <span>Costo del menú</span>
-                <strong>{formatCOP(week.total)}</strong>
-              </li>
-              <li>
-                <span>Comidas planeadas</span>
-                <strong>{week.mealCount}</strong>
-              </li>
-            </ul>
-          </section>
-          <section className="card">
-            <div className="card-head">
-              <h2 className="card-title">Tu cuenta</h2>
-            </div>
-            <ul className="profile-list">
-              <li>
-                <span>Nombre</span>
-                <strong>{user?.name ?? '—'}</strong>
-              </li>
-              <li>
-                <span>Correo</span>
-                <strong>{user?.email ?? '—'}</strong>
-              </li>
-              <li>
-                <span>Cuenta creada</span>
-                <strong>{created ? shortDate(created.toISOString().slice(0, 10)) : '—'}</strong>
-              </li>
-            </ul>
-            <button className="button ghost block" onClick={signOut} type="button">
-              Cerrar sesión
+    <Modal title={`Cambiar ${MEAL_LABEL[target.mealType].toLowerCase()}`} onClose={onClose}>
+      <p className="page-sub" style={{ marginTop: 0, marginBottom: 10 }}>
+        Día {dayNumber(dia.date)} · ahora: {recetaActual?.name ?? '—'} ({formatCOP(costoActual)})
+      </p>
+      <div className="needs-list">
+        {opciones.map((recipe) => {
+          const costo = recipeCost(recipe);
+          const delta = costo - costoActual;
+          return (
+            <button key={recipe.slug} className="item-row" onClick={() => onPick(recipe.slug)} type="button">
+              <span className="item-name">{recipe.name}</span>
+              <span className="item-price">
+                {formatCOP(costo)}{' '}
+                <em style={{ fontStyle: 'normal', color: delta > 0 ? '#a0503a' : '#5f7a45', fontSize: 11 }}>
+                  {delta === 0 ? 'igual' : `${delta > 0 ? '+' : '−'}${formatCOP(Math.abs(delta))}`}
+                </em>
+              </span>
             </button>
-          </section>
-        </div>
-        <aside className="col-side">
-          <section className="card">
-            <div className="card-head">
-              <h2 className="card-title">Empezar de nuevo</h2>
-            </div>
-            <p className="muted-text">
-              Vuelve a la semana de ejemplo y al presupuesto de $140.000. Se borra lo que hayas cambiado en
-              esta semana; las demás semanas quedan guardadas.
-            </p>
-            <button className="button ghost block" onClick={reset} type="button">
-              Reiniciar semana
-            </button>
-          </section>
-        </aside>
+          );
+        })}
       </div>
-    </div>
+    </Modal>
+  );
+}
+
+function AddToMenuDialog({
+  slug,
+  onClose,
+  onPick,
+}: {
+  slug: string;
+  onClose: () => void;
+  onPick: (dayIndex: number, mealType: MealType) => void;
+}) {
+  const { plan } = useStore();
+  const receta = RECIPES_BY_SLUG.get(slug);
+  const tipos = (receta?.mealTypes ?? ['almuerzo']) as MealType[];
+
+  return (
+    <Modal title="Agregar al menú" onClose={onClose} wide>
+      <p className="page-sub" style={{ marginTop: 0, marginBottom: 12 }}>
+        Elige en qué día va {receta?.name ?? 'este plato'}. Reemplaza la comida que estaba en ese espacio.
+      </p>
+      <div className="slot-grid">
+        <span />
+        {(['desayuno', 'almuerzo', 'cena'] as MealType[]).map((mealType) => (
+          <span key={mealType} className="slot-day">
+            {MEAL_LABEL[mealType]}
+          </span>
+        ))}
+        {plan.days.map((day, dayIndex) => (
+          <FragmentRow
+            key={day.date}
+            label={`${WEEKDAYS[weekdayIndex(day.date)]} ${dayNumber(day.date)}`}
+            dayIndex={dayIndex}
+            day={day}
+            tipos={tipos}
+            onPick={onPick}
+          />
+        ))}
+      </div>
+    </Modal>
+  );
+}
+
+function FragmentRow({
+  label,
+  dayIndex,
+  day,
+  tipos,
+  onPick,
+}: {
+  label: string;
+  dayIndex: number;
+  day: { meals: Array<{ mealType: MealType; slug: string }> };
+  tipos: MealType[];
+  onPick: (dayIndex: number, mealType: MealType) => void;
+}) {
+  return (
+    <>
+      <span className="slot-day">{label}</span>
+      {(['desayuno', 'almuerzo', 'cena'] as MealType[]).map((mealType) => {
+        const actual = day.meals.find((meal) => meal.mealType === mealType);
+        const nombreActual = actual ? RECIPES_BY_SLUG.get(actual.slug)?.name : undefined;
+        const habilitado = tipos.includes(mealType);
+        return (
+          <button
+            key={mealType}
+            className="slot-button"
+            type="button"
+            disabled={!habilitado}
+            style={habilitado ? undefined : { opacity: 0.45, cursor: 'not-allowed' }}
+            onClick={() => habilitado && onPick(dayIndex, mealType)}
+          >
+            {nombreActual ?? '—'}
+          </button>
+        );
+      })}
+    </>
+  );
+}
+
+function Botanica() {
+  return (
+    <svg className="botanica" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M60 112V52" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M60 78c-10 0-16-5-17-14 9-1 17 4 17 14Z" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M60 92c10 0 16-5 17-14-9-1-17 4-17 14Z" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M60 64c-9-1-14-6-14-14 8 0 14 5 14 14Z" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="60" cy="34" r="10" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M60 24v-6M50 34h-6M70 34h6M60 44v6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M53 27c4 2 10 2 14 0" stroke="currentColor" strokeWidth="1.1" />
+    </svg>
   );
 }

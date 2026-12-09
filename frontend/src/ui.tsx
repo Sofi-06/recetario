@@ -1,83 +1,192 @@
 import { useEffect } from 'react';
-import type { CSSProperties, ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
-type IconName =
-  | 'calendario'
-  | 'canasta'
-  | 'billetera'
-  | 'guardado'
-  | 'perfil'
-  | 'cambiar'
-  | 'compartir'
-  | 'check'
-  | 'bombillo'
-  | 'atras'
-  | 'adelante'
+export type IconName =
   | 'hoja'
+  | 'inicio'
+  | 'calendario'
+  | 'gorro'
+  | 'carrito'
+  | 'caja'
+  | 'campana'
+  | 'mas'
+  | 'check'
+  | 'reloj'
+  | 'porciones'
+  | 'atras'
+  | 'lapiz'
   | 'cerrar'
-  | 'nevera';
+  | 'google'
+  | 'aws'
+  | 'correo'
+  | 'candado'
+  | 'ubicacion'
+  | 'adelante'
+  | 'fuego'
+  | 'salir'
+  | 'ajustes'
+  | 'basura'
+  | 'compartir'
+  | 'billetera'
+  | 'cubiertos'
+  | 'abajo'
+  | 'proteina'
+  | 'lacteo';
 
 const PATHS: Record<IconName, ReactNode> = {
+  hoja: (
+    <>
+      <path d="M12 20c0-5 3-9 8-9 0 5-3 9-8 9Z" />
+      <path d="M12 20c0-4-2.4-7-6.5-7.6C5.5 16 8 19.4 12 20Z" />
+    </>
+  ),
+  inicio: (
+    <>
+      <path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19v-8.5Z" />
+      <path d="M9.5 20.5v-6h5v6" />
+    </>
+  ),
   calendario: (
     <>
       <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
       <path d="M8 3v4M16 3v4M3.5 10h17" />
     </>
   ),
-  canasta: (
+  gorro: (
     <>
-      <path d="M4 9h16l-1.6 10.2a2 2 0 0 1-2 1.8H7.6a2 2 0 0 1-2-1.8L4 9Z" />
-      <path d="M9 9V6.5a3 3 0 0 1 6 0V9" />
+      <path d="M6 13.5A5.5 5.5 0 0 1 8 3.6a5 5 0 0 1 8 0 5.5 5.5 0 0 1 2 9.9V19H6v-5.5Z" />
+      <path d="M6 16h12" />
+    </>
+  ),
+  carrito: (
+    <>
+      <path d="M3 4h2.2l2.3 10.5h9.8L19 7H6" />
+      <circle cx="9" cy="19" r="1.4" />
+      <circle cx="17" cy="19" r="1.4" />
+    </>
+  ),
+  caja: (
+    <>
+      <path d="M12 3.5 20 8v8l-8 4.5L4 16V8l8-4.5Z" />
+      <path d="M4 8l8 4.5L20 8M12 12.5V20.5" />
+    </>
+  ),
+  campana: (
+    <>
+      <path d="M6.5 10a5.5 5.5 0 0 1 11 0c0 4 1.5 5.5 1.5 5.5H5s1.5-1.5 1.5-5.5Z" />
+      <path d="M10 19a2 2 0 0 0 4 0" />
+    </>
+  ),
+  mas: <path d="M12 5v14M5 12h14" />,
+  check: <path d="M5 12.5 10 17.5 19 7" />,
+  reloj: (
+    <>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
+  porciones: (
+    <>
+      <circle cx="9" cy="8.5" r="3.2" />
+      <path d="M3.5 19.5c0-3 2.4-5.2 5.5-5.2s5.5 2.2 5.5 5.2" />
+      <circle cx="17" cy="9.5" r="2.4" />
+      <path d="M15 14.6c3 0 5.5 1.9 5.5 4.9" />
+    </>
+  ),
+  atras: <path d="M14.5 5.5 8 12l6.5 6.5" />,
+  adelante: <path d="M9.5 5.5 16 12l-6.5 6.5" />,
+  lapiz: (
+    <>
+      <path d="M4.5 19.5h4L20 8a2.1 2.1 0 0 0-3-3L5.5 16.5v3Z" />
+      <path d="M14.5 6.5 17.5 9.5" />
+    </>
+  ),
+  cerrar: <path d="M6.5 6.5l11 11M17.5 6.5l-11 11" />,
+  google: (
+    <>
+      <circle cx="12" cy="12" r="8.2" />
+      <path d="M15.6 9.2A4.2 4.2 0 1 0 16.2 12h-4.4" />
+    </>
+  ),
+  aws: (
+    <>
+      <path d="M4 15.5c3.6 2.4 12.4 2.4 16 0" />
+      <path d="M17.5 15.2l2.6.3-.9 2.4" />
+      <path d="M6.2 10.4 8 6l1.8 4.4M6.9 9.2h2.2" />
+      <path d="M11.4 6v4.4M13.6 6.6c.8 0 1.4.6 1.4 1.9s-.6 1.9-1.4 1.9c-.8 0-1.4-.6-1.4-1.9s.6-1.9 1.4-1.9Z" />
+    </>
+  ),
+  correo: (
+    <>
+      <rect x="3" y="5.5" width="18" height="13" rx="2.5" />
+      <path d="M3.8 7.5 12 13l8.2-5.5" />
+    </>
+  ),
+  candado: (
+    <>
+      <rect x="5" y="10.5" width="14" height="9.5" rx="2.5" />
+      <path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5" />
+    </>
+  ),
+  ubicacion: (
+    <>
+      <path d="M12 21s6.5-5.4 6.5-10a6.5 6.5 0 1 0-13 0C5.5 15.6 12 21 12 21Z" />
+      <circle cx="12" cy="10.5" r="2.3" />
+    </>
+  ),
+  fuego: (
+    <>
+      <path d="M12 3.5c3 3.5 5.5 5.6 5.5 9.2A5.5 5.5 0 0 1 12 18.2a5.5 5.5 0 0 1-5.5-5.5c0-2 1-3.6 2.4-5" />
+      <path d="M12 18.2c1.4 0 2.5-1 2.5-2.5S12 12.5 12 12.5s-2.5 1.7-2.5 3.2 1.1 2.5 2.5 2.5Z" />
+    </>
+  ),
+  salir: (
+    <>
+      <path d="M14 4.5H6.5A1.5 1.5 0 0 0 5 6v12a1.5 1.5 0 0 0 1.5 1.5H14" />
+      <path d="M17 8.5 20.5 12 17 15.5M10.5 12h10" />
+    </>
+  ),
+  ajustes: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M12 3.5v2M12 18.5v2M4.9 7.5l1.7 1M17.4 15.5l1.7 1M4.9 16.5l1.7-1M17.4 8.5l1.7-1" />
+    </>
+  ),
+  abajo: <path d="M6 9.5 12 15.5 18 9.5" />,
+  proteina: (
+    <>
+      <path d="M15.5 8.5c1.8 0 3.5 1.6 3.5 3.6 0 2.8-2.6 5.4-6 5.4-3.3 0-6-2-6-4.6 0-1.6.9-2.9 2.2-3.4" />
+      <path d="M9.2 9.5 6 5.5M9.2 9.5l1.6 3.2" />
+      <circle cx="6.2" cy="4.6" r="1.6" />
+    </>
+  ),
+  lacteo: (
+    <>
+      <path d="M9 3.5h6v3l1.8 2.6a3 3 0 0 1 .5 1.7v8.7a1 1 0 0 1-1 1H7.7a1 1 0 0 1-1-1v-8.7a3 3 0 0 1 .5-1.7L9 6.5v-3Z" />
+      <path d="M6.7 12.5h10.6" />
     </>
   ),
   billetera: (
     <>
-      <rect x="3.5" y="6" width="17" height="13" rx="3" />
-      <path d="M3.5 10h17M16 14.5h1.5" />
+      <rect x="3.5" y="6.5" width="17" height="12" rx="3" />
+      <path d="M3.5 10h17M15.5 14.5h2" />
     </>
   ),
-  guardado: (
+  cubiertos: (
     <>
-      <path d="M6.5 3.5h11v17l-5.5-4-5.5 4v-17Z" />
-    </>
-  ),
-  perfil: (
-    <>
-      <circle cx="12" cy="8.5" r="3.5" />
-      <path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6" />
-    </>
-  ),
-  cambiar: (
-    <>
-      <path d="M4 8h13l-3-3M20 16H7l3 3" />
+      <path d="M7 3.5v6.5a2 2 0 0 0 4 0V3.5M9 10v10.5" />
+      <path d="M16.5 3.5c1.6 0 2.5 1.4 2.5 3.4 0 1.7-.8 2.8-2 3.1v10.5" />
     </>
   ),
   compartir: (
     <>
-      <path d="M12 4v11M8.5 7.5 12 4l3.5 3.5" />
-      <path d="M5 14v4.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5V14" />
+      <path d="M12 4v10M8.5 7.5 12 4l3.5 3.5" />
+      <path d="M5 13.5v4.5a1.5 1.5 0 0 0 1.5 1.5h11a1.5 1.5 0 0 0 1.5-1.5v-4.5" />
     </>
   ),
-  check: <path d="M5 12.5 10 17.5 19 7" />,
-  bombillo: (
+  basura: (
     <>
-      <path d="M9 17h6M10 20h4" />
-      <path d="M12 3.5a5.5 5.5 0 0 0-3.2 9.9V17h6.4v-3.6A5.5 5.5 0 0 0 12 3.5Z" />
-    </>
-  ),
-  atras: <path d="M14.5 6 8.5 12l6 6" />,
-  adelante: <path d="M9.5 6l6 6-6 6" />,
-  hoja: (
-    <>
-      <path d="M12 4c4.5 0 8 3.5 8 8s-3.5 8-8 8-8-3.5-8-8 3.5-8 8-8Z" />
-      <path d="M12 8c2.2 0 4 1.8 4 4s-1.8 4-4 4-4-1.8-4-4 1.8-4 4-4Z" />
-    </>
-  ),
-  cerrar: <path d="M6 6l12 12M18 6 6 18" />,
-  nevera: (
-    <>
-      <rect x="6" y="3.5" width="12" height="17" rx="3" />
-      <path d="M6 10h12M9.5 6.5v2M9.5 12.5v2" />
+      <path d="M5.5 7.5h13M9.5 7.5V5.5h5v2M7 7.5l.8 12h8.4l.8-12" />
     </>
   ),
 };
@@ -101,80 +210,62 @@ export function Icon({ name, size = 18, className }: { name: IconName; size?: nu
   );
 }
 
-const ART: Record<string, { bg: string; fg: string; kind: 'egg' | 'bowl' | 'fish' | 'bread' | 'corn' | 'plate' }> = {
-  huevos: { bg: '#FAEACB', fg: '#D9961B', kind: 'egg' },
-  arroz: { bg: '#F3EACF', fg: '#B08A1E', kind: 'bowl' },
-  sopa: { bg: '#F6E1CC', fg: '#BC6A2C', kind: 'bowl' },
-  arepa: { bg: '#F8E9C8', fg: '#C68A22', kind: 'plate' },
-  pollo: { bg: '#F5DFD0', fg: '#A6543A', kind: 'plate' },
-  atun: { bg: '#DDEAEF', fg: '#4C7F94', kind: 'fish' },
-  pasta: { bg: '#FAEBC4', fg: '#C3961F', kind: 'bowl' },
-  pan: { bg: '#F4E3CD', fg: '#A5763F', kind: 'bread' },
-  avena: { bg: '#F1E8D3', fg: '#A88A4C', kind: 'bowl' },
-  frijoles: { bg: '#ECE0D4', fg: '#78462F', kind: 'bowl' },
-  mazorca: { bg: '#FAEEC1', fg: '#C4A11A', kind: 'corn' },
-  tortilla: { bg: '#F8E9C8', fg: '#C68A22', kind: 'plate' },
-  lentejas: { bg: '#EEE4D2', fg: '#8D6029', kind: 'bowl' },
-  platano: { bg: '#F9EDC8', fg: '#C2921F', kind: 'plate' },
-  verduras: { bg: '#EAF0E1', fg: '#6B8752', kind: 'leaf' as never },
-};
-
-/** Ficha del plato: ilustración cálida; reemplazable por foto real. */
-export function DishTile({ icon, size = 44 }: { icon: string; size?: number }) {
-  const art = ART[icon] ?? ART.arroz;
-  const style: CSSProperties = { width: size, height: size, background: art.bg, borderRadius: size * 0.26 };
+export function Brand({ small = false }: { small?: boolean }) {
   return (
-    <div className="dish-tile" style={style} aria-hidden="true">
-      <svg viewBox="0 0 32 32" width={size * 0.66} height={size * 0.66}>
-        {art.kind === 'egg' && (
-          <>
-            <ellipse cx="16" cy="17" rx="10" ry="8" fill="#FFFDF6" />
-            <circle cx="16" cy="16.5" r="4" fill={art.fg} />
-          </>
-        )}
-        {art.kind === 'bowl' && (
-          <>
-            <path d="M5 15h22c0 6-4.9 10-11 10S5 21 5 15Z" fill="#FFFDF6" />
-            <path d="M7.5 15c1.6-2.6 4.6-4 8.5-4s6.9 1.4 8.5 4H7.5Z" fill={art.fg} opacity="0.85" />
-            <circle cx="13" cy="13" r="1.1" fill="#FFFDF6" />
-            <circle cx="18" cy="12.5" r="1" fill="#FFFDF6" />
-          </>
-        )}
-        {art.kind === 'fish' && (
-          <>
-            <ellipse cx="16" cy="16" rx="9" ry="5.5" fill={art.fg} />
-            <path d="M25 16l4-4v8l-4-4Z" fill={art.fg} opacity="0.8" />
-            <circle cx="11" cy="15" r="1.2" fill="#FFFDF6" />
-          </>
-        )}
-        {art.kind === 'bread' && (
-          <>
-            <rect x="5" y="11" width="22" height="12" rx="5" fill={art.fg} />
-            <path d="M9 14v6M13.5 14v6M18 14v6M22.5 14v6" stroke="#FFFDF6" strokeWidth="1.2" opacity="0.7" />
-          </>
-        )}
-        {art.kind === 'corn' && (
-          <>
-            <ellipse cx="16" cy="16" rx="6" ry="9" fill={art.fg} />
-            <path d="M16 7c-4 2-6 5-6 9" stroke="#FFFDF6" strokeWidth="1.1" opacity="0.6" fill="none" />
-            <path d="M16 7c4 2 6 5 6 9" stroke="#FFFDF6" strokeWidth="1.1" opacity="0.6" fill="none" />
-            <path d="M11 12h10M10.5 16h11M11.5 20h9" stroke="#FFFDF6" strokeWidth="1.1" opacity="0.5" />
-          </>
-        )}
-        {art.kind === 'plate' && (
-          <>
-            <circle cx="16" cy="16" r="10" fill="#FFFDF6" stroke="#00000010" />
-            <circle cx="16" cy="16" r="6.4" fill={art.fg} opacity="0.85" />
-            <circle cx="14" cy="15" r="1.1" fill="#FFFDF6" opacity="0.8" />
-          </>
-        )}
-        {(art.kind as string) === 'leaf' && (
-          <>
-            <circle cx="16" cy="16" r="10" fill="#FFFDF6" />
-            <path d="M11 21c0-6 4-10 10-10 0 6-4 10-10 10Z" fill={art.fg} />
-          </>
-        )}
+    <span className={`brand${small ? ' small' : ''}`}>
+      <span className="brand-mark">
+        <Icon name="hoja" size={small ? 16 : 22} />
+      </span>
+      <span className="brand-name">Recetario</span>
+    </span>
+  );
+}
+
+/** Foto del plato con respaldo neutro si el archivo no carga. */
+export function Photo({
+  src,
+  alt,
+  className = '',
+  ratio,
+}: {
+  src?: string;
+  alt: string;
+  className?: string;
+  ratio?: string;
+}) {
+  return (
+    <span className={`photo ${className}`} style={ratio ? { aspectRatio: ratio } : undefined}>
+      {src ? <img src={src} alt={alt} loading="lazy" /> : <span className="photo-empty" aria-hidden="true" />}
+    </span>
+  );
+}
+
+export function Ring({ percent, label, sub }: { percent: number; label: string; sub?: string }) {
+  const value = Math.max(0, Math.min(100, percent));
+  const radius = 44;
+  const circumference = 2 * Math.PI * radius;
+  const dash = (value / 100) * circumference;
+  return (
+    <div className="ring">
+      <svg viewBox="0 0 104 104" width="104" height="104" aria-hidden="true">
+        <circle cx="52" cy="52" r={radius} fill="none" stroke="#e7e5d3" strokeWidth="9" />
+        <circle
+          cx="52"
+          cy="52"
+          r={radius}
+          fill="none"
+          stroke="#6f7f4c"
+          strokeWidth="9"
+          strokeLinecap="round"
+          strokeDasharray={`${dash} ${circumference}`}
+          transform="rotate(-90 52 52)"
+        />
       </svg>
+      <div className="ring-center">
+        <strong>{value}%</strong>
+        <span>{label}</span>
+        {sub && <em>{sub}</em>}
+      </div>
     </div>
   );
 }
@@ -192,10 +283,12 @@ export function Modal({
   title,
   onClose,
   children,
+  wide = false,
 }: {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  wide?: boolean;
 }) {
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -208,7 +301,7 @@ export function Modal({
   return (
     <div className="modal-backdrop" onClick={onClose} role="presentation">
       <div
-        className="modal"
+        className={`modal${wide ? ' wide' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -216,12 +309,44 @@ export function Modal({
       >
         <header className="modal-head">
           <h2>{title}</h2>
-          <button className="icon-button" onClick={onClose} aria-label="Cerrar">
-            <Icon name="cerrar" size={18} />
+          <button className="icon-button" onClick={onClose} aria-label="Cerrar" type="button">
+            <Icon name="cerrar" size={17} />
           </button>
         </header>
         {children}
       </div>
     </div>
+  );
+}
+
+/** Ramitas dibujadas a mano, como en la referencia. */
+export function Botanica({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`botanica ${className}`} viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M60 112V52" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M60 78c-10 0-16-5-17-14 9-1 17 4 17 14Z" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M60 92c10 0 16-5 17-14-9-1-17 4-17 14Z" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M60 64c-9-1-14-6-14-14 8 0 14 5 14 14Z" stroke="currentColor" strokeWidth="1.3" />
+      <circle cx="60" cy="34" r="10" stroke="currentColor" strokeWidth="1.3" />
+      <path d="M60 24v-6M50 34h-6M70 34h6M60 44v6" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+      <path d="M53 27c4 2 10 2 14 0" stroke="currentColor" strokeWidth="1.1" />
+    </svg>
+  );
+}
+
+/** Catedral de Tunja en linea, para la pantalla de ingreso. */
+export function Catedral({ className = '' }: { className?: string }) {
+  return (
+    <svg className={`catedral ${className}`} viewBox="0 0 320 120" fill="none" aria-hidden="true">
+      <path d="M10 112h300" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M40 112V70h34v42M40 70l17-16 17 16" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M96 112V54h44v58M96 54l22-14 22 14" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M140 112V40h40v72M140 40l20-16 20 16" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M160 24V12M152 18h16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+      <path d="M180 112V58h38v54M180 58l19-12 19 12" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M218 112V74h30v38M218 74l15-12 15 12" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M248 112V82h30v30M248 82l15-10 15 10" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
+      <path d="M112 76a6 6 0 0 1 12 0v10h-12zM154 64a6 6 0 0 1 12 0v10h-12zM194 80a5 5 0 0 1 10 0v8h-10z" stroke="currentColor" strokeWidth="1.2" />
+    </svg>
   );
 }
