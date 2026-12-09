@@ -38,7 +38,7 @@ export function Receta({
               {receta.minutes} min
             </span>
             <span>
-              <Icon name="porciones" size={15} />1 porción
+              <Icon name="porciones" size={15} />{receta.porciones} porciones
             </span>
           </div>
           <p className="detail-desc">{receta.description}</p>

@@ -63,6 +63,8 @@ export interface Recipe {
   description: string;
   /** Foto del plato, relativa a la raiz del front. */
   photo: string;
+  /** Porciones que rinde la receta. */
+  porciones: number;
   lines: RecipeLine[];
 }
 

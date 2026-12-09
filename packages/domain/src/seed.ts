@@ -7,27 +7,27 @@ const SEED_MEALS: Array<[MealType, string]> = [
   ['desayuno', 'huevos-pericos'],
   ['almuerzo', 'arroz-con-pollo'],
   ['cena', 'tostadas-con-queso'],
-  ['desayuno', 'arepa-con-queso'],
+  ['desayuno', 'avena-con-banano'],
   ['almuerzo', 'lentejas-con-arroz'],
   ['cena', 'tortilla-de-papa'],
-  ['desayuno', 'avena-con-banano'],
+  ['desayuno', 'calentado'],
   ['almuerzo', 'pollo-guisado'],
   ['cena', 'ensalada-de-atun'],
   ['desayuno', 'tostadas-con-queso'],
   ['almuerzo', 'sopa-de-verduras'],
   ['cena', 'platano-con-queso'],
-  ['desayuno', 'huevo-revuelto-con-arepa'],
+  ['desayuno', 'arepa-con-queso'],
   ['almuerzo', 'pasta-con-tomate'],
   ['cena', 'sandwich-de-pollo'],
-  ['desayuno', 'arepa-con-huevo'],
+  ['desayuno', 'huevo-revuelto-con-arepa'],
   ['almuerzo', 'arroz-con-huevo'],
   ['cena', 'mazorca-con-queso'],
-  ['desayuno', 'avena-con-banano'],
+  ['desayuno', 'arepa-con-huevo'],
   ['almuerzo', 'frijoles-con-arroz'],
   ['cena', 'sopa-de-pasta'],
 ];
 
-export const DEFAULT_BUDGET = 140000;
+export const DEFAULT_BUDGET = 125000;
 
 export const DEFAULT_FRIDGE = ['arroz', 'aceite', 'huevos', 'leche'];
 

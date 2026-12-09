@@ -37,6 +37,16 @@ const NAV: Array<{ id: Tab; label: string; icon: IconName }> = [
   { id: 'despensa', label: 'Mi despensa', icon: 'caja' },
 ];
 
+const TAB_LABEL: Record<Tab | 'receta', string> = {
+  inicio: 'Dashboard',
+  menu: 'Menú Semanal',
+  recetas: 'Recetas',
+  receta: 'Receta',
+  lista: 'Lista del Mercado',
+  despensa: 'Mi Despensa',
+  perfil: 'Mi cuenta',
+};
+
 function parseHash(): Route {
   const raw = window.location.hash.replace('#', '');
   if (raw.startsWith('receta/')) return { name: 'receta', slug: raw.slice('receta/'.length) };
@@ -128,8 +138,27 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
   const tabActiva: Tab = route.name === 'receta' ? 'recetas' : route.name;
   const nombre = user?.name ?? 'Sofi';
 
+  const etiqueta = TAB_LABEL[route.name === 'receta' ? 'receta' : route.name];
+
   return (
-    <div className="app">
+    <div className="frame">
+      <header className="banner">
+        <img className="banner-rama" src="/arte/rama.png" alt="" />
+        <div className="banner-brand">
+          <span className="banner-word">Recetario</span>
+          <span className="banner-rule" />
+          <span className="banner-tag">Planifica. Cocina. Disfruta.</span>
+        </div>
+        <div className="banner-hero">
+          <h2>Come rico, gasta mejor.</h2>
+          <p>Tu menú semanal, lista del mercado y recetas en un solo lugar.</p>
+        </div>
+        <img className="banner-iglesia" src="/arte/iglesia.png" alt="" />
+      </header>
+
+      <div className="app-card">
+        <span className="section-tab">{etiqueta}</span>
+      <div className="app">
       <aside className="sidebar">
         <Brand small />
         <nav className="nav">
@@ -146,24 +175,17 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
           ))}
         </nav>
         <div className="sidebar-foot">
-          <Botanica />
-          <span className="sidebar-place">
-            <Icon name="ubicacion" size={11} />
-            Tunja, Boyacá
-          </span>
+          <img className="sidebar-flor" src="/arte/flor.png" alt="" />
+          <span className="sidebar-place sidebar-lema">Planifica. Cocina. Disfruta.</span>
         </div>
       </aside>
 
       <div className="main">
         <header className="topbar">
-          <div className="topbar-brand">
-            <span className="brand-mark">
-              <Icon name="hoja" size={18} />
-            </span>
-            Recetario
-          </div>
-          <span className="topbar-divider" />
-          <span className="topbar-tag">Planifica. Cocina. Disfruta.</span>
+          <span className="lugar-pill">
+            <Icon name="ubicacion" size={13} />
+            Tunja, Boyacá
+          </span>
           <div className="topbar-actions">
             <button
               className="icon-button"
@@ -176,10 +198,13 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
             <button className="avatar" onClick={() => go('perfil')} type="button" aria-label="Tu cuenta">
               {initials(nombre)}
             </button>
+            <Icon name="abajo" size={13} />
           </div>
         </header>
 
-        {route.name === 'inicio' && <Inicio nombre={nombre} onGoMenu={() => go('menu')} />}
+        {route.name === 'inicio' && (
+          <Inicio nombre={nombre} onGoMenu={() => go('menu')} onGo={(tab) => go(tab)} />
+        )}
         {route.name === 'menu' && (
           <MenuSemanal onOpenRecipe={abrirReceta} onEditDay={(dayIndex) => setEditarDia(dayIndex)} />
         )}
@@ -239,6 +264,8 @@ function Shell({ aviso, setAviso }: { aviso: string | null; setAviso: (valor: st
       )}
 
       {aviso && <div className="toast">{aviso}</div>}
+      </div>
+      </div>
     </div>
   );
 }

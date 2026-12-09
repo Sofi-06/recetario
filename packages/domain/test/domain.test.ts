@@ -124,7 +124,7 @@ test('formatos en pesos colombianos', () => {
   assert.equal(formatQuantity(2000, 'g'), '2 kg');
   assert.equal(formatQuantity(500, 'g'), '500 g');
   assert.equal(formatQuantity(1, 'porcion'), '—');
-  assert.equal(RECIPES_BY_SLUG.get('avena-con-banano')?.name, 'Avena con banano');
+  assert.equal(RECIPES_BY_SLUG.get('avena-con-banano')?.name, 'Avena con fruta');
 });
 
 test('los tres estilos arman 21 comidas que caben en el presupuesto', () => {

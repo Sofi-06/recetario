@@ -21,6 +21,14 @@ export const DETAILS: Record<string, RecipeDetail> = {
       'Tapa y deja a fuego bajo 20 minutos, sin revolver.',
     ],
   },
+  calentado: {
+    minutes: 20,
+    steps: [
+      'Calienta el arroz y los fríjoles del día anterior en la misma sartén.',
+      'Haz un huevo frito aparte y ásale una tajada de plátano.',
+      'Sirve todo junto, con el huevo encima.',
+    ],
+  },
   'tostadas-con-queso': {
     minutes: 8,
     steps: [
@@ -201,6 +209,10 @@ export const DETAILS: Record<string, RecipeDetail> = {
 
 /** Descripcion y foto de cada plato, por slug. */
 export const MEDIA: Record<string, { description: string; photo: string }> = {
+  calentado: {
+    description: 'El desayuno de sobras que sabe a domingo: arroz, fríjoles, huevo y plátano.',
+    photo: '/fotos/calentado.jpg',
+  },
   'huevos-pericos': { description: 'Huevos revueltos con tomate y cebolla, el desayuno de siempre.', photo: '/fotos/huevos-pericos.jpg' },
   'arroz-con-pollo': { description: 'El clasico de los domingos, en version de una sola olla.', photo: '/fotos/arroz-con-pollo.jpg' },
   'tostadas-con-queso': { description: 'Pan tostado con queso derretido, listo en minutos.', photo: '/fotos/tostadas-con-queso.jpg' },

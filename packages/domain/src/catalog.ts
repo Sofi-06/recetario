@@ -6,39 +6,39 @@ import type { Product, Recipe } from './types';
  * Se ajustan desde la app sin tocar el código: son datos, no lógica.
  */
 export const PRODUCTS: Product[] = [
-  { id: 'papa', name: 'Papa criolla', section: 'verduras', unit: 'g', pricePerUnit: 3.6 },
-  { id: 'tomate', name: 'Tomate', section: 'verduras', unit: 'g', pricePerUnit: 3.5 },
-  { id: 'cebolla', name: 'Cebolla cabezona', section: 'verduras', unit: 'g', pricePerUnit: 3.2 },
-  { id: 'cebolla-larga', name: 'Cebolla larga', section: 'verduras', unit: 'g', pricePerUnit: 2.6 },
-  { id: 'zanahoria', name: 'Zanahoria', section: 'verduras', unit: 'g', pricePerUnit: 2.8 },
-  { id: 'platano', name: 'Plátano maduro', section: 'verduras', unit: 'u', pricePerUnit: 700 },
-  { id: 'banano', name: 'Banano', section: 'verduras', unit: 'g', pricePerUnit: 2.3 },
-  { id: 'mazorca', name: 'Mazorca', section: 'verduras', unit: 'u', pricePerUnit: 750 },
-  { id: 'arroz', name: 'Arroz', section: 'despensa', unit: 'g', pricePerUnit: 3.4 },
-  { id: 'lentejas', name: 'Lentejas', section: 'despensa', unit: 'g', pricePerUnit: 5.8 },
-  { id: 'frijoles', name: 'Fríjoles', section: 'despensa', unit: 'g', pricePerUnit: 6.4 },
-  { id: 'pasta', name: 'Pasta', section: 'despensa', unit: 'g', pricePerUnit: 6.2 },
-  { id: 'harina-maiz', name: 'Harina de maíz (arepas)', section: 'despensa', unit: 'g', pricePerUnit: 4.2 },
-  { id: 'avena', name: 'Avena en hojuelas', section: 'despensa', unit: 'g', pricePerUnit: 5.6 },
-  { id: 'aceite', name: 'Aceite', section: 'despensa', unit: 'ml', pricePerUnit: 9.8 },
-  { id: 'panela', name: 'Panela', section: 'despensa', unit: 'u', pricePerUnit: 2000 },
-  { id: 'sal', name: 'Sal y condimentos', section: 'despensa', unit: 'porcion', pricePerUnit: 110 },
-  { id: 'huevos', name: 'Huevos', section: 'proteinas', unit: 'u', pricePerUnit: 483 },
-  { id: 'pollo', name: 'Pollo', section: 'proteinas', unit: 'g', pricePerUnit: 9.3 },
-  { id: 'atun', name: 'Atún', section: 'proteinas', unit: 'u', pricePerUnit: 3700 },
-  { id: 'queso', name: 'Queso campesino', section: 'lacteos', unit: 'g', pricePerUnit: 17.8 },
-  { id: 'leche', name: 'Leche', section: 'lacteos', unit: 'ml', pricePerUnit: 3.1 },
-  { id: 'pan', name: 'Pan tajado', section: 'lacteos', unit: 'u', pricePerUnit: 4300 },
+  { id: 'papa', name: 'Papa criolla', section: 'verduras', unit: 'g', pricePerUnit: 3.32 },
+  { id: 'tomate', name: 'Tomate', section: 'verduras', unit: 'g', pricePerUnit: 3.23 },
+  { id: 'cebolla', name: 'Cebolla cabezona', section: 'verduras', unit: 'g', pricePerUnit: 2.94 },
+  { id: 'cebolla-larga', name: 'Cebolla larga', section: 'verduras', unit: 'g', pricePerUnit: 2.4 },
+  { id: 'zanahoria', name: 'Zanahoria', section: 'verduras', unit: 'g', pricePerUnit: 2.58 },
+  { id: 'platano', name: 'Plátano maduro', section: 'verduras', unit: 'u', pricePerUnit: 644.96 },
+  { id: 'banano', name: 'Banano', section: 'verduras', unit: 'g', pricePerUnit: 2.11 },
+  { id: 'mazorca', name: 'Mazorca', section: 'verduras', unit: 'u', pricePerUnit: 691.03 },
+  { id: 'arroz', name: 'Arroz', section: 'despensa', unit: 'g', pricePerUnit: 3.14 },
+  { id: 'lentejas', name: 'Lentejas', section: 'despensa', unit: 'g', pricePerUnit: 5.34 },
+  { id: 'frijoles', name: 'Fríjoles', section: 'despensa', unit: 'g', pricePerUnit: 5.9 },
+  { id: 'pasta', name: 'Pasta', section: 'despensa', unit: 'g', pricePerUnit: 5.72 },
+  { id: 'harina-maiz', name: 'Harina de maíz (arepas)', section: 'despensa', unit: 'g', pricePerUnit: 3.87 },
+  { id: 'avena', name: 'Avena en hojuelas', section: 'despensa', unit: 'g', pricePerUnit: 5.16 },
+  { id: 'aceite', name: 'Aceite', section: 'despensa', unit: 'ml', pricePerUnit: 8.83 },
+  { id: 'panela', name: 'Panela', section: 'despensa', unit: 'u', pricePerUnit: 1842.74 },
+  { id: 'sal', name: 'Sal y condimentos', section: 'despensa', unit: 'porcion', pricePerUnit: 101.35 },
+  { id: 'huevos', name: 'Huevos', section: 'proteinas', unit: 'u', pricePerUnit: 445.02 },
+  { id: 'pollo', name: 'Pollo', section: 'proteinas', unit: 'g', pricePerUnit: 8.57 },
+  { id: 'atun', name: 'Atún', section: 'proteinas', unit: 'u', pricePerUnit: 3486 },
+  { id: 'queso', name: 'Queso campesino', section: 'lacteos', unit: 'g', pricePerUnit: 16.4 },
+  { id: 'leche', name: 'Leche', section: 'lacteos', unit: 'ml', pricePerUnit: 2.85 },
+  { id: 'pan', name: 'Pan tajado', section: 'lacteos', unit: 'u', pricePerUnit: 3961.91 },
 ];
 
 /**
  * Recetario base: 24 recetas de una persona, con mercado de plaza.
  * Cada línea es la cantidad que consume esa receta de un producto del mercado.
  */
-const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'photo'>> = [
+const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'photo' | 'porciones'>> = [
   {
     slug: 'huevos-pericos',
-    name: 'Huevos pericos con arepa',
+    name: 'Huevos con arepa',
     mealTypes: ['desayuno'],
     tags: ['huevos', 'arepa', 'rápido'],
     icon: 'huevos',
@@ -65,6 +65,21 @@ const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'ph
       { productId: 'cebolla', quantity: 150 },
       { productId: 'zanahoria', quantity: 150 },
       { productId: 'aceite', quantity: 60 },
+      { productId: 'sal', quantity: 1 },
+    ],
+  },
+  {
+    slug: 'calentado',
+    name: 'Calentado',
+    mealTypes: ['desayuno'],
+    tags: ['frijoles', 'arroz', 'rápido'],
+    icon: 'arroz',
+    lines: [
+      { productId: 'arroz', quantity: 150 },
+      { productId: 'frijoles', quantity: 90 },
+      { productId: 'huevos', quantity: 2 },
+      { productId: 'platano', quantity: 1 },
+      { productId: 'aceite', quantity: 20 },
       { productId: 'sal', quantity: 1 },
     ],
   },
@@ -98,7 +113,7 @@ const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'ph
   },
   {
     slug: 'lentejas-con-arroz',
-    name: 'Lentejas con arroz',
+    name: 'Lentejas',
     mealTypes: ['almuerzo'],
     tags: ['lentejas', 'arroz', 'económico'],
     icon: 'lentejas',
@@ -129,7 +144,7 @@ const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'ph
   },
   {
     slug: 'avena-con-banano',
-    name: 'Avena con banano',
+    name: 'Avena con fruta',
     mealTypes: ['desayuno'],
     tags: ['avena', 'fruta', 'económico'],
     icon: 'avena',
@@ -204,7 +219,7 @@ const BASE_RECIPES: Array<Omit<Recipe, 'minutes' | 'steps' | 'description' | 'ph
   },
   {
     slug: 'huevo-revuelto-con-arepa',
-    name: 'Huevo revuelto con arepa',
+    name: 'Huevos revueltos',
     mealTypes: ['desayuno'],
     tags: ['huevos', 'arepa', 'rápido'],
     icon: 'huevos',
@@ -398,6 +413,7 @@ export const RECIPES: Recipe[] = BASE_RECIPES.map((recipe) => ({
   steps: DETAILS[recipe.slug]?.steps ?? [],
   description: MEDIA[recipe.slug]?.description ?? '',
   photo: MEDIA[recipe.slug]?.photo ?? '',
+  porciones: 4,
 }));
 
 export const PRODUCTS_BY_ID = new Map(PRODUCTS.map((p) => [p.id, p]));
