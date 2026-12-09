@@ -1,0 +1,17 @@
+{
+  "name": "recetario",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Planificador de comidas economicas con lista del mercado automatica",
+  "workspaces": [
+    "packages/domain",
+    "frontend",
+    "backend"
+  ],
+  "scripts": {
+    "dev": "npm --workspace recetario-frontend run dev",
+    "build": "npm --workspace recetario-frontend run build",
+    "test": "npm --workspace @recetario/domain run test",
+    "typecheck": "npm --workspace @recetario/domain run typecheck && npm --workspace recetario-frontend run typecheck"
+  }
+}

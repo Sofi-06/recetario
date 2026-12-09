@@ -1,0 +1,20 @@
+{
+  "name": "recetario-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "sandbox": "ampx sandbox",
+    "deploy": "ampx pipeline-deploy --branch $AWS_BRANCH --app-id $AWS_APP_ID",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@aws-amplify/backend": "^1.25.1",
+    "@aws-amplify/backend-cli": "^1.10.1",
+    "@recetario/domain": "*",
+    "aws-amplify": "^6.22.2"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}
